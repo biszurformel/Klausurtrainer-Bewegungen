@@ -704,7 +704,8 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
     D: { name: "Diagramme deuten", kurz: "Werte ablesen, Flächen nutzen und Behauptungen wie im Test beurteilen" },
     G: { name: "Gleichförmige Bewegung", kurz: "Strecke, Zeit und Geschwindigkeit, Einholen und Begegnen, km/h und m/s" },
     W: { name: "Weg-Zeit-Gesetz", kurz: "Gleichmäßig beschleunigte Bewegung aus der Ruhe: Weg, Zeit, Beschleunigung" },
-    F: { name: "Freier Fall", kurz: "Fallstrecke, Fallzeit und Fallgeschwindigkeit ohne Luftwiderstand" }
+    F: { name: "Freier Fall", kurz: "Fallstrecke, Fallzeit und Fallgeschwindigkeit ohne Luftwiderstand" },
+    M: { name: "Sachaufgaben vermischt", kurz: "Mehrteilige Aufgaben, in denen gleichförmige Bewegung, Weg-Zeit-Gesetz, freier Fall, Diagramme und km/h zusammenkommen" }
   };
 
   var FAM = [];
@@ -1373,6 +1374,224 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
     }
   });
 
+  // ===================================================================================
+  // M · Sachaufgaben vermischt (mehrere Bausteine in einer Aufgabe)
+  // ===================================================================================
+  var BREMS_TIPP = "Bremsen bis zum Stillstand ist Anfahren rückwärts betrachtet: Auch hier gilt " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + " mit der Bremszeit " + F(i("t") + GL + fr(i("v"), i("a"))) + ".";
+
+  familie({
+    id: "M1", b: "M", titel: "Fahrt zwischen zwei Haltestellen",
+    varianten: function () {
+      return auswahl(kreuz([[1, 1.2, 1.5], [8, 10, 12], [20, 30, 45], [1, 1.2, 1.5, 2]]).filter(function (p) { return ganz(p[0] * p[1] * 3.6 * 10) && ganz(p[0] * p[1] / p[3] * 10); }), 12, 41);
+    },
+    bau: function (p, n) {
+      var a1 = p[0], t1 = p[1], t2 = p[2], a2 = p[3], v = a1 * t1, vk = v * 3.6, s1 = a1 * t1 * t1 / 2, s2 = v * t2, t3 = v / a2, s3 = a2 * t3 * t3 / 2, sg = s1 + s2 + s3, tg = t1 + t2 + t3, vd = sg / tg, vdk = vd * 3.6;
+      var fz = ["Eine Straßenbahn", "Eine U-Bahn", "Eine Stadtbahn", "Ein elektrischer Bus"][n % 4], pr = n % 4 === 3 ? "er" : "sie";
+      return {
+        text: fz + " fährt an einer Haltestelle los und beschleunigt " + q(t1, "s") + " lang gleichmäßig mit " + q(a1, "m/s²") + ". Danach fährt " + pr + " " + q(t2, "s") + " lang mit konstanter Geschwindigkeit. Schließlich bremst " + pr + " gleichmäßig mit " + q(a2, "m/s²") + " bis zum Stillstand an der nächsten Haltestelle.",
+        teile: [
+          zahl("Berechne die Höchstgeschwindigkeit in " + u("km/h") + ".", vk, "km/h", [[v, "Das ist die Geschwindigkeit in m/s. Multipliziere mit 3,6."], [s1, "Das ist der Anfahrweg, keine Geschwindigkeit. Es gilt " + F(i("v") + GL + i("a") + MAL + i("t")) + "."]]),
+          zahl("Berechne den Weg beim Anfahren.", s1, "m", [[a1 * t1 * t1, "Im Weg-Zeit-Gesetz steht der Faktor " + HALB + "."], [v * t1, "Das wäre der Weg bei konstanter Höchstgeschwindigkeit. Beim Anfahren ist die Fläche ein Dreieck."]]),
+          zahl("Berechne die Bremszeit und den Bremsweg. Gib den Bremsweg an.", s3, "m", [[a2 * t3 * t3, "Im Weg-Zeit-Gesetz steht der Faktor " + HALB + "."], [v * t3, "Beim Bremsen wird die Bahn langsamer: Die Fläche ist ein Dreieck, nicht ein Rechteck."]]),
+          zahl("Berechne den Abstand der beiden Haltestellen.", sg, "m", [[s1 + s3, "Die Strecke mit konstanter Geschwindigkeit fehlt noch: " + F(i("s") + GL + i("v") + MAL + i("t")) + "."], [s2, "Anfahrweg und Bremsweg gehören auch dazu."]]),
+          zahl("Berechne die Durchschnittsgeschwindigkeit für die ganze Fahrt in " + u("km/h") + ".", vdk, "km/h", [[vd, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [vk / 2, "Die Durchschnittsgeschwindigkeit ist Gesamtweg durch Gesamtzeit, nicht die halbe Höchstgeschwindigkeit."], [sg / (t1 + t2) * 3.6, "Die Bremszeit gehört zur Gesamtzeit dazu."]])
+        ],
+        tipps: ["Teile die Fahrt in drei Abschnitte: Anfahren (" + F(i("v") + GL + i("a") + MAL + i("t")) + ", " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + "), konstant (" + F(i("s") + GL + i("v") + MAL + i("t")) + ") und Bremsen. " + BREMS_TIPP,
+          "Skizziere das t-v-Diagramm: Es ist ein Trapez. Der Gesamtweg ist seine Fläche, die Durchschnittsgeschwindigkeit ist " + F(fr(i("s") + "<sub>ges</sub>", i("t") + "<sub>ges</sub>")) + "."],
+        loesung: F(i("v") + GL + q(a1, "m/s²") + MAL + q(t1, "s") + GL + q(v, "m/s") + GL + q(vk, "km/h")) + "<br>" +
+          F(i("s") + "<sub>1</sub>" + GL + HALB + MAL + q(a1, "m/s²") + MAL + "(" + q(t1, "s") + ")<sup>2</sup>" + GL + q(s1, "m")) + "<br>" +
+          F(i("s") + "<sub>2</sub>" + GL + q(v, "m/s") + MAL + q(t2, "s") + GL + q(s2, "m")) + "<br>" +
+          F(i("t") + "<sub>3</sub>" + GL + fr(q(v, "m/s"), q(a2, "m/s²")) + GL + q(t3, "s")) + ", " + F(i("s") + "<sub>3</sub>" + GL + HALB + MAL + q(a2, "m/s²") + MAL + "(" + q(t3, "s") + ")<sup>2</sup>" + GL + q(s3, "m")) + "<br>" +
+          F(i("s") + "<sub>ges</sub>" + GL + q(s1, "m") + " + " + q(s2, "m") + " + " + q(s3, "m") + GL + q(sg, "m")) + "<br>" +
+          F(i("v") + "<sub>D</sub>" + GL + fr(q(sg, "m"), q(tg, "s")) + UNG + q(vd, "m/s") + UNG + q(vdk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "M2", b: "M", titel: "Anhalteweg vor einem Hindernis",
+    varianten: function () {
+      return auswahl(kreuz([[36, 54, 72, 90, 108], [0.8, 1, 1.2], [5, 6, 8]]).filter(function (p) { return ganz(p[0] / 3.6 / p[2] * 100); }), 12, 43);
+    },
+    bau: function (p, n) {
+      var vk = p[0], tr = p[1], a = p[2], v = vk / 3.6, sr = v * tr, tb = v / a, sb = a * tb * tb / 2, sa = sr + sb;
+      var d = Math.round(sa * (n % 2 ? 1.2 : 0.85) / 5) * 5; if (Math.abs(d - sa) < 3) d += n % 2 ? 5 : -5;
+      var haelt = sa < d;
+      var wer = ["Ein Autofahrer", "Eine Autofahrerin", "Ein Motorradfahrer", "Eine Busfahrerin"][n % 4], hin = ["ein Reh", "ein Ball", "ein Kind", "ein umgestürzter Baum"][n % 4], fz = ["sein Auto", "ihr Auto", "sein Motorrad", "ihr Bus"][n % 4];
+      return {
+        text: wer + " fährt mit " + q(vk, "km/h") + ". Plötzlich taucht " + q(d, "m") + " vor dem Fahrzeug " + hin + " auf. Die Reaktionszeit beträgt " + q(tr, "s") + ", danach wird gleichmäßig mit " + q(a, "m/s²") + " bis zum Stillstand gebremst.",
+        teile: [
+          zahl("Berechne den Reaktionsweg.", sr, "m", [[vk * tr, "Rechne zuerst km/h in m/s um (durch 3,6)."], [sr * 3.6 * 3.6, "Beim Umrechnen von km/h in m/s wird durch 3,6 geteilt."]]),
+          zahl("Berechne die Bremszeit.", tb, "s", [[vk / a, "Rechne zuerst km/h in m/s um (durch 3,6)."], [a / v, "Die Bremszeit ist " + F(i("t") + GL + fr(i("v"), i("a"))) + ", nicht umgekehrt."]]),
+          zahl("Berechne den Bremsweg.", sb, "m", [[a * tb * tb, "Im Weg-Zeit-Gesetz steht der Faktor " + HALB + "."], [v * tb, "Beim Bremsen wird das Fahrzeug langsamer: Die Fläche ist ein Dreieck, kein Rechteck."]]),
+          zahl("Berechne den Anhalteweg.", sa, "m", [[sb, "Der Reaktionsweg gehört zum Anhalteweg dazu."], [sr, "Der Bremsweg gehört zum Anhalteweg dazu."]]),
+          wahl("Kommt " + fz + " rechtzeitig vor dem Hindernis zum Stehen?", ["Ja, der Anhalteweg ist kürzer als " + q(d, "m") + ".", "Nein, der Anhalteweg ist länger als " + q(d, "m") + "."], haelt ? 0 : 1, "Vergleiche den Anhalteweg " + q(sa, "m") + " mit dem Abstand " + q(d, "m") + ".")
+        ],
+        tipps: ["Während der Reaktionszeit fährt das Fahrzeug gleichförmig weiter: " + F(i("s") + GL + i("v") + MAL + i("t")) + ". Rechne die Geschwindigkeit vorher in " + u("m/s") + " um. " + BREMS_TIPP,
+          "Anhalteweg = Reaktionsweg + Bremsweg. Vergleiche ihn mit dem Abstand zum Hindernis."],
+        loesung: F(i("v") + GL + fr(z(vk) + " " + u("km/h"), "3,6") + UNG + q(v, "m/s")) + "<br>" +
+          F(i("s") + "<sub>R</sub>" + GL + q(v, "m/s") + MAL + q(tr, "s") + UNG + q(sr, "m")) + "<br>" +
+          F(i("t") + "<sub>B</sub>" + GL + fr(q(v, "m/s"), q(a, "m/s²")) + UNG + q(tb, "s")) + "<br>" +
+          F(i("s") + "<sub>B</sub>" + GL + HALB + MAL + q(a, "m/s²") + MAL + "(" + q(tb, "s") + ")<sup>2</sup>" + UNG + q(sb, "m")) + "<br>" +
+          F(i("s") + "<sub>A</sub>" + GL + q(sr, "m") + " + " + q(sb, "m") + UNG + q(sa, "m")) + "<br>" +
+          (haelt ? "Das ist weniger als " + q(d, "m") + ": Das Fahrzeug hält rechtzeitig." : "Das ist mehr als " + q(d, "m") + ": Das Fahrzeug hält nicht rechtzeitig.")
+      };
+    }
+  });
+
+  familie({
+    id: "M3", b: "M", titel: "Stein in den Brunnen",
+    varianten: function () { return [[1.2, 0], [1.6, 1], [2, 2], [2.4, 3], [2.8, 0], [3.2, 1], [3.6, 2], [4, 3], [1.4, 2], [3, 3]]; },
+    bau: function (p) {
+      var t = p[0], h = 9.81 * t * t / 2, v = 9.81 * t, vk = v * 3.6, ts = h / 340, tg = t + ts;
+      var ort = ["einen tiefen Brunnen", "eine Felsschlucht", "einen alten Burgbrunnen", "einen Schacht im Steinbruch"][p[1]];
+      return {
+        text: "Lena lässt einen Stein in " + ort + " fallen und misst, dass er nach " + q(t, "s") + " unten aufschlägt (ohne Luftwiderstand, " + F(i("g") + GL + q(9.81, "m/s²")) + "). Der Schall breitet sich gleichförmig mit " + q(340, "m/s") + " aus.",
+        teile: [
+          zahl("Berechne die Tiefe.", h, "m", [[9.81 * t * t, "Im Fallgesetz steht der Faktor " + HALB + "."], [9.81 * t, "Das ist die Geschwindigkeit beim Aufprall, nicht die Tiefe."]]),
+          zahl("Berechne die Aufprallgeschwindigkeit in " + u("km/h") + ".", vk, "km/h", [[v, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [v / 3.6, "Von m/s nach km/h wird mit 3,6 multipliziert."]]),
+          zahl("Berechne, wie lange der Schall des Aufpralls nach oben braucht.", ts, "s", [[340 / h, "Die Zeit ist Strecke durch Geschwindigkeit: " + F(i("t") + GL + fr(i("s"), i("v"))) + "."]], Math.max(0.03 * ts, 0.0051)),
+          zahl("Nach welcher Zeit hört Lena den Aufprall?", tg, "s", [[ts, "Die Fallzeit kommt noch dazu."]], 0.0151)
+        ],
+        tipps: ["Der Stein fällt frei: " + F(i("s") + GL + HALB + MAL + i("g") + MAL + i("t") + "<sup>2</sup>") + " und " + F(i("v") + GL + i("g") + MAL + i("t")) + ". Der Schall läuft gleichförmig zurück: " + F(i("t") + GL + fr(i("s"), i("v"))) + ".",
+          "Lena hört den Aufprall erst, wenn der Stein unten ist und der Schall wieder oben ankommt: Fallzeit plus Schalllaufzeit."],
+        loesung: F(i("s") + GL + HALB + MAL + q(9.81, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>" + UNG + q(h, "m")) + "<br>" +
+          F(i("v") + GL + q(9.81, "m/s²") + MAL + q(t, "s") + UNG + q(v, "m/s") + UNG + q(vk, "km/h")) + "<br>" +
+          F(i("t") + "<sub>Schall</sub>" + GL + fr(q(h, "m"), q(340, "m/s")) + UNG + q(ts, "s", 3)) + "<br>" +
+          F(i("t") + "<sub>ges</sub>" + GL + q(t, "s") + " + " + q(ts, "s", 3) + UNG + q(tg, "s"))
+      };
+    }
+  });
+
+  familie({
+    id: "M4", b: "M", titel: "Die Polizei holt auf",
+    varianten: function () { return auswahl(kreuz([[72, 90, 108, 126, 144], [2, 2.5, 4, 5]]), 12, 47); },
+    bau: function (p, n) {
+      var vk = p[0], a = p[1], v = vk / 3.6, t = 2 * v / a, s = v * t, vp = a * t, vpk = vp * 3.6;
+      var wer = ["Ein Auto", "Ein Motorrad", "Ein Sportwagen", "Ein Lieferwagen"][n % 4], wem = ["des Autos", "des Motorrads", "des Sportwagens", "des Lieferwagens"][n % 4];
+      return {
+        text: wer + " fährt mit der konstanten Geschwindigkeit " + q(vk, "km/h") + " an einem stehenden Polizeiwagen vorbei. Genau in diesem Moment fährt die Polizei los und beschleunigt gleichmäßig mit " + q(a, "m/s²") + ".",
+        teile: [
+          zahl("Rechne die Geschwindigkeit " + wem + " in " + u("m/s") + " um.", v, "m/s", [[vk * 3.6, "Von km/h nach m/s wird durch 3,6 geteilt."]]),
+          zahl("Nach welcher Zeit hat die Polizei aufgeholt?", t, "s", [[v / a, "Zu diesem Zeitpunkt ist die Polizei nur gleich schnell, aber noch nicht gleich weit gefahren. Setze die Wege gleich."], [Math.sqrt(2 * v / a), "Setze die Wege gleich: " + F(HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>" + GL + i("v") + MAL + i("t")) + ". Teile dann durch " + F(i("t")) + "."]]),
+          zahl("Welche Strecke haben beide bis dahin zurückgelegt?", s, "m", [[a * t * t, "Im Weg-Zeit-Gesetz steht der Faktor " + HALB + "."]]),
+          zahl("Wie schnell ist die Polizei in diesem Moment? Gib das Ergebnis in " + u("km/h") + " an.", vpk, "km/h", [[vp, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [vk, "Die Polizei ist beim Einholen schneller, sonst hätte sie nicht aufgeholt. Rechne mit " + F(i("v") + GL + i("a") + MAL + i("t")) + "."]])
+        ],
+        tipps: ["Beim Einholen sind beide am selben Ort. Der Weg des Autos ist " + F(i("v") + MAL + i("t")) + ", der Weg der Polizei ist " + F(HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + ".",
+          F(HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>" + GL + i("v") + MAL + i("t")) + " geteilt durch " + F(i("t")) + " ergibt " + F(i("t") + GL + fr("2" + MAL + i("v"), i("a"))) + ". Danach gilt " + F(i("v") + "<sub>Polizei</sub>" + GL + i("a") + MAL + i("t")) + "."],
+        loesung: F(i("v") + GL + fr(z(vk) + " " + u("km/h"), "3,6") + UNG + q(v, "m/s")) + "<br>" +
+          F(HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>" + GL + i("v") + MAL + i("t")) + " ⇒ " + F(i("t") + GL + fr("2" + MAL + i("v"), i("a")) + GL + fr("2" + MAL + q(v, "m/s"), q(a, "m/s²")) + UNG + q(t, "s")) + "<br>" +
+          F(i("s") + GL + i("v") + MAL + i("t") + UNG + q(v, "m/s") + MAL + q(t, "s") + UNG + q(s, "m")) + "<br>" +
+          F(i("v") + "<sub>Polizei</sub>" + GL + q(a, "m/s²") + MAL + q(t, "s") + UNG + q(vp, "m/s") + UNG + q(vpk, "km/h")) + ", also genau doppelt so schnell wie das Auto."
+      };
+    }
+  });
+
+  familie({
+    id: "M5", b: "M", titel: "Sprint mit Startphase",
+    varianten: function () {
+      return auswahl(kreuz([[60, 100], [8, 9, 10, 11, 12], [3, 4, 5]]).filter(function (p) { return p[1] * p[2] / 2 < p[0] / 2; }), 12, 53);
+    },
+    bau: function (p, n) {
+      var S = p[0], v = p[1], t1 = p[2], a = v / t1, s1 = v * t1 / 2, s2 = S - s1, t2 = s2 / v, tg = t1 + t2, vd = S / tg, vdk = vd * 3.6;
+      var wer = ["Ein Sprinter", "Eine Sprinterin", "Ein Inlineskater", "Eine Radfahrerin"][n % 4], pr = n % 2 ? "sie" : "er", lauf = n < 2 || n % 4 < 2 ? "läuft" : "fährt";
+      return {
+        text: wer + " startet aus dem Stand zu einem Rennen über " + q(S, "m") + ". In den ersten " + q(t1, "s") + " wird " + pr + " gleichmäßig schneller bis auf " + q(v, "m/s") + ". Danach " + lauf + " " + pr + " mit dieser Geschwindigkeit konstant weiter.",
+        teile: [
+          zahl("Berechne die Beschleunigung in der Startphase.", a, "m/s²", [[v * t1, "Die Beschleunigung ist " + F(i("a") + GL + fr(i("v"), i("t"))) + "."]]),
+          zahl("Berechne den Weg in der Startphase.", s1, "m", [[v * t1, "Beim Beschleunigen aus dem Stand ist die Fläche im t-v-Diagramm ein Dreieck. Teile durch 2."]]),
+          zahl("Berechne die Zeit für den Rest der Strecke.", t2, "s", [[S / v, "Die Startphase ist schon geschafft. Rechne nur mit dem Rest der Strecke."]]),
+          zahl("Berechne die Gesamtzeit.", tg, "s", [[S / v, "Das wäre die Zeit, wenn " + pr + " von Anfang an mit " + q(v, "m/s") + " unterwegs wäre. Die Startphase dauert länger."], [t2, "Die Zeit der Startphase kommt noch dazu."]]),
+          zahl("Berechne die Durchschnittsgeschwindigkeit in " + u("km/h") + ".", vdk, "km/h", [[vd, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [v * 3.6, "Das ist die Höchstgeschwindigkeit. Die Durchschnittsgeschwindigkeit ist Gesamtstrecke durch Gesamtzeit."]])
+        ],
+        tipps: ["Zwei Abschnitte: Startphase gleichmäßig beschleunigt (" + F(i("a") + GL + fr(i("v"), i("t"))) + ", " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + "), danach gleichförmig (" + F(i("t") + GL + fr(i("s"), i("v"))) + ").",
+          "Den Weg der Startphase kannst du auch als Dreiecksfläche im t-v-Diagramm berechnen: " + F(HALB + MAL + q(t1, "s") + MAL + q(v, "m/s")) + "."],
+        loesung: F(i("a") + GL + fr(q(v, "m/s"), q(t1, "s")) + UNG + q(a, "m/s²")) + "<br>" +
+          F(i("s") + "<sub>1</sub>" + GL + HALB + MAL + q(v, "m/s") + MAL + q(t1, "s") + GL + q(s1, "m")) + "<br>" +
+          F(i("t") + "<sub>2</sub>" + GL + fr(q(S, "m") + " − " + q(s1, "m"), q(v, "m/s")) + UNG + q(t2, "s")) + "<br>" +
+          F(i("t") + "<sub>ges</sub>" + GL + q(t1, "s") + " + " + q(t2, "s") + UNG + q(tg, "s")) + "<br>" +
+          F(i("v") + "<sub>D</sub>" + GL + fr(q(S, "m"), q(tg, "s")) + UNG + q(vd, "m/s") + UNG + q(vdk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "M6", b: "M", titel: "Sprung vom Turm ins Wasser",
+    varianten: function () { return auswahl(kreuz([[3, 5, 7.5, 10], [2, 2.5, 3, 4]]), 12, 59); },
+    bau: function (p, n) {
+      var h = p[0], sw = p[1], t = Math.sqrt(2 * h / 9.81), v = 9.81 * t, vk = v * 3.6, tw = 2 * sw / v, aw = v / tw;
+      var wer = ["Tom", "Mia", "Jonas", "Elif"][n % 4], pr = n % 2 ? "sie" : "er";
+      return {
+        text: wer + " springt von einem Sprungturm aus " + q(h, "m") + " Höhe und fällt frei ins Wasser (ohne Luftwiderstand, " + F(i("g") + GL + q(9.81, "m/s²")) + "). Im Wasser wird " + pr + " auf den ersten " + q(sw, "m") + " gleichmäßig bis zum Stillstand abgebremst.",
+        teile: [
+          zahl("Berechne die Fallzeit.", t, "s", [[2 * h / 9.81, "Das ist " + F(i("t") + "<sup>2</sup>") + ". Ziehe noch die Wurzel."], [Math.sqrt(h / 9.81), "Der Faktor 2 fehlt unter der Wurzel."]]),
+          zahl("Berechne die Eintauchgeschwindigkeit in " + u("km/h") + ".", vk, "km/h", [[v, "Das ist der Wert in m/s. Multipliziere mit 3,6."]]),
+          zahl("Berechne, wie lange das Abbremsen im Wasser dauert.", tw, "s", [[sw / v, "Im Wasser wird " + pr + " langsamer. Die mittlere Geschwindigkeit ist nur halb so groß: " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + "."]]),
+          zahl("Berechne die Bremsverzögerung im Wasser.", aw, "m/s²", [[v * tw, "Die Beschleunigung ist " + F(i("a") + GL + fr(i("v"), i("t"))) + "."]])
+        ],
+        tipps: ["Erst freier Fall: " + F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("g")))) + " und " + F(i("v") + GL + i("g") + MAL + i("t")) + ". Dann Abbremsen im Wasser.",
+          "Im t-v-Diagramm ist das Abbremsen ein Dreieck: " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + ", also " + F(i("t") + GL + fr("2" + MAL + i("s"), i("v"))) + ". Danach " + F(i("a") + GL + fr(i("v"), i("t"))) + "."],
+        loesung: F(i("t") + GL + wz(fr("2" + MAL + q(h, "m"), q(9.81, "m/s²"))) + UNG + q(t, "s")) + "<br>" +
+          F(i("v") + GL + q(9.81, "m/s²") + MAL + q(t, "s", 3) + UNG + q(v, "m/s") + UNG + q(vk, "km/h")) + "<br>" +
+          F(i("t") + "<sub>W</sub>" + GL + fr("2" + MAL + q(sw, "m"), q(v, "m/s")) + UNG + q(tw, "s")) + "<br>" +
+          F(i("a") + "<sub>W</sub>" + GL + fr(q(v, "m/s"), q(tw, "s")) + UNG + q(aw, "m/s²"))
+      };
+    }
+  });
+
+  // t-v-Diagramm einer Fahrt: Anfahren, konstant, Bremsen
+  familie({
+    id: "M7", b: "M", titel: "Fahrt im t-v-Diagramm auswerten",
+    varianten: function () {
+      return auswahl(kreuz([[2, 3, 4, 6], [1, 2, 3], [3, 4, 5], [1, 2, 3, 4]]).filter(function (p) { return p[0] % p[1] === 0 && p[0] % p[3] === 0 && p[1] + p[2] + p[3] <= 12; }), 12, 61);
+    },
+    bau: function (p, n) {
+      var vm = p[0], t1 = p[1], t2 = p[2], t3 = p[3], a1 = vm / t1, a3 = vm / t3, T = t1 + t2 + t3;
+      var m = { v0: 0, s0: 0, p: [[t1, a1], [t2, 0], [t3, -a3]] }, s1 = vm * t1 / 2, s2 = vm * t2, s3 = vm * t3 / 2, sg = s1 + s2 + s3, vd = sg / T, vdk = vd * 3.6;
+      var wer = ["Ein Gokart", "Ein Aufzug", "Eine Seilbahnkabine", "Ein Modellzug"][n % 4];
+      return {
+        text: wer + " fährt aus dem Stand los, fährt eine Weile mit konstanter Geschwindigkeit und hält wieder an. Das t-v-Diagramm zeigt die Fahrt.",
+        bild: { art: "v", tmax: T, ymin: 0, ymax: vm + 1, ystep: 1, kurven: [{ m: m }] },
+        teile: [
+          zahl("Bestimme die Beschleunigung beim Anfahren.", a1, "m/s²", [[vm, "Das ist die Geschwindigkeit. Die Beschleunigung ist die Steigung: " + F(fr("Δ" + i("v"), "Δ" + i("t"))) + "."]], 0.051),
+          zahl("Bestimme die Beschleunigung beim Bremsen.", -a3, "m/s²", [[a3, "Beim Bremsen wird die Geschwindigkeit kleiner: Die Beschleunigung ist negativ."]], 0.051),
+          zahl("Bestimme den gesamten Weg.", sg, "m", [[vm * T, "Der Weg ist die Fläche unter dem Graphen. Beim Anfahren und Bremsen sind es Dreiecke, kein Rechteck."]], Math.max(0.02 * sg, 0.051)),
+          zahl("Berechne die Durchschnittsgeschwindigkeit in " + u("km/h") + ".", vdk, "km/h", [[vd, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [vm * 3.6, "Das ist die Höchstgeschwindigkeit. Rechne Gesamtweg durch Gesamtzeit."]])
+        ],
+        tipps: ["Die Steigung im t-v-Diagramm ist die Beschleunigung, die Fläche unter dem Graphen ist der Weg.", "Zerlege die Fläche in Dreieck, Rechteck und Dreieck. Durchschnittsgeschwindigkeit: " + F(fr(i("s") + "<sub>ges</sub>", i("t") + "<sub>ges</sub>")) + ", dann mal 3,6."],
+        loesung: F(i("a") + "<sub>1</sub>" + GL + fr(q(vm, "m/s"), q(t1, "s")) + GL + q(a1, "m/s²")) + ", " + F(i("a") + "<sub>3</sub>" + GL + fr("−" + q(vm, "m/s"), q(t3, "s")) + GL + q(-a3, "m/s²")) + "<br>" +
+          F(i("s") + GL + q(s1, "m") + " + " + q(s2, "m") + " + " + q(s3, "m") + GL + q(sg, "m")) + "<br>" +
+          F(i("v") + "<sub>D</sub>" + GL + fr(q(sg, "m"), q(T, "s")) + UNG + q(vd, "m/s") + UNG + q(vdk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "M8", b: "M", titel: "Reicht die Startbahn?",
+    varianten: function () { return auswahl(kreuz([[216, 252, 270, 288], [2, 2.5, 3, 4]]), 12, 67); },
+    bau: function (p, n) {
+      var vk = p[0], a = p[1], v = vk / 3.6, t = v / a, s = a * t * t / 2;
+      var L = Math.round(s * (n % 2 ? 1.25 : 0.8) / 100) * 100; if (Math.abs(L - s) < 60) L += n % 2 ? 100 : -100;
+      var reicht = s <= L, tL = 2 * L / v, aL = v / tL;
+      var fz = ["Ein Passagierflugzeug", "Ein Frachtflugzeug", "Ein Ferienflieger", "Ein Regionalflugzeug"][n % 4];
+      return {
+        text: fz + " startet aus dem Stand und beschleunigt gleichmäßig mit " + q(a, "m/s²") + ". Es hebt bei " + q(vk, "km/h") + " ab. Die Startbahn ist " + q(L, "m") + " lang.",
+        teile: [
+          zahl("Berechne die Zeit bis zum Abheben.", t, "s", [[vk / a, "Rechne zuerst km/h in m/s um (durch 3,6)."]]),
+          zahl("Berechne die Strecke bis zum Abheben.", s, "m", [[a * t * t, "Im Weg-Zeit-Gesetz steht der Faktor " + HALB + "."], [v * t, "Das Flugzeug wird erst schneller: Die Fläche im t-v-Diagramm ist ein Dreieck."]]),
+          wahl("Reicht die Startbahn?", ["Ja, die Startstrecke ist kürzer als die Startbahn.", "Nein, die Startstrecke ist länger als die Startbahn."], reicht ? 0 : 1, "Vergleiche " + q(s, "m") + " mit " + q(L, "m") + "."),
+          zahl("Mit welcher Beschleunigung müsste das Flugzeug starten, um genau am Ende der Startbahn abzuheben?", aL, "m/s²", [[v / L, "Bestimme zuerst die Zeit mit " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + ", dann " + F(i("a") + GL + fr(i("v"), i("t"))) + "."]])
+        ],
+        tipps: ["Rechne die Abhebegeschwindigkeit in " + u("m/s") + " um. Dann " + F(i("t") + GL + fr(i("v"), i("a"))) + " und " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + ".",
+          "Für die letzte Teilaufgabe ist die Strecke " + q(L, "m") + " vorgegeben. Aus der Dreiecksfläche " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + " folgt die Zeit, daraus die Beschleunigung."],
+        loesung: F(i("v") + GL + fr(z(vk) + " " + u("km/h"), "3,6") + GL + q(v, "m/s")) + ", " + F(i("t") + GL + fr(q(v, "m/s"), q(a, "m/s²")) + UNG + q(t, "s")) + "<br>" +
+          F(i("s") + GL + HALB + MAL + q(a, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>" + UNG + q(s, "m")) + "<br>" +
+          (reicht ? "Die Startbahn mit " + q(L, "m") + " reicht." : "Die Startbahn mit " + q(L, "m") + " reicht nicht.") + "<br>" +
+          F(i("t") + GL + fr("2" + MAL + q(L, "m"), q(v, "m/s")) + UNG + q(tL, "s")) + ", " + F(i("a") + GL + fr(q(v, "m/s"), q(tL, "s")) + UNG + q(aL, "m/s²"))
+      };
+    }
+  });
+
   // ---------- Pools aufbauen ----------
   R.FAMILIEN = FAM;
   R.pool = function (b) {
@@ -1592,7 +1811,7 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
   // Übersicht
   // ===================================================================================
   var POOL = {};
-  ["S", "D", "G", "W", "F"].forEach(function (b) { POOL[b] = R.pool(b); });
+  ["S", "D", "G", "W", "F", "M"].forEach(function (b) { POOL[b] = R.pool(b); });
   POOL.mix = R.pool();
 
   // Kleine Symbolgrafik je Bereich (Canvas, in der Farbe der Kachel)
@@ -1633,6 +1852,10 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
       var xs = w / 2; c.lineWidth = 1.2; c.strokeStyle = "rgba(28,34,48,.35)"; c.beginPath(); c.moveTo(xs - 22, 52); c.lineTo(xs + 22, 52); c.stroke();
       [0, 1, 2, 3, 4].forEach(function (n) { var y = 5 + n * n * 2.3; c.globalAlpha = 0.3 + 0.17 * n; c.beginPath(); c.arc(xs, y, 4.5, 0, 7); c.fill(); });
       c.globalAlpha = 1; c.fillStyle = "#1c2230"; c.font = "italic 15px Cambria Math, Times New Roman, serif"; c.textAlign = "left"; c.fillText("g", xs + 14, 30);
+    } else if (art === "M") {
+      achse(6, 48, 40, 42); c.beginPath(); c.moveTo(6, 48); c.lineTo(18, 20); c.lineTo(34, 20); c.lineTo(46, 48); c.stroke();
+      c.fillStyle = "#1c2230"; c.font = "bold 18px Arial"; c.textAlign = "center"; c.fillText("+", 58, 34);
+      var xs2 = w - 26; c.fillStyle = farbe; [0, 1, 2, 3].forEach(function (k2) { c.globalAlpha = 0.35 + 0.2 * k2; c.beginPath(); c.arc(xs2, 8 + k2 * k2 * 3, 4, 0, 7); c.fill(); }); c.globalAlpha = 1;
     } else {
       c.lineWidth = 2.6;
       [[10, 14, w - 14, 42], [10, 42, w - 14, 14]].forEach(function (z) {
@@ -1705,6 +1928,7 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
     F1: [5, "U"], F2: [5, "U"], F3: [5, "U"], F4: [5, "U"], F5: [5, "U"], F6: [5, "U"], F7: [5], F8: [5, "U"], F9: [5],
     S1: [7], S2: [8], S3: [7, 1], S4: [8, 2],
     D1: [2, 1], D2: [3, 2], D3: [2], D4: [1], D5: [1, 2],
+    M1: [4, 6], M2: [4, 1], M3: [5, 1], M4: [4, 1], M5: [4, 6], M6: [5, 4], M7: [2, 6], M8: [4, "U"],
     zuordnen: [1, 2, 3], A: [3, 2], B: [3, 1], C: [3, 4], D: [3, 2]
   };
   function videoName(n) { return (n === "U" ? "Extra" : "Folge " + n) + " · " + VIDEO[n][1]; }
@@ -1740,9 +1964,9 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
       { gruppe: 0, farbe: "#1f4fbf", sym: "zuordnen", nr: "1", titel: "Geschichten und Diagramme zuordnen", text: "Acht Geschichten, acht Diagramme ohne Skala. Welche Form gehört zu welcher Bewegung?", ziel: 300, gel: anzahlGeloest("R-"), einheit: "Runden fehlerfrei", fn: function () { zuordnen(); } },
       { gruppe: 0, farbe: "#6a3fb0", sym: "zeichnen", nr: "2", titel: "Diagramme vervollständigen", text: "Aus dem gegebenen t-v- oder t-s-Diagramm die beiden anderen zeichnen. Dazu " + vAnz("extra") + " extra schwere Aufgaben.", ziel: vAnz("alle"), gel: vGel("alle"), einheit: "gelöst", fn: function () { zeichnen(); } }
     ];
-    var FARBE = { S: "#c0272d", D: "#d0681a", G: "#127a6b", W: "#1d7a3a", F: "#0b6aa3" };
-    var GRUPPE = { S: 1, D: 1, G: 2, W: 2, F: 2 };
-    ["S", "D", "G", "W", "F"].forEach(function (b, n) {
+    var FARBE = { S: "#c0272d", D: "#d0681a", G: "#127a6b", W: "#1d7a3a", F: "#0b6aa3", M: "#7a3b8f" };
+    var GRUPPE = { S: 1, D: 1, G: 2, W: 2, F: 2, M: 3 };
+    ["S", "D", "G", "W", "F", "M"].forEach(function (b, n) {
       liste.push({ gruppe: GRUPPE[b], farbe: FARBE[b], sym: b, nr: String(n + 3), titel: R.BEREICHE[b].name, text: R.BEREICHE[b].kurz + ".", ziel: POOL[b].length, gel: anzahlGeloest(b), einheit: "gelöst", fn: function () { rechnen(b); } });
     });
     var gesamtZiel = 0, gesamtGel = 0;
@@ -1773,7 +1997,8 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
     // ---------- Kacheln in Gruppen ----------
     var GRUPPEN = [["Diagramme verstehen", "Wie im Test: Formen erkennen und fehlende Diagramme zeichnen."],
       ["Diagramme auswerten", "Steigung, Fläche, Sekante und Tangente. Und: Welche Behauptung stimmt?"],
-      ["Rechnen mit Bewegungen", "Gleichförmig, gleichmäßig beschleunigt und im freien Fall."]];
+      ["Rechnen mit Bewegungen", "Gleichförmig, gleichmäßig beschleunigt und im freien Fall."],
+      ["Alles zusammen", "Sachaufgaben, in denen du mehrere Bausteine kombinierst, wie in der Klausur."]];
     var symbole = [];
     GRUPPEN.forEach(function (g, gi) {
       var kopf = h("div", { class: "gruppe" }, haupt);
@@ -1793,7 +2018,7 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
       });
     });
     // gemischtes Training als Band
-    var mixGel = anzahlGeloest("G") + anzahlGeloest("W") + anzahlGeloest("F") + anzahlGeloest("S") + anzahlGeloest("D");
+    var mixGel = anzahlGeloest("G") + anzahlGeloest("W") + anzahlGeloest("F") + anzahlGeloest("S") + anzahlGeloest("D") + anzahlGeloest("M");
     var band = h("button", { class: "mixband", type: "button" }, haupt);
     var mcv = h("canvas", { class: "kachel-sym" }, band); symbole.push([mcv, "mix", "#ffffff"]);
     var mt = h("span", { class: "mix-text" }, band);
@@ -2252,7 +2477,7 @@ table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
           var ok = o.wahl === t.richtig;
           o.btns.forEach(function (x, i) { x.className = i === o.wahl ? (ok ? "richtig" : "falsch") : ""; });
           o.rm.className = ok ? "rm ok" : "rm nein";
-          o.rm.innerHTML = ok ? "Richtig." + (t.erkl ? " " + t.erkl : "") : "Das stimmt nicht. Lies die Antworten noch einmal genau und prüfe sie am Diagramm.";
+          o.rm.innerHTML = ok ? "Richtig." + (t.erkl ? " " + t.erkl : "") : "Das stimmt nicht. Lies die Antworten noch einmal genau und prüfe sie " + (A.bild ? "am Diagramm." : "mit deinen Ergebnissen.");
           if (!ok) alle = false;
         }
       });
