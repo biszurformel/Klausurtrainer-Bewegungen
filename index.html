@@ -1,0 +1,2364 @@
+<meta charset="UTF-8">
+<title>Klausurtrainer Bewegungen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root {
+  --blau: #1f4fbf; --blau2: #e8eefb; --rot: #c0272d; --rotH: #fbeaea; --gruen: #1d7a3a; --gruenH: #e6f4ea;
+  --grau: #5b6270; --hell: #f4f5f7; --linie: #d5d9e0; --text: #1c2230; --gelb: #fff6d6; --gelbR: #e0b100;
+  --ui: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mathe: "Latin Modern Math", "CMU Serif", "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef0f4; color: var(--text); font-family: var(--ui); font-size: 17px; line-height: 1.5; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; background: none; border: 0; }
+.versteckt { display: none !important; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .4em; }
+h2 { font-size: 1.35em; } h3 { font-size: 1.1em; }
+p { margin: 0 0 .7em; }
+
+/* Kopf */
+header.kopf { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 3px solid var(--rot); box-shadow: 0 1px 6px rgba(0,0,0,.06); }
+.kopfzeile { display: flex; align-items: center; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 8px 16px; }
+.marke { font-weight: 700; font-size: 1.15em; }
+.marke small { display: block; font-weight: 400; font-size: .7em; color: var(--grau); }
+.kopfzeile .rechts { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px 14px 90px; }
+
+/* Bausteine */
+.karte { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.leiste { background: #e7e6e6; border: 2px solid var(--rot); border-radius: 10px; padding: 8px 12px; font-weight: 700; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.leiste .neben { font-weight: 400; color: var(--grau); font-size: .9em; }
+.k { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 2px solid var(--blau); color: var(--blau); background: #fff; font-weight: 600; }
+.k.voll { background: var(--blau); color: #fff; }
+.k.leise { border-color: var(--linie); color: var(--grau); font-weight: 500; }
+.k.rot { border-color: var(--rot); color: var(--rot); }
+.k.klein { min-height: 40px; padding: 6px 12px; font-size: .95em; }
+.k:disabled, .k.aus { opacity: .35; pointer-events: none; }
+.knopfzeile { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.chip { min-height: 40px; padding: 6px 12px; border: 1.5px solid var(--linie); border-radius: 20px; background: #fff; font-size: .92em; }
+.chip.aktiv { background: var(--blau); border-color: var(--blau); color: #fff; }
+.chip-extra { border-color: #c0272d; color: #c0272d; font-weight: 700; margin-left: auto; }
+.chip-extra.aktiv { background: #c0272d; border-color: #c0272d; color: #fff; }
+.leiste-extra { border-color: #6b1a1e; background: #f6e3e4; }
+.hinweis-extra { background: #f6e3e4; border-left: 4px solid #c0272d; border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: .92em; }
+.hinweis { color: var(--grau); font-size: .92em; }
+.box-ok { background: var(--gruenH); border: 1.5px solid #9ed3ae; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.box-fehler { background: var(--rotH); border: 1.5px solid #e7a9ab; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.box-tipp { background: var(--gelb); border: 1.5px solid #ecd27a; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.box-loesung { background: var(--blau2); border: 1.5px solid #b8c8ef; border-radius: 10px; padding: 10px 12px; margin-top: 10px; line-height: 2.1; overflow-x: auto; }
+.box-fehler ul, .box-ok ul { margin: 4px 0 0; padding-left: 20px; }
+
+/* Start */
+.held { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: center; color: #fff; border-radius: 20px; padding: 24px 26px; margin-bottom: 26px;
+  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.14), transparent 45%), linear-gradient(135deg, #16307a 0%, #1f4fbf 55%, #2f6fd6 100%);
+  box-shadow: 0 12px 30px rgba(22,48,122,.28); }
+@media (max-width: 720px) { .held { grid-template-columns: 1fr; padding: 20px; } }
+.held-zeile { font-size: .78em; letter-spacing: .08em; text-transform: uppercase; opacity: .8; font-weight: 600; }
+.held h1 { font-size: 2.05em; line-height: 1.12; margin: .25em 0 .4em; }
+.held p { opacity: .92; }
+.termine { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.termin { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 18px; padding: 4px 12px; font-size: .88em; }
+.termin b { color: #ffd54a; }
+.gesamt { display: flex; align-items: center; gap: 14px; background: rgba(0,0,0,.16); border-radius: 14px; padding: 10px 14px; }
+.gesamt-zahl { font-size: 1.9em; font-weight: 800; color: #ffd54a; min-width: 2.6em; }
+.gesamt-rechts { flex: 1; font-size: .85em; opacity: .95; }
+.gesamt-balken { height: 9px; background: rgba(255,255,255,.22); border-radius: 5px; overflow: hidden; margin-top: 6px; }
+.gesamt-balken i { display: block; height: 100%; background: #ffd54a; border-radius: 5px; }
+.held-bild { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 10px 10px 8px; }
+.held-cv { display: block; width: 100%; }
+.held-bu { font-size: .78em; opacity: .8; text-align: center; margin-top: 4px; }
+.gruppe { margin: 22px 2px 10px; }
+.gruppe h2 { font-size: 1.25em; margin: 0; }
+.gruppe p { color: var(--grau); font-size: .92em; margin: 2px 0 0; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+.kachel { --f: #1f4fbf; position: relative; text-align: left; background: #fff; border: 1px solid var(--linie); border-radius: 16px; padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 210px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(28,34,48,.06); transition: transform .15s ease, box-shadow .15s ease; }
+.kachel::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: var(--f); }
+.kachel:hover, .kachel:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(28,34,48,.13); }
+.kachel:active { transform: scale(.985); }
+.kachel-oben { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; }
+.kachel-nr { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; background: var(--f); color: #fff; font-weight: 800; font-size: 1.15em; display: flex; align-items: center; justify-content: center; }
+.kachel-sym { flex: 1; height: 56px; min-width: 0; background: #f5f7fb; background: color-mix(in srgb, var(--f) 8%, #fff); border-radius: 10px; }
+.kachel .titel { font-weight: 700; font-size: 1.08em; line-height: 1.25; }
+.kachel .text { color: var(--grau); font-size: .9em; flex: 1; }
+.kachel-fuss { display: flex; flex-direction: column; gap: 4px; }
+.balken { height: 7px; background: var(--hell); border-radius: 4px; overflow: hidden; }
+.balken i { display: block; height: 100%; background: var(--f, var(--gruen)); width: 0; border-radius: 4px; }
+.kachel .stand { font-size: .8em; color: var(--grau); }
+.kachel .los { font-size: .85em; font-weight: 700; color: var(--f); }
+.mixband { width: 100%; margin-top: 22px; display: flex; align-items: center; gap: 16px; text-align: left; color: #fff; border-radius: 16px; padding: 14px 18px;
+  background: linear-gradient(120deg, #c0272d, #d0681a 55%, #e0a000); box-shadow: 0 8px 22px rgba(192,39,45,.25); }
+.mixband .kachel-sym { flex: 0 0 90px; background: rgba(255,255,255,.15); }
+.mix-text { flex: 1; display: flex; flex-direction: column; font-size: .92em; }
+.mix-text b { font-size: 1.15em; }
+.mixband .los { font-weight: 800; white-space: nowrap; }
+.spielregeln { background: #fff; border: 1px solid var(--linie); border-left: 5px solid var(--rot); border-radius: 12px; padding: 12px 16px; margin-top: 22px; font-size: .92em; }
+.spielregeln ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Kopplung an Kurz und Kreide */
+.videozeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--linie); font-size: .9em; }
+.videozeile-titel { color: var(--grau); font-weight: 600; }
+a.vid { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: #1d3b2a; background: #eef6f0; border: 1.5px solid #9cc9ab; border-radius: 18px; padding: 5px 12px 5px 6px; min-height: 34px; touch-action: manipulation; }
+a.vid:active { transform: scale(.97); }
+.vid-play { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #c0272d; color: #fff; align-items: center; justify-content: center; font-size: .7em; padding-left: 2px; box-sizing: border-box; }
+.videos { margin-top: 26px; border-radius: 18px; padding: 18px 20px; color: #f3f1e8; background: radial-gradient(circle at 15% 0%, rgba(255,255,255,.08), transparent 50%), #23382d; box-shadow: inset 0 0 0 6px #6b4f32, 0 8px 22px rgba(0,0,0,.18); }
+.videos-kopf { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.videos-logo { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 12px; border: 2px solid rgba(243,241,232,.8); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2em; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+.videos-logo small { font-size: .5em; margin: 0 1px; opacity: .8; }
+.videos h2 { margin: 0; font-size: 1.25em; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+.videos p { margin: 2px 0 0; opacity: .85; font-size: .9em; }
+.videos-gitter { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+a.vkarte { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; background: rgba(255,255,255,.07); border: 1.5px solid rgba(243,241,232,.35); border-radius: 12px; padding: 8px 10px; min-height: 48px; touch-action: manipulation; }
+a.vkarte:hover { background: rgba(255,255,255,.13); }
+a.vkarte:active { transform: scale(.98); }
+a.vkarte .vid-play { width: 32px; height: 32px; font-size: 1em; font-weight: 800; padding-left: 0; flex: 0 0 auto; background: #f3f1e8; color: #23382d; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
+a.vkarte span:last-child { font-size: .9em; line-height: 1.25; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+a.vkarte small { opacity: .7; font-size: .85em; }
+.videos-hinweis { font-size: .8em !important; margin-top: 10px !important; opacity: .7 !important; }
+
+/* Formelsatz (LaTeX-Optik) */
+.formel { font-family: var(--mathe); font-size: 1.1em; white-space: nowrap; display: inline-block; vertical-align: middle; line-height: 1.3; }
+i, .formel i { font-family: var(--mathe); font-style: italic; }
+.formel i { padding-right: .07em; }
+.formel sup { font-size: .68em; vertical-align: .55em; line-height: 0; margin-left: .04em; }
+.bruch { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .14em; line-height: 1.15; font-size: .94em; }
+.bruch > span:first-child { border-bottom: .065em solid currentColor; padding: 0 .22em .1em; }
+.bruch > span:last-child { padding: .12em .22em 0; }
+.formel .bruch .bruch { font-size: .88em; }
+.gr { white-space: nowrap; }
+.op-r { margin: 0 .28em; }
+.op-m { margin: 0 .22em; }
+.einh { font-family: var(--mathe); font-style: normal; }
+.einh .bruch { font-size: .8em; }
+.wurzel { display: inline-flex; align-items: stretch; vertical-align: middle; position: relative; padding-left: .62em; margin: 0 .1em 0 .06em; }
+.wurzel .wz { position: absolute; left: 0; top: .03em; width: .66em; height: calc(100% - .03em); overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.wurzel .wz-d { stroke-width: 1.15px; }
+.wurzel .wz-k { stroke-width: 2.3px; }
+.wurzel .rad { border-top: .065em solid currentColor; padding: .16em .18em .04em .12em; display: inline-flex; align-items: center; }
+.box-loesung .formel, .box-tipp .formel { font-size: 1.18em; margin: .25em 0; white-space: normal; max-width: 100%; }
+.formel .bruch, .formel .wurzel, .formel .gr, .formel .op-m { white-space: nowrap; }
+table.tab { border-collapse: collapse; margin: 10px 0; font-size: .95em; }
+table.tab th, table.tab td { border: 1px solid #9aa2b1; padding: 6px 10px; text-align: center; min-width: 52px; }
+table.tab th { background: var(--hell); font-weight: 600; }
+
+/* Diagramme */
+canvas.diag { display: block; width: 100%; background: #fff; border-radius: 8px; }
+canvas.zeichnen { touch-action: none; }
+.diagkopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; font-weight: 600; }
+.diagkopf .marke2 { font-size: .8em; padding: 2px 10px; border-radius: 12px; background: var(--hell); color: var(--grau); font-weight: 600; }
+.diagkopf .marke2.zu { background: var(--gelb); color: #7a5b00; }
+.werte { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; font-size: .95em; }
+.werte .wert { font-family: var(--mathe); font-size: 1.1em; min-width: 150px; }
+
+/* Zuordnen */
+.geschichten { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.gesch { text-align: left; background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px 10px 48px; position: relative; min-height: 64px; font-size: .95em; }
+.gesch .bst { position: absolute; left: 10px; top: 9px; width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.gesch .zuord { position: absolute; right: 8px; bottom: 6px; font-weight: 700; color: var(--blau); font-size: .9em; }
+.gesch.gewaehlt { border-color: var(--blau); box-shadow: 0 0 0 3px rgba(31,79,191,.2); }
+.gesch.richtig { border-color: var(--gruen); background: var(--gruenH); }
+.gesch.falsch { border-color: var(--rot); background: var(--rotH); }
+.diagramme { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 760px) { .diagramme { grid-template-columns: repeat(2, 1fr); } }
+.dkarte { position: relative; background: #fff; border: 2px solid var(--linie); border-radius: 10px; padding: 4px; }
+.dkarte.gewaehlt { border-color: var(--blau); }
+.dkarte .belegt { position: absolute; left: 6px; bottom: 6px; background: var(--blau); color: #fff; border-radius: 12px; padding: 0 9px; font-weight: 700; font-size: .9em; }
+table.zuordtab { border-collapse: collapse; width: 100%; margin-top: 12px; }
+table.zuordtab th, table.zuordtab td { border: 1px solid #9aa2b1; padding: 6px 4px; text-align: center; font-weight: 600; }
+table.zuordtab td.richtig { background: var(--gruenH); color: var(--gruen); }
+table.zuordtab td.falsch { background: var(--rotH); color: var(--rot); }
+
+/* Aufgaben */
+.teil { border-top: 1px dashed var(--linie); padding-top: 10px; margin-top: 10px; }
+.teil .frage { margin-bottom: 6px; }
+.eingabe { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.eingabe input { font: inherit; font-size: 1.1em; width: 150px; min-height: 44px; padding: 6px 10px; border: 2px solid var(--linie); border-radius: 10px; text-align: right; }
+.eingabe input.richtig { border-color: var(--gruen); background: var(--gruenH); }
+.eingabe input.falsch { border-color: var(--rot); background: var(--rotH); }
+.mc { display: flex; flex-direction: column; gap: 8px; }
+.mc button { text-align: left; border: 2px solid var(--linie); border-radius: 10px; padding: 10px 12px; background: #fff; min-height: 44px; }
+.mc button.gewaehlt { border-color: var(--blau); background: var(--blau2); }
+.mc button.richtig { border-color: var(--gruen); background: var(--gruenH); }
+.mc button.falsch { border-color: var(--rot); background: var(--rotH); }
+.rm { margin-top: 6px; font-size: .95em; }
+.rm.ok { color: var(--gruen); font-weight: 600; }
+.rm.nein { color: var(--rot); }
+.werkzeug { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; font-size: .92em; color: var(--grau); }
+.zweispalt { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .zweispalt { grid-template-columns: 1fr; } }
+.fuss { text-align: center; color: var(--grau); font-size: .8em; margin-top: 30px; }
+</style>
+<header class="kopf"><div class="kopfzeile">
+  <div class="marke">Klausurtrainer Bewegungen<small>Physik 11 · t-s-, t-v- und t-a-Diagramme, Weg-Zeit-Gesetz, freier Fall</small></div>
+  <div class="rechts"><button class="k klein leise versteckt" id="knopfStart" type="button">Zur Übersicht</button></div>
+</div></header>
+<main id="haupt"></main>
+<script>
+// ===================== Klausurtrainer Bewegungen · Rechenkern =====================
+// Wird von der Lernumgebung (Browser) und vom Prüfskript (Node) gleich benutzt.
+(function (root) {
+  "use strict";
+  var K = {};
+
+  // ---------- Zufall mit Startwert (mulberry32) ----------
+  K.rng = function (seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  K.ganz = function (r, a, b) { return a + Math.floor(r() * (b - a + 1)); };
+  K.wahl = function (r, arr) { return arr[Math.floor(r() * arr.length)]; };
+  K.mischen = function (r, arr) {
+    var a = arr.slice(), i, j, x;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; }
+    return a;
+  };
+
+  // ---------- Bewegungsmodell ----------
+  // m = { v0, s0, p: [[Dauer, a, vSprung?], …] }. vSprung: v springt zu Beginn der Phase auf diesen Wert.
+  K.phasen = function (m) {
+    var t = 0, s = m.s0 || 0, v = m.v0, out = [];
+    m.p.forEach(function (q) {
+      var d = q[0], a = q[1], sprung = q.length > 2;
+      if (sprung) v = q[2];
+      var v1 = v + a * d, s1 = s + v * d + 0.5 * a * d * d;
+      out.push({ t0: t, t1: t + d, d: d, a: a, v0: v, v1: v1, s0: s, s1: s1, sprung: sprung });
+      t += d; v = v1; s = s1;
+    });
+    return out;
+  };
+  K.dauer = function (m) { var T = 0; m.p.forEach(function (q) { T += q[0]; }); return T; };
+  K.hatSprung = function (m) { return m.p.some(function (q) { return q.length > 2; }); };
+  // Phase zum Zeitpunkt t; an Grenzen zählt die spätere Phase (rechtsseitig), am Ende die letzte
+  K.phaseBei = function (P, t) {
+    var i;
+    for (i = 0; i < P.length; i++) if (t < P[i].t1 - 1e-9) return P[i];
+    return P[P.length - 1];
+  };
+  K.sBei = function (m, t) { var ph = K.phaseBei(K.phasen(m), t), u = t - ph.t0; return ph.s0 + ph.v0 * u + 0.5 * ph.a * u * u; };
+  K.vBei = function (m, t) { var ph = K.phaseBei(K.phasen(m), t), u = t - ph.t0; return ph.v0 + ph.a * u; };
+  K.aBei = function (m, t) { return K.phaseBei(K.phasen(m), t).a; };
+
+  // ---------- Grobe Formsignatur (nur Vorzeichen) für eindeutige Zuordnung ----------
+  // Zwei Geschichten gelten als verwechselbar, sobald ihre Signaturen in einer Diagrammart gleich sind.
+  // Die Signatur ist absichtlich grob: Größenverhältnisse (halb so schnell, genauso schnell) zählen nicht.
+  K.vz = function (x) { return Math.abs(x) < 1e-9 ? "0" : (x > 0 ? "+" : "-"); };
+  K.signatur = function (m, art) {
+    var teile = K.phasen(m).map(function (ph) {
+      if (art === "a") return K.vz(ph.a);
+      return K.vz(ph.v0) + K.vz(ph.v1) + K.vz(ph.a);
+    });
+    var out = [];
+    teile.forEach(function (x) { if (out[out.length - 1] !== x) out.push(x); });
+    return art + ":" + out.join("|");
+  };
+
+  // ---------- Zahlen deutsch ----------
+  K.runde = function (x, n) { var f = Math.pow(10, n); return Math.round(x * f + (x >= 0 ? 1e-9 : -1e-9)) / f; };
+  K.zahl = function (x, nk) {
+    var r = nk === undefined ? K.runde(x, 3) : K.runde(x, nk);
+    if (Math.abs(r) < 1e-12) r = 0;
+    var s = nk === undefined ? String(Math.abs(r)) : Math.abs(r).toFixed(nk);
+    s = s.replace(".", ",");
+    var teile = s.split(","), g = teile[0];
+    if (g.length > 4) g = g.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    s = g + (teile.length > 1 ? "," + teile[1] : "");
+    return (r < 0 ? "−" : "") + s;
+  };
+  // gerundet auf n Nachkommastellen, aber ohne überflüssige Nullen
+  K.zahlG = function (x, n) { return K.zahl(K.runde(x, n)); };
+  K.leseZahl = function (s) {
+    if (s === null || s === undefined) return NaN;
+    s = String(s).replace(/−/g, "-").replace(/[\s ]/g, "").replace(",", ".");
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+    return parseFloat(s);
+  };
+  K.gleich = function (a, b, tol) { return Math.abs(a - b) <= tol + 1e-9; };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = K; else root.K = K;
+})(this);
+
+// ===================== Klausurtrainer Bewegungen · Bereich 1: Geschichten und Diagramme =====================
+(function (root) {
+  "use strict";
+  var K = (typeof module !== "undefined" && module.exports) ? require("./kern.js") : root.K;
+  var G = {};
+
+  // Bewegungsmuster als Folge von Abschnitten [Dauer, v am Anfang, v am Ende, Sprung?] (nur die Form zählt)
+  G.MUSTER = {
+    konst:                [[6, 3, 3]],
+    los:                  [[6, 0, 5]],
+    schneller:            [[6, 2, 5]],
+    bremsHalt:            [[5, 5, 0]],
+    bremsHaltWarten:      [[4, 5, 0], [3, 0, 0]],
+    konstBremsHalt:       [[3, 4, 4], [4, 4, 0]],
+    konstBremsHaltWarten: [[2.5, 4, 4], [3, 4, 0], [2.5, 0, 0]],
+    losKonst:             [[3, 0, 4], [4, 4, 4]],
+    losKonstBrems:        [[2.5, 0, 4], [3, 4, 4], [2.5, 4, 0]],
+    losKonstBremsWarten:  [[2, 0, 4], [2.5, 4, 4], [2, 4, 0], [2, 0, 0]],
+    losBrems:             [[4, 0, 4], [4, 4, 0]],
+    konstBremsKonst:      [[2.5, 4, 4], [2, 4, 2], [3, 2, 2]],
+    konstSchnellerKonst:  [[2.5, 2, 2], [2, 2, 4], [3, 4, 4]],
+    konstSchneller:       [[3, 2, 2], [4, 2, 5]],
+    schnellerBrems:       [[3, 2, 4], [3, 4, 2]],
+    bremsKonst:           [[3, 5, 2], [4, 2, 2]],
+    wurf:                 [[8, 4, -4]],
+    hinStehZurueck:       [[3, 3, 3], [1.5, 0, 0, 1], [3, -3, -3, 1]],
+    abprallLangsamer:     [[4, 3, 3], [4, -1.5, -1.5, 1]],
+    wende:                [[4, 3, 3], [4, -3, -3, 1]],
+    gehStehGeh:           [[3, 2, 2], [1.5, 0, 0, 1], [3, 2, 2, 1]],
+    bremsWartenZurueck:   [[3, 3, 0], [2, 0, 0], [3, 0, -3]],
+    warteLos:             [[2.5, 0, 0], [5, 0, 5]],
+    warteLosKonst:        [[2, 0, 0], [3, 0, 4], [3, 4, 4]],
+    sprungKonst:          [[2.5, 0, 0], [5, 3, 3, 1]],
+    zweiTempoLangsamer:   [[4, 4, 4], [4, 2, 2, 1]],
+    zweiTempoSchneller:   [[4, 2, 2], [4, 4, 4, 1]]
+  };
+
+  G.GESCHICHTEN = [
+    ["konst", "Ein Zug fährt mit konstanter Geschwindigkeit an einem Bahnsteig vorbei, ohne zu halten."],
+    ["konst", "Eine Joggerin läuft mit gleichbleibendem Tempo eine gerade Strecke entlang."],
+    ["konst", "Ein Containerschiff fährt mit konstanter Geschwindigkeit geradeaus durch einen Kanal."],
+    ["konst", "Ein Förderband transportiert ein Paket mit konstanter Geschwindigkeit."],
+    ["konst", "Ein Radfahrer fährt mit konstanter Geschwindigkeit auf einem geraden Radweg."],
+    ["los", "Ein Auto fährt bei Grün an der Ampel los und wird die ganze Zeit gleichmäßig schneller."],
+    ["los", "Ein Stein wird von einer Brücke fallen gelassen und fällt ins Wasser (ohne Luftwiderstand)."],
+    ["los", "Ein Flugzeug startet aus dem Stand und wird auf der Startbahn gleichmäßig schneller."],
+    ["los", "Eine Kugel wird oben auf einer schiefen Ebene losgelassen und rollt gleichmäßig schneller werdend hinunter."],
+    ["los", "Ein Apfel löst sich vom Ast und fällt zu Boden (ohne Luftwiderstand)."],
+    ["schneller", "Ein Auto fährt auf der Landstraße und wird zum Überholen die ganze Zeit gleichmäßig schneller."],
+    ["schneller", "Ein Radfahrer rollt mit Schwung auf eine Gefällstrecke und wird dort gleichmäßig schneller."],
+    ["schneller", "Ein Zug rollt langsam aus dem Bahnhof und wird dabei die ganze Zeit gleichmäßig schneller."],
+    ["schneller", "Ein Ball wird senkrecht nach unten geworfen und fällt (ohne Luftwiderstand)."],
+    ["bremsHalt", "Ein Eishockeypuck gleitet über das Eis und wird gleichmäßig langsamer, bis er liegen bleibt."],
+    ["bremsHalt", "Eine Radfahrerin bremst gleichmäßig vor einer roten Ampel, bis sie steht."],
+    ["bremsHalt", "Ein Schlitten rutscht in den flachen Auslauf und wird gleichmäßig langsamer, bis er stillsteht."],
+    ["bremsHalt", "Ein Curlingstein gleitet über das Eis und wird gleichmäßig langsamer, bis er liegen bleibt."],
+    ["bremsHaltWarten", "Eine Straßenbahn bremst gleichmäßig, bis sie an der Haltestelle steht. Dann wartet sie dort."],
+    ["bremsHaltWarten", "Ein Taxi bremst gleichmäßig ab, hält am Straßenrand und wartet dort auf einen Fahrgast."],
+    ["bremsHaltWarten", "Ein Zug bremst gleichmäßig bis zum Halt im Bahnhof und steht dann eine Weile am Bahnsteig."],
+    ["bremsHaltWarten", "Ein Wagen auf der Fahrbahn wird gleichmäßig langsamer, bleibt stehen und steht danach still."],
+    ["konstBremsHalt", "Ein Bus fährt mit konstanter Geschwindigkeit auf eine rote Ampel zu. Dann bremst er gleichmäßig, bis er steht."],
+    ["konstBremsHalt", "Eine Skifahrerin fährt mit konstanter Geschwindigkeit ins Ziel und bremst danach gleichmäßig bis zum Stillstand."],
+    ["konstBremsHalt", "Ein Flugzeug rollt mit konstanter Geschwindigkeit über das Rollfeld und bremst dann gleichmäßig, bis es steht."],
+    ["konstBremsHalt", "Ein Kanu gleitet mit konstanter Geschwindigkeit und wird dann gleichmäßig langsamer, bis es stillsteht."],
+    ["konstBremsHaltWarten", "Ein Bus fährt mit konstanter Geschwindigkeit auf eine Haltestelle zu, bremst gleichmäßig und steht dann an der Haltestelle."],
+    ["konstBremsHaltWarten", "Ein Lieferwagen fährt mit konstanter Geschwindigkeit, bremst gleichmäßig vor einem Zebrastreifen und wartet dort."],
+    ["konstBremsHaltWarten", "Eine Rangierlok fährt mit konstanter Geschwindigkeit auf einen Prellbock zu, bremst gleichmäßig und steht dann still."],
+    ["konstBremsHaltWarten", "Ein Aufzug fährt mit konstanter Geschwindigkeit nach oben, bremst gleichmäßig im fünften Stock und hält dort, während die Türen aufgehen."],
+    ["losKonst", "Eine Sprinterin startet aus dem Startblock und wird gleichmäßig schneller. Danach läuft sie mit konstanter Geschwindigkeit ins Ziel."],
+    ["losKonst", "Ein Radfahrer startet oben auf einem Hügel aus dem Stand und rollt gleichmäßig schneller werdend hinab. Unten fährt er mit konstanter Geschwindigkeit weiter."],
+    ["losKonst", "Ein ICE fährt aus dem Bahnhof an und wird gleichmäßig schneller, bis er seine Reisegeschwindigkeit erreicht. Diese hält er dann konstant."],
+    ["losKonst", "Ein Aufzug fährt im Erdgeschoss los und wird gleichmäßig schneller. Dann fährt er mit konstanter Geschwindigkeit nach oben."],
+    ["losKonst", "Ein Motorroller fährt an der Ampel los, beschleunigt gleichmäßig und fährt dann mit konstanter Geschwindigkeit weiter."],
+    ["losKonstBrems", "Ein Aufzug fährt im Erdgeschoss los und wird gleichmäßig schneller. Dann fährt er mit konstanter Geschwindigkeit nach oben und bremst zum Schluss gleichmäßig, bis er hält."],
+    ["losKonstBrems", "Eine S-Bahn fährt an einer Station los und wird gleichmäßig schneller. Sie fährt mit konstanter Geschwindigkeit weiter und bremst an der nächsten Station gleichmäßig bis zum Halt."],
+    ["losKonstBrems", "Ein Rennwagen startet in der Boxengasse und beschleunigt gleichmäßig. Er fährt mit konstanter Geschwindigkeit und bremst am Ende gleichmäßig, bis er steht."],
+    ["losKonstBrems", "Eine Seilbahnkabine fährt an der Talstation los und wird gleichmäßig schneller. Dann fährt sie konstant und bremst vor der Bergstation gleichmäßig bis zum Stillstand."],
+    ["losKonstBremsWarten", "Ein Aufzug fährt im Erdgeschoss los und wird gleichmäßig schneller. Er fährt konstant nach oben, bremst gleichmäßig und bleibt dann im dritten Stock stehen."],
+    ["losKonstBremsWarten", "Ein Bus fährt an der Haltestelle los, wird gleichmäßig schneller, fährt konstant und bremst gleichmäßig. An der nächsten Haltestelle wartet er dann."],
+    ["losKonstBremsWarten", "Eine U-Bahn fährt an, wird gleichmäßig schneller, fährt konstant weiter und bremst gleichmäßig. Danach steht sie eine Weile an der nächsten Station."],
+    ["losBrems", "Ein Mofa fährt an einer Ampel los und wird gleichmäßig schneller. Dann bremst es gleichmäßig, bis es an der nächsten Ampel steht."],
+    ["losBrems", "Ein Kind fährt mit dem Tretroller los und wird gleichmäßig schneller. Sofort danach bremst es gleichmäßig, bis es steht."],
+    ["losBrems", "Ein Schlitten startet aus dem Stand, wird am Hang gleichmäßig schneller und im flachen Auslauf gleichmäßig langsamer, bis er stillsteht."],
+    ["losBrems", "Eine Straßenbahn fährt an einer Haltestelle los und wird gleichmäßig schneller. Ohne konstant zu fahren, bremst sie gleichmäßig bis zur nächsten Haltestelle."],
+    ["konstBremsKonst", "Eine Radfahrerin fährt mit konstanter Geschwindigkeit. Vor einer Baustelle bremst sie gleichmäßig auf die halbe Geschwindigkeit ab und fährt so weiter."],
+    ["konstBremsKonst", "Ein Auto fährt mit konstanter Geschwindigkeit auf der Landstraße. Am Ortseingang bremst es gleichmäßig ab und fährt dann mit kleinerer konstanter Geschwindigkeit weiter."],
+    ["konstBremsKonst", "Ein Golfcart fährt mit konstanter Geschwindigkeit. Vor einer schmalen Brücke bremst es gleichmäßig auf eine kleinere Geschwindigkeit ab und fährt so über die Brücke."],
+    ["konstBremsKonst", "Ein Frachtschiff fährt mit konstanter Geschwindigkeit. Vor dem Hafen wird es gleichmäßig langsamer und fährt dann mit kleinerer konstanter Geschwindigkeit in den Hafen ein."],
+    ["konstSchnellerKonst", "Ein Lkw fährt mit konstanter Geschwindigkeit. Auf der Autobahnauffahrt beschleunigt er gleichmäßig und fährt dann mit höherer konstanter Geschwindigkeit weiter."],
+    ["konstSchnellerKonst", "Eine Läuferin läuft mit konstantem Tempo. Auf der Zielgeraden zieht sie gleichmäßig an und läuft mit höherem konstanten Tempo ins Ziel."],
+    ["konstSchnellerKonst", "Ein Zug fährt langsam und konstant durch eine Baustelle. Danach beschleunigt er gleichmäßig und fährt mit höherer konstanter Geschwindigkeit weiter."],
+    ["konstSchnellerKonst", "Ein Radfahrer fährt konstant, tritt auf einem kurzen Stück gleichmäßig schneller und fährt dann mit höherer konstanter Geschwindigkeit weiter."],
+    ["konstSchneller", "Ein Auto fährt mit konstanter Geschwindigkeit auf einer Landstraße. Zum Überholen wird es dann gleichmäßig schneller."],
+    ["konstSchneller", "Ein Motorrad fährt mit konstanter Geschwindigkeit durch den Ort. Am Ortsausgang wird es gleichmäßig schneller."],
+    ["konstSchneller", "Eine Inlinerin rollt mit konstanter Geschwindigkeit und erreicht dann ein Gefälle, auf dem sie gleichmäßig schneller wird."],
+    ["konstSchneller", "Ein Flugzeug rollt mit konstanter Geschwindigkeit zur Startbahn und beschleunigt dort gleichmäßig für den Start."],
+    ["schnellerBrems", "Ein Auto wird zum Überholen gleichmäßig schneller. Danach bremst es gleichmäßig wieder auf seine alte Geschwindigkeit ab."],
+    ["schnellerBrems", "Ein Skilangläufer wird bergab gleichmäßig schneller. Im folgenden Anstieg wird er gleichmäßig langsamer, bleibt aber in Bewegung."],
+    ["schnellerBrems", "Ein Radfahrer rollt in eine Senke und wird gleichmäßig schneller. Auf der Gegensteigung wird er gleichmäßig langsamer, ohne anzuhalten."],
+    ["bremsKonst", "Eine Radfahrerin rollt auf einen Feldweg und wird gleichmäßig langsamer. Danach fährt sie mit kleinerer konstanter Geschwindigkeit weiter."],
+    ["bremsKonst", "Ein Auto fährt zu schnell in eine Tempo-30-Zone. Es bremst sofort gleichmäßig auf 30 km/h und fährt dann konstant weiter."],
+    ["bremsKonst", "Eine Fähre wird vor der Hafeneinfahrt gleichmäßig langsamer und fährt dann mit kleinerer konstanter Geschwindigkeit weiter."],
+    ["wurf", "Ein Ball wird senkrecht nach oben geworfen. Er kehrt am höchsten Punkt um und fällt zurück in die Hand (ohne Luftwiderstand)."],
+    ["wurf", "Ein Skateboarder rollt eine Rampe hinauf und wird dabei gleichmäßig langsamer. Oben kehrt er um und rollt die Rampe wieder hinunter."],
+    ["wurf", "Ein Wagen wird auf einer schiefen Ebene nach oben angestoßen. Er wird gleichmäßig langsamer, kehrt um und rollt gleichmäßig schneller werdend zurück."],
+    ["wurf", "Eine Murmel rollt eine Rinne hinauf und wird dabei gleichmäßig langsamer. Am höchsten Punkt kehrt sie um und rollt wieder hinunter."],
+    ["wurf", "Ein Kind wirft einen Ball senkrecht nach oben und fängt ihn in derselben Höhe wieder auf (ohne Luftwiderstand)."],
+    ["wurf", "Ein Stein wird von einer Brücke senkrecht nach oben geworfen. Er kehrt um und fällt an der Brücke vorbei ins Wasser (ohne Luftwiderstand)."],
+    ["hinStehZurueck", "Ein Hund rennt mit konstanter Geschwindigkeit zu einem Stock, bleibt kurz stehen und rennt genauso schnell zum Startpunkt zurück."],
+    ["hinStehZurueck", "Ein Postbote geht mit konstanter Geschwindigkeit zu einem Briefkasten, bleibt kurz stehen und geht genauso schnell zu seinem Auto zurück."],
+    ["hinStehZurueck", "Ein Saugroboter fährt mit konstanter Geschwindigkeit bis zur Wand, steht kurz und fährt genauso schnell zurück."],
+    ["hinStehZurueck", "Eine Schwimmerin schwimmt mit konstanter Geschwindigkeit eine Bahn, ruht sich kurz am Beckenrand aus und schwimmt genauso schnell zurück."],
+    ["abprallLangsamer", "Ein Spielzeugauto fährt mit konstanter Geschwindigkeit gegen eine Wand. Es prallt ab und rollt mit kleinerer konstanter Geschwindigkeit zurück."],
+    ["abprallLangsamer", "Ein Billardball rollt mit konstanter Geschwindigkeit gegen die Bande und rollt mit kleinerer konstanter Geschwindigkeit zurück."],
+    ["abprallLangsamer", "Ein Puck gleitet mit konstanter Geschwindigkeit gegen die Bande und gleitet danach langsamer, aber konstant zurück."],
+    ["wende", "Ein Läufer läuft beim Pendellauf mit konstanter Geschwindigkeit zur Wendemarke und sofort genauso schnell zurück."],
+    ["wende", "Eine Schwimmerin schwimmt mit konstanter Geschwindigkeit zum Beckenrand, macht eine Rollwende und schwimmt sofort genauso schnell zurück."],
+    ["wende", "Ein Tischtennisball rollt mit konstanter Geschwindigkeit gegen eine Wand und rollt genauso schnell zurück."],
+    ["gehStehGeh", "Ein Fußgänger geht mit konstanter Geschwindigkeit. Er bleibt kurz vor einem Schaufenster stehen und geht dann genauso schnell weiter."],
+    ["gehStehGeh", "Ein Wanderer geht mit konstanter Geschwindigkeit, macht eine kurze Trinkpause und geht genauso schnell weiter."],
+    ["gehStehGeh", "Eine Rangierlok fährt mit konstanter Geschwindigkeit, hält kurz an einem Signal und fährt genauso schnell weiter. Die Geschwindigkeit ändert sich jeweils sprunghaft."],
+    ["bremsWartenZurueck", "Eine Rangierlok bremst gleichmäßig, bis sie steht. Sie wartet an der Weiche und fährt dann gleichmäßig schneller werdend in die Gegenrichtung."],
+    ["bremsWartenZurueck", "Ein Auto rollt vorwärts in eine Parklücke und bremst gleichmäßig bis zum Stillstand. Nach einer kurzen Pause fährt es gleichmäßig schneller werdend rückwärts wieder heraus."],
+    ["bremsWartenZurueck", "Ein Gabelstapler fährt auf ein Regal zu und bremst gleichmäßig, bis er steht. Er lädt eine Palette auf und fährt dann gleichmäßig schneller werdend rückwärts davon."],
+    ["warteLos", "Ein Auto steht zunächst einige Sekunden an einer roten Ampel. Bei Grün fährt es los und wird gleichmäßig schneller."],
+    ["warteLos", "Eine Kugel hängt zunächst ruhig an einem Elektromagneten. Dann wird sie losgelassen und fällt (ohne Luftwiderstand)."],
+    ["warteLos", "Eine Sprinterin wartet einige Sekunden im Startblock auf den Schuss. Dann wird sie gleichmäßig schneller."],
+    ["warteLosKonst", "Ein Bus wartet an der Haltestelle. Dann fährt er los, wird gleichmäßig schneller und fährt mit konstanter Geschwindigkeit weiter."],
+    ["warteLosKonst", "Ein Aufzug steht zunächst mit offenen Türen im Erdgeschoss. Dann fährt er los, wird gleichmäßig schneller und fährt mit konstanter Geschwindigkeit nach oben."],
+    ["warteLosKonst", "Ein Förderband steht still. Dann läuft es gleichmäßig schneller werdend an und läuft danach mit konstanter Geschwindigkeit."],
+    ["sprungKonst", "Eine Modelleisenbahn steht still und fährt dann plötzlich mit konstanter Geschwindigkeit los. Die Geschwindigkeit ändert sich dabei sprunghaft."],
+    ["sprungKonst", "Ein Fußgänger wartet an der Ampel. Bei Grün geht er sofort mit konstanter Geschwindigkeit los. Die Geschwindigkeit ändert sich dabei sprunghaft."],
+    ["zweiTempoLangsamer", "Eine Wanderin geht zügig mit konstanter Geschwindigkeit. Ab dem Anstieg geht sie mit kleinerer konstanter Geschwindigkeit weiter. Der Wechsel erfolgt sprunghaft."],
+    ["zweiTempoLangsamer", "Ein Schiff fährt mit konstanter Geschwindigkeit und wechselt an der Hafeneinfahrt sprunghaft auf eine kleinere konstante Geschwindigkeit."],
+    ["zweiTempoSchneller", "Ein Läufer läuft die erste Hälfte mit konstanter Geschwindigkeit. Ab der Hälfte läuft er mit größerer konstanter Geschwindigkeit. Der Wechsel erfolgt sprunghaft."],
+    ["zweiTempoSchneller", "Ein Förderband läuft langsam und konstant. Dann wird es auf eine größere konstante Geschwindigkeit umgeschaltet. Der Wechsel erfolgt sprunghaft."],
+    ["bremsKonst", "Ein Motorboot fährt in eine Tempozone ein, wird gleichmäßig langsamer und fährt dann mit kleinerer konstanter Geschwindigkeit weiter."],
+    ["konst", "Eine Rolltreppenstufe bewegt sich mit konstanter Geschwindigkeit nach oben."],
+    ["losKonst", "Ein Fahrstuhl in einem Bergwerk fährt aus dem Stand los, wird gleichmäßig schneller und fährt dann mit konstanter Geschwindigkeit nach unten."]
+  ];
+
+  // Modell aus einem Muster; f variiert Dauern und Geschwindigkeiten leicht, die Form bleibt gleich
+  G.modell = function (name, r) {
+    var abschn = G.MUSTER[name], fv = r ? 0.8 + 0.4 * r() : 1, p = [], v0 = abschn[0][1] * fv;
+    abschn.forEach(function (q, i) {
+      var d = q[0] * (r ? 0.8 + 0.4 * r() : 1), va = q[1] * fv, ve = q[2] * fv, a = (ve - va) / d;
+      if (q[3]) p.push([d, a, va]); else p.push([d, a]);
+    });
+    return { v0: v0, s0: 0, p: p };
+  };
+  G.signaturen = function (name) { var m = G.modell(name); return { s: K.signatur(m, "s"), v: K.signatur(m, "v"), a: K.signatur(m, "a") }; };
+  G.mitSprung = function (name) { return G.MUSTER[name].some(function (q) { return q.length > 3; }); };
+
+  // ---------- Runde mit acht Geschichten und acht Diagrammen, eindeutig zuordenbar ----------
+  // Bedingung: Das Diagramm von Geschichte j (Art X) passt zu keiner anderen Geschichte i der Runde,
+  // das heißt sig_X(i) ≠ sig_X(j) für alle i ≠ j. Damit hat jede Geschichte genau ein passendes Diagramm.
+  G.runde = function (nr) {
+    var r = K.rng(7919 * nr + 20261211), versuch, i;
+    for (versuch = 0; versuch < 500; versuch++) {
+      var reihe = K.mischen(r, G.GESCHICHTEN.map(function (g, idx) { return idx; }));
+      var wahl = [];
+      for (i = 0; i < reihe.length && wahl.length < 8; i++) {
+        var g = G.GESCHICHTEN[reihe[i]], sig = G.signaturen(g[0]);
+        var arten = K.mischen(r, G.mitSprung(g[0]) ? ["s", "v"] : ["s", "v", "a"]);
+        var k, gefunden = null;
+        for (k = 0; k < arten.length && !gefunden; k++) {
+          var X = arten[k], ok = wahl.every(function (w) {
+            return w.sig[w.art] !== sig[w.art] && w.sig[X] !== sig[X];
+          });
+          if (ok) gefunden = X;
+        }
+        if (gefunden) wahl.push({ idx: reihe[i], muster: g[0], text: g[1], art: gefunden, sig: sig });
+      }
+      if (wahl.length < 8) continue;
+      var anz = { s: 0, v: 0, a: 0 };
+      wahl.forEach(function (w) { anz[w.art]++; });
+      if (anz.s < 2 || anz.v < 2 || anz.a < 2) continue;
+      // Diagramme mischen und mit leicht variierten Modellen zeichnen
+      var reihenfolge = K.mischen(r, [0, 1, 2, 3, 4, 5, 6, 7]);
+      wahl.forEach(function (w, j) { w.diagramm = reihenfolge[j] + 1; w.modell = G.modell(w.muster, r); });
+      return { nr: nr, geschichten: wahl };
+    }
+    return null;
+  };
+
+  // ---------- Beschreibung der Form in Worten (für die Rückmeldung) ----------
+  var WORT = {
+    v: { "000": "liegt auf der t-Achse (Stillstand)", "++0": "verläuft waagerecht oberhalb der t-Achse (konstante Geschwindigkeit)",
+      "--0": "verläuft waagerecht unterhalb der t-Achse (konstant rückwärts)", "0++": "steigt von null aus an (gleichmäßig schneller aus dem Stand)",
+      "+++": "steigt (gleichmäßig schneller)", "++-": "fällt, bleibt aber oberhalb der t-Achse (gleichmäßig langsamer)",
+      "+0-": "fällt bis auf null (Bremsen bis zum Stillstand)", "+--": "fällt durch die t-Achse hindurch (Umkehr)",
+      "0--": "fällt von null aus ins Negative (rückwärts gleichmäßig schneller)", "---": "fällt weiter ins Negative (rückwärts schneller)",
+      "--+": "steigt unterhalb der t-Achse (rückwärts langsamer)", "-0+": "steigt bis auf null (rückwärts bremsen bis zum Stillstand)" },
+    s: { "000": "verläuft waagerecht (Stillstand)", "++0": "ist eine steigende Gerade (konstante Geschwindigkeit)",
+      "--0": "ist eine fallende Gerade (konstant rückwärts)", "0++": "beginnt waagerecht und wird immer steiler (aus dem Stand schneller)",
+      "+++": "steigt und wird immer steiler (schneller)", "++-": "steigt und wird flacher, aber nicht waagerecht (langsamer)",
+      "+0-": "steigt und wird flacher, bis sie waagerecht ist (Bremsen bis zum Stillstand)", "+--": "steigt bis zu einem höchsten Punkt und fällt dann wieder (Umkehr)",
+      "0--": "beginnt waagerecht und fällt immer steiler (rückwärts schneller)", "---": "fällt immer steiler",
+      "--+": "fällt und wird flacher", "-0+": "fällt und wird flacher, bis sie waagerecht ist" },
+    a: { "0": "liegt auf der t-Achse (a = 0)", "+": "verläuft waagerecht oberhalb der t-Achse (a positiv)", "-": "verläuft waagerecht unterhalb der t-Achse (a negativ)" }
+  };
+  G.NAME = { s: "t-s-Diagramm", v: "t-v-Diagramm", a: "t-a-Diagramm" };
+  G.beschreibe = function (name, art) {
+    var sig = G.signaturen(name)[art].split(":")[1].split("|");
+    var teile = sig.map(function (x) { return WORT[art][x] || x; });
+    // Liste von Abschnitten, jeweils „Der Graph …“ zu ergänzen
+    if (G.mitSprung(name) && art !== "a") teile.push("zeigt sprunghafte Änderungen der Geschwindigkeit (" + (art === "s" ? "Knicke" : "Lücken mit Sprüngen") + ")");
+    return teile;
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = G; else root.G = G;
+})(this);
+
+// ===================== Klausurtrainer Bewegungen · Bereich 2: Diagramme vervollständigen =====================
+// 200 Aufgaben: A (t-v gegeben), B (t-s mit Knicken gegeben), C (t-s mit Bögen gegeben), D (t-a gegeben).
+// Alle Phasengrenzen liegen auf ganzen Sekunden, v und a sind ganzzahlig. Damit liegen alle Orte zu
+// ganzen Sekunden auf Vielfachen von 0,5 m und lassen sich auf dem Gitter exakt eintragen.
+(function (root) {
+  "use strict";
+  var K = (typeof module !== "undefined" && module.exports) ? require("./kern.js") : root.K;
+  var V = {};
+  V.T = 8;
+  V.ANZAHL = { A: 70, B: 40, C: 50, D: 40 };
+
+  V.KONTEXTE = [
+    { nom: "Ein Radfahrer", der: "Der Radfahrer", pron: "er", rueck: false, amax: 2 },
+    { nom: "Eine Inlinerin", der: "Die Inlinerin", pron: "sie", rueck: false, amax: 2 },
+    { nom: "Ein Golfcart", der: "Das Golfcart", pron: "es", rueck: false, amax: 2 },
+    { nom: "Eine Läuferin", der: "Die Läuferin", pron: "sie", rueck: false, amax: 3 },
+    { nom: "Ein Tretroller", der: "Der Tretroller", pron: "er", rueck: false, amax: 2 },
+    { nom: "Eine Straßenbahn", der: "Die Straßenbahn", pron: "sie", rueck: false, amax: 1 },
+    { nom: "Ein Kart", der: "Das Kart", pron: "es", rueck: true, amax: 3 },
+    { nom: "Eine Rangierlok", der: "Die Rangierlok", pron: "sie", rueck: true, amax: 1 },
+    { nom: "Ein Skateboard", der: "Das Skateboard", pron: "es", rueck: true, amax: 3 },
+    { nom: "Ein Auto", der: "Das Auto", pron: "es", rueck: true, amax: 3 },
+    { nom: "Ein Aufzug", der: "Der Aufzug", pron: "er", rueck: true, amax: 1, senkrecht: true },
+    { nom: "Eine Drohne", der: "Die Drohne", pron: "sie", rueck: true, amax: 3, senkrecht: true }
+  ];
+
+  function aufteilen(r, k, minD) {
+    // k ganze Dauern ≥ minD mit Summe 8
+    var d = [], rest = V.T - k * minD, i;
+    for (i = 0; i < k; i++) d.push(minD);
+    while (rest > 0) { d[K.ganz(r, 0, k - 1)]++; rest--; }
+    return d;
+  }
+
+  // stetiges Modell mit ganzzahligem v und a
+  function stetig(r, rueckErlaubt) {
+    var k = K.ganz(r, 2, 4), d = aufteilen(r, k, 1), v0 = K.wahl(r, [0, 0, 1, 2, 2, 3, 4, 5]);
+    var p = [], v = v0, i;
+    for (i = 0; i < k; i++) {
+      var moegl = [];
+      [-3, -2, -1, 0, 1, 2, 3].forEach(function (a) {
+        var v1 = v + a * d[i];
+        if (v1 > 6 || v1 < (rueckErlaubt ? -4 : 0)) return;
+        if (p.length && p[p.length - 1][1] === a) return;
+        if (a !== 0 && Math.abs(a) * d[i] < 2 && d[i] < 2) return; // Bögen sichtbar: Änderung um mindestens 2 m/s oder Dauer ≥ 2 s
+        moegl.push(a);
+      });
+      if (!moegl.length) return null;
+      var a = K.wahl(r, moegl);
+      p.push([d[i], a]); v += a * d[i];
+    }
+    var m = { v0: v0, s0: 0, p: p };
+    if (!pruefeStetig(m, rueckErlaubt)) return null;
+    return m;
+  }
+  function pruefeStetig(m, rueckErlaubt) {
+    var P = K.phasen(m), i, erste = null, kurve = false, aWerte = {};
+    for (i = 0; i < P.length; i++) {
+      var ph = P[i];
+      if (ph.a !== 0 && ph.d >= 2) kurve = true;
+      aWerte[ph.a] = 1;
+      if (erste === null) { if (ph.v0 !== 0) erste = ph.v0; else if (ph.a !== 0) erste = ph.a; }
+    }
+    if (erste === null || erste < 0) return false;          // die erste Bewegung zählt positiv
+    if (!kurve || Object.keys(aWerte).length < 2) return false;
+    var s = werte(m, "s");
+    var mx = Math.max.apply(null, s), mn = Math.min.apply(null, s);
+    if (mx - mn > 44 || mx - mn < 6) return false;
+    var hatRueck = P.some(function (ph) { return ph.v0 < 0 || ph.v1 < 0; });
+    if (hatRueck !== !!rueckErlaubt) return false;
+    return true;
+  }
+  // Modell mit sprunghaften Geschwindigkeiten (stückweise konstant)
+  function sprunghaft(r) {
+    var k = K.ganz(r, 3, 4), d = aufteilen(r, k, 1), p = [], vor = null, i, erste = null;
+    for (i = 0; i < k; i++) {
+      var neg = r() < 0.4, moegl = (neg ? [-3, -2, -1, 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).filter(function (v) { return v !== vor; });
+      var v = K.wahl(r, moegl);
+      if (erste === null && v !== 0) erste = v;
+      p.push([d[i], 0, v]); vor = v;
+    }
+    if (erste === null || erste < 0) return null;
+    var m = { v0: p[0][2], s0: 0, p: p }, s = werte(m, "s");
+    var mx = Math.max.apply(null, s), mn = Math.min.apply(null, s);
+    if (mx - mn > 30 || mx - mn < 5) return null;
+    if (!p.some(function (q) { return q[2] === 0; }) && r() < 0.5) return null; // oft eine Haltephase wie im Test
+    return m;
+  }
+
+  // Werte: punkte (t = 0 … 8) oder stufen (Mitte jedes Sekundenintervalls)
+  function werte(m, art, modus) {
+    var out = [], i;
+    if (modus === "stufen") {
+      for (i = 0; i < V.T; i++) out.push(art === "a" ? K.aBei(m, i + 0.5) : K.vBei(m, i + 0.5));
+      return out;
+    }
+    for (i = 0; i <= V.T; i++) out.push(art === "s" ? K.sBei(m, i) : K.vBei(m, i));
+    return out;
+  }
+  V.werte = werte;
+
+  function schluessel(m) { return JSON.stringify([m.v0, m.p]); }
+
+  function kontextFuer(r, m) {
+    var rueck = K.phasen(m).some(function (ph) { return ph.v0 < 0 || ph.v1 < 0; });
+    var amax = Math.max.apply(null, m.p.map(function (q) { return Math.abs(q[1]); }));
+    var passend = V.KONTEXTE.filter(function (c) { return (!rueck || c.rueck) && c.amax >= amax; });
+    return K.wahl(r, passend.length ? passend : V.KONTEXTE.filter(function (c) { return c.rueck; }));
+  }
+
+  function aufgabenText(typ, c, m) {
+    var bezug = c.senkrecht ? " Der Ort s ist die Höhe über dem Startpunkt." : "";
+    var v0 = K.zahl(m.v0) + " m/s";
+    if (typ === "A") return c.nom + " bewegt sich auf einer geraden Strecke. Die Abbildung zeigt in der Mitte " + (c.pron === "er" ? "sein" : (c.pron === "sie" ? "ihr" : "sein")) + " t-v-Diagramm. Zum Zeitpunkt t = 0 s befindet " + kurz(c) + " sich am Ort s = 0 m." + bezug + " Zeichne das t-s-Diagramm und das t-a-Diagramm.";
+    if (typ === "B") return c.nom + " bewegt sich auf einer geraden Strecke. Die Abbildung zeigt oben das t-s-Diagramm." + bezug + " Die Geschwindigkeit ändert sich jeweils so schnell, dass du die Änderung als sprunghaft betrachten kannst. Zeichne das t-v-Diagramm und das t-a-Diagramm.";
+    if (typ === "C") return c.nom + " bewegt sich auf einer geraden Strecke. Die Abbildung zeigt oben das t-s-Diagramm." + bezug + " Zum Zeitpunkt t = 0 s hat " + kurz(c) + " die Geschwindigkeit v = " + v0 + ". Zeichne das t-v-Diagramm und das t-a-Diagramm.";
+    return c.nom + " bewegt sich auf einer geraden Strecke. Die Abbildung zeigt unten das t-a-Diagramm." + bezug + " Zum Zeitpunkt t = 0 s ist " + kurz(c) + " am Ort s = 0 m und hat die Geschwindigkeit v = " + v0 + ". Zeichne das t-v-Diagramm und das t-s-Diagramm.";
+  }
+  function kurz(c) { return c.pron; }
+
+  V.aufgaben = (function () {
+    var r = K.rng(20261211), liste = [], gesehen = {}, zaehl = { A: 0, B: 0, C: 0, D: 0 }, schutz = 0;
+    var plan = [];
+    ["A", "B", "C", "D"].forEach(function (typ) { var i; for (i = 0; i < V.ANZAHL[typ]; i++) plan.push(typ); });
+    plan.forEach(function (typ, idx) {
+      var m = null;
+      while (!m && schutz++ < 200000) {
+        var rueck = typ !== "B" && (zaehl[typ] % 4 === 3); // jede vierte Aufgabe mit Rückwärtsfahrt
+        m = typ === "B" ? sprunghaft(r) : stetig(r, rueck);
+        if (m && gesehen[schluessel(m)]) m = null;
+      }
+      gesehen[schluessel(m)] = 1; zaehl[typ]++;
+      var c = kontextFuer(r, m), gegeben, gesucht;
+      if (typ === "A") { gegeben = ["v"]; gesucht = [{ art: "s", modus: "punkte" }, { art: "a", modus: "stufen" }]; }
+      if (typ === "B") { gegeben = ["s"]; gesucht = [{ art: "v", modus: "stufen" }, { art: "a", modus: "stufen" }]; }
+      if (typ === "C") { gegeben = ["s"]; gesucht = [{ art: "v", modus: "punkte" }, { art: "a", modus: "stufen" }]; }
+      if (typ === "D") { gegeben = ["a"]; gesucht = [{ art: "v", modus: "punkte" }, { art: "s", modus: "punkte" }]; }
+      gesucht.forEach(function (g) { g.loes = werte(m, g.art, g.modus); });
+      liste.push({ nr: idx + 1, typ: typ, kontext: c, modell: m, gegeben: gegeben, gesucht: gesucht, text: aufgabenText(typ, c, m) });
+    });
+    return liste;
+  })();
+
+  V.TYPNAME = { A: "t-v gegeben", B: "t-s mit Knicken gegeben", C: "t-s mit Bögen gegeben", D: "t-a gegeben" };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = V; else root.V = V;
+})(this);
+
+// ===================== Klausurtrainer Bewegungen · Bereiche 3 bis 6: Rechnen, Ablesen, Beurteilen =====================
+// Jede Aufgabenfamilie hat einen eigenen Rechenweg. Varianten entstehen aus festen Parameterlisten,
+// damit das Prüfskript jede Zahl nachrechnen kann.
+(function (root) {
+  "use strict";
+  var K = (typeof module !== "undefined" && module.exports) ? require("./kern.js") : root.K;
+  var R = {};
+  var g = 9.81;
+  R.g = g;
+
+  // ---------- Formelsatz als HTML ----------
+  function fr(a, b) { return '<span class="bruch"><span>' + a + '</span><span>' + b + '</span></span>'; }
+  function i(x) { return "<i>" + x + "</i>"; }
+  function F(x) { return '<span class="formel">' + x + "</span>"; }
+  // Wurzelzeichen als SVG: wächst mit der Höhe des Radikanden, Strichstärke bleibt gleich (wie in LaTeX)
+  var WZ_SVG = '<svg class="wz" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path class="wz-d" d="M0.4 60 L2.6 54.5" vector-effect="non-scaling-stroke"/>' +
+    '<path class="wz-k" d="M2.6 54.5 L5.6 98" vector-effect="non-scaling-stroke"/>' +
+    '<path class="wz-d" d="M5.6 98 L10 0" vector-effect="non-scaling-stroke"/></svg>';
+  function wz(x) { return '<span class="wurzel">' + WZ_SVG + '<span class="rad">' + x + "</span></span>"; }
+  function u(e) {
+    if (e === "m/s") return '<span class="einh">' + fr("m", "s") + "</span>";
+    if (e === "m/s²") return '<span class="einh">' + fr("m", "s<sup>2</sup>") + "</span>";
+    if (e === "km/h") return '<span class="einh">' + fr("km", "h") + "</span>";
+    return '<span class="einh">' + e + "</span>";
+  }
+  function z(x, nk) { return K.zahlG(x, nk === undefined ? 2 : nk); }
+  function q(x, e, nk) { return '<span class="gr">' + z(x, nk) + "\u202F" + u(e) + "</span>"; }
+  var MAL = '<span class="op-m">·</span>', GL = '<span class="op-r">=</span><wbr>', UNG = '<span class="op-r">≈</span><wbr>';
+  var HALB = fr("1", "2");
+  R.fr = fr; R.i = i; R.F = F; R.u = u; R.q = q; R.z = z; R.wz = wz;
+
+  // ---------- Toleranzen ----------
+  function tolStd(w) { return Math.max(0.03 * Math.abs(w), 0.051); }
+  function tolGenau(w) { return Math.max(0.005 * Math.abs(w), 0.011); }
+  function tolAblesen(w) { return Math.max(0.12 * Math.abs(w), 0.3); }
+
+  // Teil: Zahl
+  function zahl(frage, wert, einheit, fehler, tol) {
+    return { typ: "zahl", frage: frage, wert: wert, einheit: einheit || "", tol: tol === undefined ? tolStd(wert) : tol, fehler: fehler || [] };
+  }
+  // Teil: Auswahl
+  function wahl(frage, opt, richtig, erkl) { return { typ: "mc", frage: frage, opt: opt, richtig: richtig, erkl: erkl }; }
+
+  // ---------- Parameterlisten ----------
+  function kreuz(listen) {
+    var out = [[]];
+    listen.forEach(function (l) { var neu = []; out.forEach(function (o) { l.forEach(function (x) { neu.push(o.concat([x])); }); }); out = neu; });
+    return out;
+  }
+  function ganz(x) { return Math.abs(x - Math.round(x)) < 1e-9; }
+  function auswahl(arr, n, seed) { return K.mischen(K.rng(seed), arr).slice(0, n); }
+
+  R.BEREICHE = {
+    S: { name: "Sekante und Tangente", kurz: "Durchschnitts- und Momentangeschwindigkeit mit Sekante und Tangente bestimmen" },
+    D: { name: "Diagramme deuten", kurz: "Werte ablesen, Flächen nutzen und Behauptungen wie im Test beurteilen" },
+    G: { name: "Gleichförmige Bewegung", kurz: "Strecke, Zeit und Geschwindigkeit, Einholen und Begegnen, km/h und m/s" },
+    W: { name: "Weg-Zeit-Gesetz", kurz: "Gleichmäßig beschleunigte Bewegung aus der Ruhe: Weg, Zeit, Beschleunigung" },
+    F: { name: "Freier Fall", kurz: "Fallstrecke, Fallzeit und Fallgeschwindigkeit ohne Luftwiderstand" }
+  };
+
+  var FAM = [];
+  function familie(def) { FAM.push(def); }
+
+  // ===================================================================================
+  // G · Gleichförmige Bewegung
+  // ===================================================================================
+  var FAHRZEUGE_SCHNELL = [["Ein Auto", "es"], ["Ein Regionalzug", "er"], ["Ein Motorrad", "es"], ["Ein Reisebus", "er"], ["Ein ICE", "er"], ["Ein Lkw", "er"]];
+  familie({
+    id: "G1", b: "G", titel: "Strecke bei konstanter Geschwindigkeit",
+    varianten: function () {
+      return auswahl(kreuz([[36, 54, 72, 90, 108, 126, 144], [4, 5, 8, 12, 15, 20, 30]]).filter(function (p) { return ganz(p[0] * p[1] / 3.6); }), 14, 11);
+    },
+    bau: function (p, n) {
+      var vk = p[0], t = p[1], v = vk / 3.6, s = v * t, fz = FAHRZEUGE_SCHNELL[n % FAHRZEUGE_SCHNELL.length];
+      return {
+        text: fz[0] + " fährt mit der konstanten Geschwindigkeit " + q(vk, "km/h") + ".",
+        teile: [zahl("Berechne die Strecke, die " + fz[1] + " in " + q(t, "s") + " zurücklegt.", s, "m",
+          [[vk * t, "Du hast mit km/h gerechnet. Rechne die Geschwindigkeit zuerst in m/s um (durch 3,6 teilen)."],
+           [vk * 3.6 * t, "Beim Umrechnen von km/h in m/s wird durch 3,6 geteilt, nicht mit 3,6 multipliziert."]])],
+        tipps: ["Rechne die Geschwindigkeit zuerst in " + u("m/s") + " um. Dann gilt " + F(i("s") + GL + i("v") + MAL + i("t")) + ".",
+          F(q(vk, "km/h") + GL + fr(z(vk), "3,6") + " " + u("m/s") + GL + q(v, "m/s"))],
+        loesung: F(i("v") + GL + fr(z(vk) + " " + u("km/h"), "3,6") + GL + q(v, "m/s")) + "<br>" +
+          F(i("s") + GL + i("v") + MAL + i("t") + GL + q(v, "m/s") + MAL + q(t, "s") + GL + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "G2", b: "G", titel: "Geschwindigkeit aus Strecke und Zeit",
+    varianten: function () {
+      return [[100, 12.5, "Ein Sprinter", "läuft 100 m"], [400, 50, "Eine Läuferin", "läuft 400 m"], [1500, 250, "Ein Läufer", "läuft 1500 m"],
+        [3000, 750, "Eine Inlinerin", "rollt 3000 m"], [500, 40, "Ein Radfahrer", "fährt 500 m"], [1000, 40, "Ein Auto", "fährt 1000 m"],
+        [2000, 100, "Ein Motorroller", "fährt 2000 m"], [800, 32, "Ein Zug", "fährt 800 m"], [250, 50, "Ein Fußgänger", "geht 250 m"],
+        [1200, 60, "Ein Bus", "fährt 1200 m"], [600, 24, "Ein Motorboot", "fährt 600 m"], [5000, 200, "Ein Rennwagen", "fährt 5000 m"]];
+    },
+    bau: function (p) {
+      var s = p[0], t = p[1], v = s / t, vk = v * 3.6;
+      return {
+        text: p[2] + " " + p[3] + " mit konstanter Geschwindigkeit in " + q(t, "s") + ".",
+        teile: [zahl("Berechne die Geschwindigkeit in " + u("m/s") + ".", v, "m/s", [[t / s, "Geschwindigkeit ist Strecke durch Zeit, nicht Zeit durch Strecke."]]),
+          zahl("Gib die Geschwindigkeit in " + u("km/h") + " an.", vk, "km/h", [[v / 3.6, "Von m/s nach km/h wird mit 3,6 multipliziert, nicht durch 3,6 geteilt."], [v, "Das ist noch der Wert in m/s. Multipliziere mit 3,6."]])],
+        tipps: [F(i("v") + GL + fr(i("s"), i("t"))) + ". Für km/h gilt " + F("1 " + u("m/s") + GL + "3,6 " + u("km/h")) + ".",
+          F(i("v") + GL + fr(q(s, "m"), q(t, "s"))) + " ausrechnen, danach mit 3,6 multiplizieren."],
+        loesung: F(i("v") + GL + fr(q(s, "m"), q(t, "s")) + GL + q(v, "m/s")) + "<br>" + F(q(v, "m/s") + MAL + "3,6" + GL + q(vk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "G3", b: "G", titel: "Fahrzeit in Minuten",
+    varianten: function () {
+      return auswahl(kreuz([[12, 18, 24, 30, 45, 60, 90, 150], [36, 45, 60, 72, 90, 120]]).filter(function (p) { var t = p[0] * 60 / p[1]; return ganz(t) && t >= 10 && t <= 150; }), 12, 13);
+    },
+    bau: function (p, n) {
+      var s = p[0], v = p[1], th = s / v, tm = th * 60, fz = FAHRZEUGE_SCHNELL[(n + 2) % FAHRZEUGE_SCHNELL.length];
+      return {
+        text: fz[0] + " fährt eine Strecke von " + q(s, "km") + " mit der konstanten Geschwindigkeit " + q(v, "km/h") + ".",
+        teile: [zahl("Berechne die Fahrzeit in Minuten.", tm, "min", [[th, "Das ist die Zeit in Stunden. Rechne in Minuten um (mal 60)."], [v / s * 60, "Die Zeit ist Strecke durch Geschwindigkeit, nicht umgekehrt."]])],
+        tipps: ["Stelle " + F(i("s") + GL + i("v") + MAL + i("t")) + " nach " + F(i("t")) + " um. Mit km und km/h erhältst du Stunden.",
+          F(i("t") + GL + fr(i("s"), i("v")) + GL + fr(q(s, "km"), q(v, "km/h"))) + ", danach Stunden in Minuten umrechnen."],
+        loesung: F(i("t") + GL + fr(i("s"), i("v")) + GL + fr(q(s, "km"), q(v, "km/h")) + GL + z(th) + " h" + GL + z(tm) + " min")
+      };
+    }
+  });
+
+  familie({
+    id: "G4", b: "G", titel: "Einholen",
+    varianten: function () {
+      return auswahl(kreuz([[20, 30, 40, 60, 90], [[2, 4], [3, 5], [4, 6], [5, 8], [2, 5], [6, 9], [3, 7]]]).filter(function (p) { return (p[0] / (p[1][1] - p[1][0])) % 1 === 0; }), 12, 17);
+    },
+    bau: function (p, n) {
+      var d = p[0], va = p[1][0], vb = p[1][1], t = d / (vb - va), sb = vb * t;
+      var paar = [["Ein Hund", "das Frauchen", "Das Frauchen"], ["Eine Radfahrerin", "der Jogger", "Der Jogger"], ["Ein Motorroller", "der Radfahrer", "Der Radfahrer"], ["Eine Läuferin", "der Spaziergänger", "Der Spaziergänger"]][n % 4];
+      return {
+        text: paar[2] + " bewegt sich mit konstant " + q(va, "m/s") + " vorwärts und hat " + q(d, "m") + " Vorsprung. " + paar[0] + " startet im selben Moment am Startpunkt und folgt mit konstant " + q(vb, "m/s") + " in dieselbe Richtung.",
+        teile: [zahl("Berechne, nach welcher Zeit " + paar[1] + " eingeholt wird.", t, "s",
+          [[d / (va + vb), "Beim Einholen schrumpft der Abstand nur um den Unterschied der Geschwindigkeiten, nicht um ihre Summe."], [d / vb, "Der Vorsprung bewegt sich mit. Teile durch den Unterschied der Geschwindigkeiten."]]),
+          zahl("Berechne, wie weit vom Startpunkt entfernt das passiert.", sb, "m", [[va * t, "Das ist die Strecke des Langsameren. Gefragt ist die Entfernung vom Startpunkt: Rechne mit dem Verfolger oder addiere den Vorsprung."]])],
+        tipps: ["Der Abstand zwischen beiden wird in jeder Sekunde um " + F(q(vb, "m/s") + " − " + q(va, "m/s")) + " kleiner.",
+          F(i("t") + GL + fr(q(d, "m"), q(vb - va, "m/s"))) + ". Den Ort erhältst du mit " + F(i("s") + GL + i("v") + MAL + i("t")) + " für den Verfolger."],
+        loesung: F(i("t") + GL + fr(q(d, "m"), q(vb, "m/s") + " − " + q(va, "m/s")) + GL + q(t, "s")) + "<br>" + F(i("s") + GL + q(vb, "m/s") + MAL + q(t, "s") + GL + q(sb, "m")) +
+          "<br>Probe: " + F(q(d, "m") + " + " + q(va, "m/s") + MAL + q(t, "s") + GL + q(d + va * t, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "G5", b: "G", titel: "Begegnung",
+    varianten: function () {
+      return auswahl(kreuz([[300, 450, 600, 900, 1200, 1800], [[5, 2.5], [4, 2], [6, 3], [8, 4], [10, 5], [7, 3]]]).filter(function (p) { return (p[0] / (p[1][0] + p[1][1])) % 1 === 0; }), 12, 19);
+    },
+    bau: function (p, n) {
+      var D = p[0], v1 = p[1][0], v2 = p[1][1], t = D / (v1 + v2), s = v1 * t;
+      var paar = [["Lina", "fährt mit dem Rad", "Ben", "joggt"], ["Ole", "fährt mit dem Roller", "Mia", "geht"], ["Ein Radfahrer", "fährt", "eine Läuferin", "läuft"]][n % 3];
+      return {
+        text: "Zwei Personen bewegen sich auf einem geraden Weg der Länge " + q(D, "m") + " aufeinander zu. " + paar[0] + " startet am Anfang und " + paar[1] + " mit konstant " + q(v1, "m/s") + ". Zur selben Zeit startet " + paar[2] + " am Ende und " + paar[3] + " mit konstant " + q(v2, "m/s") + " entgegen.",
+        teile: [zahl("Berechne, nach welcher Zeit sich beide treffen.", t, "s", [[D / (v1 - v2), "Bei einer Begegnung kommen sich beide entgegen. Der Abstand schrumpft um die Summe der Geschwindigkeiten."], [D / v1, "Beide bewegen sich. Der Abstand wird um die Summe der Geschwindigkeiten pro Sekunde kleiner."]]),
+          zahl("Berechne, wie weit der Treffpunkt vom Anfang des Weges entfernt ist.", s, "m", [[v2 * t, "Das ist die Strecke der zweiten Person, gemessen vom Ende des Weges."]])],
+        tipps: ["In jeder Sekunde wird der Abstand um " + F(q(v1, "m/s") + " + " + q(v2, "m/s")) + " kleiner.", F(i("t") + GL + fr(q(D, "m"), q(v1 + v2, "m/s"))) + ". Danach die Strecke der ersten Person berechnen."],
+        loesung: F(i("t") + GL + fr(q(D, "m"), q(v1 + v2, "m/s")) + GL + q(t, "s")) + "<br>" + F(i("s") + GL + q(v1, "m/s") + MAL + q(t, "s") + GL + q(s, "m")) +
+          "<br>Probe: " + F(q(v2, "m/s") + MAL + q(t, "s") + GL + q(v2 * t, "m")) + " und " + F(q(s, "m") + " + " + q(v2 * t, "m") + GL + q(D, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "G6", b: "G", titel: "Geschwindigkeit aus dem t-s-Diagramm",
+    varianten: function () {
+      // [s0, s(8) für A], [s0, s(8) für B]: Steigungen ganzzahlig oder halbzahlig, ablesbar am Gitter
+      return [[[0, 32], [24, 8]], [[0, 24], [40, 0]], [[8, 40], [0, 16]], [[0, 16], [32, 0]], [[4, 36], [36, 20]], [[0, 40], [12, 12]],
+        [[16, 0], [0, 24]], [[0, 12], [28, 4]], [[20, 36], [0, 40]], [[0, 28], [36, 16]]];
+    },
+    bau: function (p) {
+      var A = p[0], B = p[1], vA = (A[1] - A[0]) / 8, vB = (B[1] - B[0]) / 8;
+      return {
+        text: "Das t-s-Diagramm zeigt die Bewegungen von zwei Fahrzeugen A und B auf derselben geraden Straße.",
+        bild: { art: "s", tmax: 8, ymin: 0, ymax: 44, ystep: 4, kurven: [{ pkte: [[0, A[0]], [8, A[1]]], name: "A" }, { pkte: [[0, B[0]], [8, B[1]]], name: "B" }] },
+        teile: [zahl("Bestimme die Geschwindigkeit von A. Achte auf das Vorzeichen.", vA, "m/s", [[-vA, "Achte auf das Vorzeichen: Ein steigender Graph bedeutet positive Geschwindigkeit."], [A[1] / 8, "Bilde die Änderung des Ortes: Endort minus Startort."]], tolGenau(vA)),
+          zahl("Bestimme die Geschwindigkeit von B. Achte auf das Vorzeichen.", vB, "m/s", [[-vB, vB < 0 ? "Der Graph fällt: B fährt in negative Richtung, die Geschwindigkeit ist negativ." : "Achte auf das Vorzeichen."], [B[1] / 8, "Bilde die Änderung des Ortes: Endort minus Startort."]], tolGenau(vB))],
+        tipps: ["Die Geschwindigkeit ist die Steigung des t-s-Graphen: " + F(i("v") + GL + fr("Δ" + i("s"), "Δ" + i("t"))) + ".", "Lies für jeden Graphen den Ort bei 0 s und bei 8 s ab. Ein fallender Graph hat eine negative Steigung."],
+        loesung: "A: " + F(i("v") + GL + fr(q(A[1], "m") + " − " + q(A[0], "m"), q(8, "s")) + GL + q(vA, "m/s")) + "<br>B: " + F(i("v") + GL + fr(q(B[1], "m") + " − " + q(B[0], "m"), q(8, "s")) + GL + q(vB, "m/s")) +
+          (vB === 0 ? "<br>B steht still." : "") + (vB < 0 ? "<br>B fährt entgegen der positiven Richtung." : "")
+      };
+    }
+  });
+
+  familie({
+    id: "G7", b: "G", titel: "Umrechnen zwischen m/s und km/h",
+    varianten: function () { return [[5, 54], [12, 90], [25, 72], [8, 36], [15, 108], [30, 18], [2.5, 126], [20, 45], [40, 144], [7.5, 27]]; },
+    bau: function (p) {
+      return {
+        text: "Rechne die Geschwindigkeiten um.",
+        teile: [zahl(F(q(p[0], "m/s")) + " in " + u("km/h"), p[0] * 3.6, "km/h", [[p[0] / 3.6, "Von m/s nach km/h wird mit 3,6 multipliziert."]], tolGenau(p[0] * 3.6)),
+          zahl(F(q(p[1], "km/h")) + " in " + u("m/s"), p[1] / 3.6, "m/s", [[p[1] * 3.6, "Von km/h nach m/s wird durch 3,6 geteilt."]], tolGenau(p[1] / 3.6))],
+        tipps: [F("1 " + u("m/s") + GL + "3,6 " + u("km/h")) + ", denn in einer Stunde (3600 s) legt man 3600 m = 3,6 km zurück.", "m/s → km/h: mal 3,6. km/h → m/s: durch 3,6."],
+        loesung: F(q(p[0], "m/s") + MAL + "3,6" + GL + q(p[0] * 3.6, "km/h")) + "<br>" + F(fr(z(p[1]), "3,6") + " " + u("m/s") + GL + q(p[1] / 3.6, "m/s"))
+      };
+    }
+  });
+
+  // ===================================================================================
+  // W · Weg-Zeit-Gesetz (gleichmäßig beschleunigt aus der Ruhe)
+  // ===================================================================================
+  var ANFAHRER = [["Ein Auto", "es"], ["Ein Motorroller", "er"], ["Eine S-Bahn", "sie"], ["Ein Elektroauto", "es"], ["Ein Flugzeug auf der Startbahn", "es"], ["Ein Radfahrer", "er"], ["Eine Sprinterin", "sie"], ["Ein Wagen auf der Fahrbahn", "er"]];
+  familie({
+    id: "W1", b: "W", titel: "Weg und Geschwindigkeit nach einer Zeit",
+    varianten: function () { return auswahl(kreuz([[0.5, 1, 1.5, 2, 2.5, 3, 4], [2, 3, 4, 5, 6, 8, 10]]), 16, 23); },
+    bau: function (p, n) {
+      var a = p[0], t = p[1], s = 0.5 * a * t * t, v = a * t, fz = ANFAHRER[n % ANFAHRER.length];
+      return {
+        text: fz[0] + " fährt aus dem Stand los und beschleunigt gleichmäßig mit " + q(a, "m/s²") + ".",
+        teile: [zahl("Berechne den Weg nach " + q(t, "s") + ".", s, "m", [[a * t * t, "Der Faktor " + HALB + " fehlt: " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + "."], [0.5 * a * t, "Die Zeit muss quadriert werden."], [v * t, "Das wäre der Weg bei konstanter Endgeschwindigkeit (Rechteck). Beim Anfahren ist die Fläche unter dem t-v-Graphen ein Dreieck."]]),
+          zahl("Berechne die Geschwindigkeit nach " + q(t, "s") + ".", v, "m/s", [[s / t, "Das ist die Durchschnittsgeschwindigkeit. Die Momentangeschwindigkeit am Ende ist doppelt so groß: " + F(i("v") + GL + i("a") + MAL + i("t")) + "."]])],
+        tipps: ["Weg-Zeit-Gesetz: " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + ", Geschwindigkeit: " + F(i("v") + GL + i("a") + MAL + i("t")) + ".", F(i("s") + GL + HALB + MAL + q(a, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>")],
+        loesung: F(i("s") + GL + HALB + MAL + q(a, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>" + GL + q(s, "m")) + "<br>" + F(i("v") + GL + q(a, "m/s²") + MAL + q(t, "s") + GL + q(v, "m/s"))
+      };
+    }
+  });
+
+  familie({
+    id: "W2", b: "W", titel: "Beschleunigung aus Weg und Zeit",
+    varianten: function () { return auswahl(kreuz([[2, 3, 4, 5, 6, 8, 10], [9, 12, 16, 20, 25, 36, 50, 64, 100]]).filter(function (p) { var a = 2 * p[1] / (p[0] * p[0]); return a >= 0.5 && a <= 5 && Math.abs(a * 100 - Math.round(a * 100)) < 1e-9; }), 14, 29); },
+    bau: function (p, n) {
+      var t = p[0], s = p[1], a = 2 * s / (t * t), fz = ANFAHRER[(n + 3) % ANFAHRER.length];
+      return {
+        text: fz[0] + " fährt aus dem Stand gleichmäßig beschleunigt los und legt in den ersten " + q(t, "s") + " einen Weg von " + q(s, "m") + " zurück.",
+        teile: [zahl("Berechne die Beschleunigung.", a, "m/s²", [[s / (t * t), "Der Faktor 2 fehlt: Aus " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " folgt " + F(i("a") + GL + fr("2" + i("s"), i("t") + "<sup>2</sup>")) + "."], [s / t, "Das ist die Durchschnittsgeschwindigkeit, keine Beschleunigung."], [2 * s / t, "Die Zeit muss quadriert werden."]])],
+        tipps: ["Stelle " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + " nach " + F(i("a")) + " um.", F(i("a") + GL + fr("2" + MAL + i("s"), i("t") + "<sup>2</sup>"))],
+        loesung: F(i("a") + GL + fr("2" + MAL + i("s"), i("t") + "<sup>2</sup>") + GL + fr("2" + MAL + q(s, "m"), "(" + q(t, "s") + ")<sup>2</sup>") + GL + q(a, "m/s²"))
+      };
+    }
+  });
+
+  familie({
+    id: "W3", b: "W", titel: "Zeit aus Weg und Beschleunigung",
+    varianten: function () { return auswahl(kreuz([[1, 1.5, 2, 2.5, 3, 4, 5], [20, 36, 50, 75, 100, 150, 200]]), 16, 31); },
+    bau: function (p, n) {
+      var a = p[0], s = p[1], t = Math.sqrt(2 * s / a), fz = ANFAHRER[(n + 5) % ANFAHRER.length];
+      return {
+        text: fz[0] + " fährt aus dem Stand los und beschleunigt gleichmäßig mit " + q(a, "m/s²") + ".",
+        teile: [zahl("Berechne die Zeit, nach der " + fz[1] + " " + q(s, "m") + " zurückgelegt hat. Runde auf zwei Nachkommastellen.", t, "s", [[2 * s / a, "Das ist " + F(i("t") + "<sup>2</sup>") + ". Ziehe noch die Wurzel."], [Math.sqrt(s / a), "Der Faktor 2 fehlt unter der Wurzel."], [s / a, "Stelle sauber um: " + F(i("t") + GL + wz(fr("2" + i("s"), i("a"))))]])],
+        tipps: ["Stelle " + F(i("s") + GL + HALB + MAL + i("a") + MAL + i("t") + "<sup>2</sup>") + " nach " + F(i("t")) + " um: erst mal 2, dann durch " + F(i("a")) + ", dann Wurzel.", F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("a"))))],
+        loesung: F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("a"))) + GL + wz(fr("2" + MAL + q(s, "m"), q(a, "m/s²"))) + UNG + q(t, "s"))
+      };
+    }
+  });
+
+  familie({
+    id: "W4", b: "W", titel: "Von 0 auf Tempo",
+    varianten: function () { return [[100, 8, "Ein Elektroauto", "das Elektroauto"], [100, 5, "Ein Sportwagen", "der Sportwagen"], [72, 10, "Ein Motorroller", "der Motorroller"], [54, 6, "Eine S-Bahn", "die S-Bahn"], [36, 4, "Ein Radfahrer", "der Radfahrer"], [90, 12.5, "Ein Kleinwagen", "der Kleinwagen"], [108, 15, "Ein Lkw", "der Lkw"], [180, 30, "Ein Flugzeug auf der Startbahn", "das Flugzeug"], [27, 3, "Eine Sprinterin", "die Sprinterin"], [45, 5, "Ein Mofa", "das Mofa"], [144, 20, "Ein ICE", "der ICE"], [126, 7, "Ein Motorrad", "das Motorrad"]]; },
+    bau: function (p) {
+      var vk = p[0], t = p[1], v = vk / 3.6, a = v / t, s = 0.5 * v * t;
+      return {
+        text: p[2] + " beschleunigt laut Datenblatt gleichmäßig in " + q(t, "s") + " aus dem Stand auf " + q(vk, "km/h") + ".",
+        teile: [zahl("Berechne die Beschleunigung.", a, "m/s²", [[vk / t, "Rechne die Geschwindigkeit zuerst in m/s um."]]),
+          zahl("Berechne den Weg, den " + p[3] + " dabei zurücklegt.", s, "m", [[v * t, "Das ist die Fläche eines Rechtecks. Beim Anfahren aus dem Stand ist die Fläche unter dem t-v-Graphen ein Dreieck: halb so groß."], [vk * t / 2, "Rechne die Geschwindigkeit zuerst in m/s um."]])],
+        tipps: ["Zuerst " + F(q(vk, "km/h")) + " in " + u("m/s") + " umrechnen. Dann " + F(i("a") + GL + fr(i("v"), i("t"))) + ".", "Der Weg ist die Fläche unter dem t-v-Graphen, also ein Dreieck: " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + "."],
+        loesung: F(i("v") + GL + fr(z(vk), "3,6") + " " + u("m/s") + UNG + q(v, "m/s")) + "<br>" + F(i("a") + GL + fr(i("v"), i("t")) + UNG + q(a, "m/s²")) + "<br>" +
+          F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t") + UNG + HALB + MAL + q(v, "m/s") + MAL + q(t, "s") + UNG + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "W5", b: "W", titel: "Bremsweg",
+    varianten: function () { return auswahl(kreuz([[36, 54, 72, 90, 108], [4, 5, 6, 8]]), 14, 37); },
+    bau: function (p, n) {
+      var vk = p[0], a = p[1], v = vk / 3.6, t = v / a, s = 0.5 * v * t;
+      var fz = [["Ein Auto", "es"], ["Ein Motorrad", "es"], ["Ein Bus", "er"], ["Ein Lieferwagen", "er"]][n % 4];
+      return {
+        text: fz[0] + " fährt mit " + q(vk, "km/h") + " und bremst gleichmäßig mit dem Betrag der Beschleunigung " + q(a, "m/s²") + " bis zum Stillstand.",
+        teile: [zahl("Berechne die Bremszeit.", t, "s", [[vk / a, "Rechne die Geschwindigkeit zuerst in m/s um."]]),
+          zahl("Berechne den Bremsweg.", s, "m", [[v * t, "Beim Bremsen bis zum Stillstand ist die Fläche unter dem t-v-Graphen ein Dreieck: " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + "."]])],
+        tipps: ["Bremsen ist Anfahren rückwärts betrachtet: " + F(i("t") + GL + fr(i("v"), i("a"))) + ".", "Der Bremsweg ist die Dreiecksfläche unter dem t-v-Graphen: " + F(i("s") + GL + HALB + MAL + i("v") + MAL + i("t")) + "."],
+        loesung: F(i("v") + GL + fr(z(vk), "3,6") + " " + u("m/s") + UNG + q(v, "m/s")) + "<br>" + F(i("t") + GL + fr(q(v, "m/s"), q(a, "m/s²")) + UNG + q(t, "s")) + "<br>" +
+          F(i("s") + GL + HALB + MAL + q(v, "m/s") + MAL + q(t, "s") + UNG + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "W6", b: "W", titel: "Doppelte Zeit, doppelter Weg?",
+    varianten: function () { return [[2, "zeit"], [3, "zeit"], [4, "zeit"], [0.5, "zeit"], [4, "weg"], [9, "weg"], [16, "weg"], [0.25, "weg"], [10, "zeit"], [100, "weg"]]; },
+    bau: function (p) {
+      var k = p[0], art = p[1];
+      var wort = function (x) { return { 2: "doppelt", 3: "dreimal", 4: "viermal", 0.5: "halb", 10: "zehnmal", 9: "neunmal", 16: "sechzehnmal", 0.25: "ein Viertel so", 100: "hundertmal" }[x] || z(x) + "-mal"; };
+      if (art === "zeit") {
+        var f = k * k;
+        return {
+          text: "Ein Wagen fährt aus dem Stand gleichmäßig beschleunigt. Max sagt: „Wenn der Wagen " + wort(k) + " so lange fährt, kommt er auch " + wort(k) + " so weit.“",
+          teile: [wahl("Beurteile die Aussage von Max.", ["Stimmt, Weg und Zeit sind proportional.", "Stimmt nicht, denn der Weg wächst mit dem Quadrat der Zeit.", "Stimmt nicht, denn der Weg wächst mit der Wurzel der Zeit."], 1, "Nach " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " ist der Weg proportional zu " + F(i("t") + "<sup>2</sup>") + ", nicht zu " + F(i("t")) + "."),
+            zahl("Gib an, mit welchem Faktor sich der Weg tatsächlich ändert.", f, "", [[k, "Das ist der Faktor der Zeit. Er wird quadriert."], [Math.sqrt(k), "Der Faktor wird quadriert, nicht die Wurzel gezogen."]], tolGenau(f))],
+          tipps: ["Schreibe " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " für die Zeit " + F(z(k) + i("t")) + " auf.", F(HALB + i("a") + "(" + z(k) + i("t") + ")<sup>2</sup>" + GL + z(f) + MAL + HALB + i("a") + i("t") + "<sup>2</sup>")],
+          loesung: F(HALB + i("a") + MAL + "(" + z(k) + MAL + i("t") + ")<sup>2</sup>" + GL + z(k) + "<sup>2</sup>" + MAL + HALB + i("a") + i("t") + "<sup>2</sup>" + GL + z(f) + MAL + i("s")) + "<br>Der Weg ändert sich mit dem Faktor " + z(f) + "."
+        };
+      }
+      var fz = Math.sqrt(k);
+      return {
+        text: "Ein Wagen fährt aus dem Stand gleichmäßig beschleunigt. Er soll nun eine " + (k < 1 ? "Strecke fahren, die nur " + wort(k) + " lang ist" : wort(k) + " so lange Strecke fahren") + ".",
+        teile: [zahl("Gib an, mit welchem Faktor sich die benötigte Zeit ändert.", fz, "", [[k, "Weg und Zeit sind nicht proportional. Der Weg wächst mit dem Quadrat der Zeit, also wächst die Zeit mit der Wurzel des Weges."], [k * k, "Umgekehrt: Für die Zeit wird die Wurzel aus dem Faktor des Weges gezogen."]], tolGenau(fz))],
+        tipps: ["Aus " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " folgt " + F(i("t") + GL + wz(fr("2" + i("s"), i("a")))) + ".", "Wird " + F(i("s")) + " mit " + z(k) + " multipliziert, wird " + F(i("t")) + " mit " + F(wz(z(k))) + " multipliziert."],
+        loesung: F(i("t") + "'" + GL + wz(fr("2" + MAL + z(k) + i("s"), i("a"))) + GL + wz(z(k)) + MAL + wz(fr("2" + i("s"), i("a"))) + GL + z(fz) + MAL + i("t")) + "<br>Die Zeit ändert sich mit dem Faktor " + z(fz) + "."
+      };
+    }
+  });
+
+  familie({
+    id: "W7", b: "W", titel: "Weg als Fläche unter dem t-v-Graphen",
+    varianten: function () { return [[2, 3, 3], [1, 4, 4], [3, 2, 4], [2, 4, 2], [1.5, 4, 3], [4, 1, 5], [2, 2, 5], [1, 6, 2], [3, 1, 5], [0.5, 8, 2]]; },
+    bau: function (p) {
+      var a = p[0], t1 = p[1], t2 = p[2], v = a * t1, s1 = 0.5 * v * t1, s2 = v * t2, s = s1 + s2;
+      var m = { v0: 0, s0: 0, p: [[t1, a], [t2, 0]] };
+      return {
+        text: "Eine Straßenbahn fährt an einer Haltestelle los. Das t-v-Diagramm zeigt ihre Bewegung.",
+        bild: { art: "v", tmax: t1 + t2, ymin: 0, ymax: Math.ceil(v + 1), ystep: v > 6 ? 2 : 1, kurven: [{ m: m }] },
+        teile: [zahl("Bestimme den Weg, den die Straßenbahn in den ersten " + q(t1 + t2, "s") + " zurücklegt.", s, "m", [[v * (t1 + t2), "Im ersten Abschnitt ist die Fläche ein Dreieck, kein Rechteck."], [v * t1 + s2, "Im ersten Abschnitt ist die Fläche ein Dreieck. Teile das Rechteck " + F(i("v") + MAL + i("t")) + " durch 2."], [s1, "Das ist nur der Weg beim Anfahren. Addiere das Rechteck danach."]])],
+        tipps: ["Der Weg ist die Fläche unter dem t-v-Graphen. Zerlege sie in ein Dreieck und ein Rechteck.", "Dreieck: " + F(HALB + MAL + q(t1, "s") + MAL + q(v, "m/s")) + ", Rechteck: " + F(q(t2, "s") + MAL + q(v, "m/s")) + "."],
+        loesung: "Dreieck: " + F(i("s") + "<sub>1</sub>" + GL + HALB + MAL + q(t1, "s") + MAL + q(v, "m/s") + GL + q(s1, "m")) + "<br>Rechteck: " + F(i("s") + "<sub>2</sub>" + GL + q(t2, "s") + MAL + q(v, "m/s") + GL + q(s2, "m")) + "<br>" + F(i("s") + GL + q(s1, "m") + " + " + q(s2, "m") + GL + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "W8", b: "W", titel: "Messreihe auswerten",
+    varianten: function () { return [[0.4, 1], [0.6, 1], [0.8, 0.5], [1.2, 0.5], [1.6, 0.5], [0.5, 1], [2.4, 0.5], [0.3, 2], [0.9, 1], [1.4, 1]]; },
+    bau: function (p) {
+      var a = p[0], dt = p[1], ts = [1, 2, 3, 4].map(function (k) { return k * dt; }), ss = ts.map(function (t) { return 0.5 * a * t * t; });
+      var tab = '<table class="tab"><tr><th>' + i("t") + " in s</th>" + ts.map(function (t) { return "<td>" + z(t) + "</td>"; }).join("") + "</tr><tr><th>" + i("s") + " in m</th>" + ss.map(function (s) { return "<td>" + z(s, 3) + "</td>"; }).join("") + "</tr></table>";
+      return {
+        text: "Ein Wagen rollt auf einer Fahrbahn aus dem Stand los. Die Tabelle zeigt Messwerte." + tab,
+        teile: [wahl("Gib an, welcher Quotient in der Messreihe konstant ist.", [F(fr(i("s"), i("t"))), F(fr(i("s"), i("t") + "<sup>2</sup>")), F(fr(i("t"), i("s")))], 1, "Für eine gleichmäßig beschleunigte Bewegung aus der Ruhe ist " + F(fr(i("s"), i("t") + "<sup>2</sup>") + GL + HALB + i("a")) + " konstant."),
+          zahl("Bestimme die Beschleunigung des Wagens.", a, "m/s²", [[a / 2, "Das ist " + F(fr(i("s"), i("t") + "<sup>2</sup>")) + " und damit " + F(HALB + i("a")) + ". Multipliziere noch mit 2."], [ss[3] / ts[3], "Das ist eine Durchschnittsgeschwindigkeit, keine Beschleunigung."]])],
+        tipps: ["Berechne für jede Spalte " + F(fr(i("s"), i("t"))) + " und " + F(fr(i("s"), i("t") + "<sup>2</sup>")) + ".", "Aus " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " folgt " + F(i("a") + GL + "2" + MAL + fr(i("s"), i("t") + "<sup>2</sup>")) + "."],
+        loesung: F(fr(i("s"), i("t") + "<sup>2</sup>") + GL + fr(q(ss[1], "m", 3), "(" + q(ts[1], "s") + ")<sup>2</sup>") + GL + q(a / 2, "m/s²", 3)) + " in jeder Spalte gleich.<br>" + F(i("a") + GL + "2" + MAL + q(a / 2, "m/s²", 3) + GL + q(a, "m/s²"))
+      };
+    }
+  });
+
+  // ===================================================================================
+  // F · Freier Fall (ohne Luftwiderstand, g = 9,81 m/s²)
+  // ===================================================================================
+  function pron(satz) { return /^Eine /.test(satz) ? "Sie" : "Er"; }
+  var GG = F(i("g") + GL + q(9.81, "m/s²"));
+  var FALL = ["Ein Stein wird in einen Brunnen fallen gelassen.", "Ein Schlüssel fällt aus einem Fenster.", "Ein Apfel fällt vom Baum.", "Eine Kugel wird von einem Turm fallen gelassen.", "Ein Kieselstein fällt von einer Klippe ins Meer.", "Ein Tennisball wird vom Balkon fallen gelassen."];
+  familie({
+    id: "F1", b: "F", titel: "Fallstrecke aus der Fallzeit",
+    varianten: function () { return [0.5, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4].map(function (t) { return [t]; }); },
+    bau: function (p, n) {
+      var t = p[0], s = 0.5 * g * t * t;
+      return {
+        text: FALL[n % FALL.length] + " " + pron(FALL[n % FALL.length]) + " fällt " + q(t, "s") + " lang frei (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne die Fallstrecke.", s, "m", [[g * t * t, "Der Faktor " + HALB + " fehlt."], [0.5 * g * t, "Die Zeit muss quadriert werden."], [g * t * t * 0.25, "Quadriere nur die Zeit, nicht den Faktor " + HALB + "."]])],
+        tipps: ["Der freie Fall ist eine gleichmäßig beschleunigte Bewegung aus der Ruhe mit " + F(i("a") + GL + i("g")) + ".", F(i("s") + GL + HALB + MAL + i("g") + MAL + i("t") + "<sup>2</sup>")],
+        loesung: F(i("s") + GL + HALB + MAL + q(9.81, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>" + UNG + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "F2", b: "F", titel: "Fallzeit aus der Fallhöhe",
+    varianten: function () { return [[1.25], [2], [5], [10], [20], [45], [80], [3.2], [30], [60], [1.8], [7.2]]; },
+    bau: function (p, n) {
+      var h = p[0], t = Math.sqrt(2 * h / g);
+      var orte = ["von einem Tisch", "von einer Mauer", "von einem Balkon", "von einem Sprungturm", "von einer Brücke", "von einem Kirchturm"];
+      return {
+        text: "Ein Gegenstand fällt " + orte[n % orte.length] + " aus " + q(h, "m") + " Höhe frei herunter (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne die Fallzeit. Runde auf zwei Nachkommastellen.", t, "s", [[2 * h / g, "Das ist " + F(i("t") + "<sup>2</sup>") + ". Ziehe noch die Wurzel."], [Math.sqrt(h / g), "Der Faktor 2 fehlt unter der Wurzel."], [h / g, "Stelle sauber um: " + F(i("t") + GL + wz(fr("2" + i("s"), i("g"))))]])],
+        tipps: ["Stelle " + F(i("s") + GL + HALB + i("g") + i("t") + "<sup>2</sup>") + " nach " + F(i("t")) + " um.", F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("g"))))],
+        loesung: F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("g"))) + GL + wz(fr("2" + MAL + q(h, "m"), q(9.81, "m/s²"))) + UNG + q(t, "s"))
+      };
+    }
+  });
+
+  familie({
+    id: "F3", b: "F", titel: "Fallgeschwindigkeit nach einer Zeit",
+    varianten: function () { return [[0.5], [1], [1.5], [2], [2.5], [3], [4], [0.3], [1.2], [5]]; },
+    bau: function (p) {
+      var t = p[0], v = g * t, vk = v * 3.6;
+      return {
+        text: "Eine Kugel wird losgelassen und fällt " + q(t, "s") + " lang frei (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne ihre Geschwindigkeit nach " + q(t, "s") + " in " + u("m/s") + ".", v, "m/s", [[0.5 * g * t * t, "Das ist die Fallstrecke. Für die Geschwindigkeit gilt " + F(i("v") + GL + i("g") + MAL + i("t")) + "."], [0.5 * g * t, "Das ist die Durchschnittsgeschwindigkeit. Am Ende ist sie doppelt so groß."]]),
+          zahl("Gib diese Geschwindigkeit in " + u("km/h") + " an.", vk, "km/h", [[v / 3.6, "Von m/s nach km/h wird mit 3,6 multipliziert."]])],
+        tipps: ["Die Geschwindigkeit wächst gleichmäßig: in jeder Sekunde um " + q(9.81, "m/s") + ".", F(i("v") + GL + i("g") + MAL + i("t")) + ", danach mal 3,6."],
+        loesung: F(i("v") + GL + q(9.81, "m/s²") + MAL + q(t, "s") + UNG + q(v, "m/s")) + "<br>" + F(q(v, "m/s") + MAL + "3,6" + UNG + q(vk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "F4", b: "F", titel: "Aufprallgeschwindigkeit aus der Höhe",
+    varianten: function () { return [[5], [10], [20], [3], [1], [45], [15], [8], [25], [2]]; },
+    bau: function (p, n) {
+      var h = p[0], t = Math.sqrt(2 * h / g), v = g * t, vk = v * 3.6;
+      var wer = ["Eine Turmspringerin springt", "Ein Stein fällt", "Ein Blumentopf fällt", "Ein Schwimmer springt"][n % 4];
+      return {
+        text: wer + " aus " + q(h, "m") + " Höhe (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne die Fallzeit.", t, "s", [[2 * h / g, "Ziehe noch die Wurzel."]]),
+          zahl("Berechne die Geschwindigkeit beim Aufprall in " + u("km/h") + ".", vk, "km/h", [[v, "Das ist der Wert in m/s. Multipliziere mit 3,6."], [h / t * 3.6, "Das ist die Durchschnittsgeschwindigkeit " + F(fr(i("s"), i("t"))) + ". Am Ende ist die Geschwindigkeit doppelt so groß."], [h / t, "Das ist die Durchschnittsgeschwindigkeit in m/s. Gesucht ist die Endgeschwindigkeit in km/h."]])],
+        tipps: ["Zuerst die Fallzeit mit " + F(i("t") + GL + wz(fr("2" + i("s"), i("g")))) + ", dann " + F(i("v") + GL + i("g") + MAL + i("t")) + ".", "Am Ende in km/h umrechnen (mal 3,6)."],
+        loesung: F(i("t") + GL + wz(fr("2" + MAL + q(h, "m"), q(9.81, "m/s²"))) + UNG + q(t, "s", 3)) + "<br>" + F(i("v") + GL + q(9.81, "m/s²") + MAL + q(t, "s", 3) + UNG + q(v, "m/s")) + "<br>" + F(q(v, "m/s") + MAL + "3,6" + UNG + q(vk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "F5", b: "F", titel: "Reaktionslineal",
+    varianten: function () { return [[5], [8], [10], [12], [15], [18], [20], [25], [7], [22]]; },
+    bau: function (p) {
+      var scm = p[0], s = scm / 100, t = Math.sqrt(2 * s / g);
+      return {
+        text: "Beim Reaktionstest fällt ein Lineal frei. Es wird nach einer Fallstrecke von " + q(scm, "cm") + " gefangen (" + GG + ").",
+        teile: [zahl("Berechne die Reaktionszeit. Runde auf drei Nachkommastellen.", t, "s", [[Math.sqrt(2 * scm / g), "Rechne die Fallstrecke zuerst in Meter um."], [2 * s / g, "Ziehe noch die Wurzel."]], Math.max(0.03 * t, 0.006))],
+        tipps: ["Rechne " + F(q(scm, "cm")) + " in Meter um.", F(i("t") + GL + wz(fr("2" + MAL + i("s"), i("g"))))],
+        loesung: F(i("t") + GL + wz(fr("2" + MAL + q(s, "m"), q(9.81, "m/s²"))) + UNG + q(t, "s", 3))
+      };
+    }
+  });
+
+  familie({
+    id: "F6", b: "F", titel: "Höhe über dem Boden",
+    varianten: function () { return [[20, 1], [30, 2], [45, 2], [60, 3], [80, 3], [100, 4], [40, 1.5], [50, 2.5], [25, 1.2], [70, 3.5]]; },
+    bau: function (p) {
+      var H = p[0], t = p[1], s = 0.5 * g * t * t, h = H - s;
+      return {
+        text: "Eine Kugel wird von einem " + q(H, "m") + " hohen Turm fallen gelassen (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne, in welcher Höhe über dem Boden sie sich nach " + q(t, "s") + " befindet.", h, "m", [[s, "Das ist die Fallstrecke. Gefragt ist die Höhe über dem Boden."], [H - g * t * t, "Der Faktor " + HALB + " fehlt in der Fallstrecke."]])],
+        tipps: ["Berechne zuerst, wie weit die Kugel in " + q(t, "s") + " gefallen ist.", "Höhe über dem Boden = Turmhöhe minus Fallstrecke."],
+        loesung: F(i("s") + GL + HALB + MAL + q(9.81, "m/s²") + MAL + "(" + q(t, "s") + ")<sup>2</sup>" + UNG + q(s, "m")) + "<br>" + F(i("h") + GL + q(H, "m") + " − " + q(s, "m") + UNG + q(h, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "F7", b: "F", titel: "In der n-ten Sekunde",
+    varianten: function () { return [[1], [2], [3], [4], [5], [6]]; },
+    bau: function (p) {
+      var n = p[0], s1 = 0.5 * g * n * n, s0 = 0.5 * g * (n - 1) * (n - 1), d = s1 - s0;
+      var nte = ["", "ersten", "zweiten", "dritten", "vierten", "fünften", "sechsten"][n];
+      return {
+        text: "Ein Stein fällt frei aus großer Höhe (ohne Luftwiderstand, " + GG + ").",
+        teile: [zahl("Berechne, welche Strecke er allein während der " + nte + " Sekunde zurücklegt.", d, "m", [[s1, "Das ist die gesamte Fallstrecke nach " + n + " s. Ziehe die Strecke nach " + (n - 1) + " s ab."], [g * n, "Das ist die Geschwindigkeit nach " + n + " s, keine Strecke."]])],
+        tipps: ["Die " + nte.slice(0, -1) + " Sekunde ist der Zeitraum von " + q(n - 1, "s") + " bis " + q(n, "s") + ".", "Berechne die Fallstrecken nach " + q(n, "s") + " und nach " + q(n - 1, "s") + " und bilde die Differenz."],
+        loesung: F(i("s") + "(" + q(n, "s") + ")" + UNG + q(s1, "m")) + ", " + F(i("s") + "(" + q(n - 1, "s") + ")" + UNG + q(s0, "m")) + "<br>" + F("Δ" + i("s") + UNG + q(d, "m")) +
+          "<br>Die Strecken in aufeinanderfolgenden Sekunden verhalten sich wie 1 : 3 : 5 : 7 …"
+      };
+    }
+  });
+
+  familie({
+    id: "F8", b: "F", titel: "Fallen auf anderen Himmelskörpern",
+    varianten: function () { return [["dem Mond", 1.62, 2], ["dem Mars", 3.71, 1], ["dem Jupiter", 24.8, 0.5], ["der Venus", 8.87, 1], ["dem Merkur", 3.7, 2], ["dem Saturnmond Titan", 1.35, 2]]; },
+    bau: function (p) {
+      var gk = p[1], dt = p[2], ts = [1, 2, 3, 4].map(function (k) { return k * dt; }), vs = ts.map(function (t) { return gk * t; });
+      var tab = '<table class="tab"><tr><th>' + i("t") + " in s</th>" + ts.map(function (t) { return "<td>" + z(t) + "</td>"; }).join("") + "</tr><tr><th>" + i("v") + " in " + u("m/s") + "</th>" + vs.map(function (v) { return "<td>" + z(v) + "</td>"; }).join("") + "</tr></table>";
+      var tt = 3, s = 0.5 * gk * tt * tt;
+      return {
+        text: "Eine Raumsonde lässt auf " + p[0] + " eine Kugel fallen. Dort gibt es keine Luft. Sie misst die Geschwindigkeit der Kugel." + tab,
+        teile: [zahl("Bestimme die Fallbeschleunigung auf " + p[0] + ".", gk, "m/s²", [[vs[3] / ts[3] / 2, "Teile die Geschwindigkeitsänderung durch die Zeitänderung, ohne Faktor " + HALB + "."]]),
+          zahl("Berechne die Fallstrecke der Kugel nach " + q(tt, "s") + ".", s, "m", [[0.5 * 9.81 * tt * tt, "Das wäre auf der Erde. Rechne mit der Fallbeschleunigung von " + p[0] + "."], [gk * tt * tt, "Der Faktor " + HALB + " fehlt."]])],
+        tipps: ["Die Geschwindigkeit wächst gleichmäßig. Die Beschleunigung ist " + F(i("a") + GL + fr("Δ" + i("v"), "Δ" + i("t"))) + ".", "Für die Fallstrecke gilt " + F(i("s") + GL + HALB + i("a") + i("t") + "<sup>2</sup>") + " mit der Beschleunigung aus Teil 1."],
+        loesung: F(i("a") + GL + fr(q(vs[3] - vs[0], "m/s"), q(ts[3] - ts[0], "s")) + GL + q(gk, "m/s²")) + "<br>" + F(i("s") + GL + HALB + MAL + q(gk, "m/s²") + MAL + "(" + q(tt, "s") + ")<sup>2</sup>" + UNG + q(s, "m"))
+      };
+    }
+  });
+
+  familie({
+    id: "F9", b: "F", titel: "Vierfache Höhe",
+    varianten: function () { return [[4], [9], [16], [2], [0.25], [25]]; },
+    bau: function (p) {
+      var k = p[0], f = Math.sqrt(k);
+      return {
+        text: "Lea lässt einen Stein aus einer bestimmten Höhe fallen. Danach lässt sie denselben Stein aus der " + (k === 0.25 ? "viertel" : z(k) + "-fachen") + " Höhe fallen (ohne Luftwiderstand).",
+        teile: [zahl("Gib an, mit welchem Faktor sich die Fallzeit ändert.", f, "", [[k, "Die Fallstrecke wächst mit dem Quadrat der Zeit. Die Zeit wächst also nur mit der Wurzel der Höhe."], [k / 2, "Ziehe die Wurzel aus dem Faktor der Höhe."]], 0.011),
+          zahl("Gib an, mit welchem Faktor sich die Aufprallgeschwindigkeit ändert.", f, "", [[k, "Es gilt " + F(i("v") + GL + i("g") + i("t")) + ". Die Geschwindigkeit ändert sich wie die Fallzeit."]], 0.011)],
+        tipps: [F(i("t") + GL + wz(fr("2" + i("s"), i("g")))) + ": Wird " + F(i("s")) + " mit " + z(k) + " multipliziert, wird " + F(i("t")) + " mit " + F(wz(z(k))) + " multipliziert.", F(i("v") + GL + i("g") + MAL + i("t")) + " ist proportional zur Fallzeit."],
+        loesung: "Fallzeit: Faktor " + F(wz(z(k)) + GL + z(f)) + "<br>Aufprallgeschwindigkeit: " + F(i("v") + GL + i("g") + i("t")) + ", also ebenfalls Faktor " + z(f) + "."
+      };
+    }
+  });
+
+  // ===================================================================================
+  // S · Sekante und Tangente (mit Werkzeug im Diagramm)
+  // ===================================================================================
+  // Kurven mit ganzzahligen Orten zu ganzen Sekunden
+  var KURVEN = [
+    { name: "anfahren2", m: { v0: 0, s0: 0, p: [[6, 2]] }, wer: "Ein Motorroller fährt an einer Ampel los und wird gleichmäßig schneller." },
+    { name: "schneller1", m: { v0: 1, s0: 0, p: [[6, 2]] }, wer: "Ein Radfahrer rollt bergab und wird gleichmäßig schneller." },
+    { name: "schneller2", m: { v0: 2, s0: 0, p: [[4, 4]] }, wer: "Ein Sportwagen beschleunigt aus langsamer Fahrt gleichmäßig." },
+    { name: "bremsen12", m: { v0: 12, s0: 0, p: [[6, -2]] }, wer: "Ein Auto bremst gleichmäßig bis zum Stillstand." },
+    { name: "bremsen8", m: { v0: 8, s0: 0, p: [[4, -2]] }, wer: "Ein Boot wird gleichmäßig langsamer, bis es stillsteht." },
+    { name: "rampe", m: { v0: 0, s0: 0, p: [[4, 4]] }, wer: "Ein Wagen rollt auf einer steilen Rampe aus dem Stand los." }
+  ];
+  function kurvenAchse(m) {
+    var T = K.dauer(m), smax = K.sBei(m, T), st = smax > 20 ? 4 : 2;
+    return { art: "s", tmax: T, ymin: 0, ymax: Math.ceil((smax + 1) / st) * st, ystep: st, kurven: [{ m: m }] };
+  }
+
+  familie({
+    id: "S1", b: "S", titel: "Durchschnittsgeschwindigkeit mit der Sekante",
+    varianten: function () {
+      var out = [];
+      KURVEN.forEach(function (kv, ki) {
+        var T = K.dauer(kv.m);
+        [[0, 2], [1, 3], [2, 5], [0, T], [3, T], [1, 4], [2, 4]].forEach(function (iv) { if (iv[1] <= T && iv[0] < iv[1]) out.push([ki, iv[0], iv[1]]); });
+      });
+      return auswahl(out, 20, 41);
+    },
+    bau: function (p) {
+      var kv = KURVEN[p[0]], t1 = p[1], t2 = p[2], s1 = K.sBei(kv.m, t1), s2 = K.sBei(kv.m, t2), vd = (s2 - s1) / (t2 - t1);
+      var b = kurvenAchse(kv.m); b.werkzeug = "sekante";
+      var fehler = [[s2 - s1, "Das ist die Ortsänderung Δs. Teile noch durch die Zeitspanne Δt."]];
+      if (t1 > 0) fehler.push([s2 / t2, "Das ist die Durchschnittsgeschwindigkeit ab dem Start. Die Sekante verläuft durch die Punkte bei " + q(t1, "s") + " und " + q(t2, "s") + "."]);
+      fehler.push([K.vBei(kv.m, t2), "Das ist die Momentangeschwindigkeit bei " + q(t2, "s") + " (Tangente). Gefragt ist die Steigung der Sekante."]);
+      return {
+        text: kv.wer + " Das t-s-Diagramm zeigt die Bewegung. Lege mit dem Werkzeug „Sekante“ eine Sekante durch die beiden Graphenpunkte.",
+        bild: b,
+        teile: [zahl("Bestimme die Durchschnittsgeschwindigkeit zwischen " + q(t1, "s") + " und " + q(t2, "s") + ".", vd, "m/s", fehler, tolGenau(vd))],
+        tipps: ["Die Durchschnittsgeschwindigkeit ist die Steigung der Sekante: " + F(i("v") + "<sub>D</sub>" + GL + fr("Δ" + i("s"), "Δ" + i("t"))) + ".", "Lies die Orte bei " + q(t1, "s") + " und " + q(t2, "s") + " am Graphen ab und bilde die Differenz."],
+        loesung: F(i("v") + "<sub>D</sub>" + GL + fr(q(s2, "m") + " − " + q(s1, "m"), q(t2, "s") + " − " + q(t1, "s")) + GL + q(vd, "m/s"))
+      };
+    }
+  });
+
+  familie({
+    id: "S2", b: "S", titel: "Momentangeschwindigkeit mit der Tangente",
+    varianten: function () {
+      var out = [];
+      KURVEN.forEach(function (kv, ki) { var T = K.dauer(kv.m); [1, 2, 3, 4, 5].forEach(function (t0) { if (t0 < T) out.push([ki, t0]); }); });
+      return auswahl(out, 20, 43);
+    },
+    bau: function (p) {
+      var kv = KURVEN[p[0]], t0 = p[1], s0 = K.sBei(kv.m, t0), v = K.vBei(kv.m, t0), vk = v * 3.6;
+      var b = kurvenAchse(kv.m); b.werkzeug = "tangente"; b.tangentT = t0;
+      var fehler = [[v * 3.6, "Gefragt ist zuerst der Wert in m/s."]];
+      if (Math.abs(s0 / t0 - v) > tolAblesen(v)) fehler.push([s0 / t0, "Das ist die Steigung der Ursprungsgeraden, also die Durchschnittsgeschwindigkeit seit dem Start. Die Tangente berührt den Graphen nur im Punkt bei " + q(t0, "s") + "."]);
+      return {
+        text: kv.wer + " Das t-s-Diagramm zeigt die Bewegung. Lege mit dem Werkzeug „Tangente“ die Tangente im Punkt bei " + q(t0, "s") + " an. Drehe sie, bis sie den Graphen dort nur berührt.",
+        bild: b,
+        teile: [zahl("Bestimme die Momentangeschwindigkeit bei " + q(t0, "s") + ".", v, "m/s", fehler, tolAblesen(v)),
+          zahl("Gib die Momentangeschwindigkeit in " + u("km/h") + " an.", vk, "km/h", [[v / 3.6, "Von m/s nach km/h wird mit 3,6 multipliziert."]], tolAblesen(vk))],
+        tipps: ["Die Momentangeschwindigkeit ist die Steigung der Tangente. Zeichne an die Tangente ein großes Steigungsdreieck.", "Lies an zwei weit auseinanderliegenden Punkten der Tangente Δt und Δs ab: " + F(i("v") + GL + fr("Δ" + i("s"), "Δ" + i("t"))) + "."],
+        loesung: "Die Tangente bei " + q(t0, "s") + " hat die Steigung " + F(i("v") + UNG + q(v, "m/s")) + ". Abgelesene Werte zwischen " + q(v - tolAblesen(v), "m/s") + " und " + q(v + tolAblesen(v), "m/s") + " sind in Ordnung.<br>" + F(q(v, "m/s") + MAL + "3,6" + UNG + q(vk, "km/h"))
+      };
+    }
+  });
+
+  familie({
+    id: "S3", b: "S", titel: "Hin und zurück: Durchschnitt null?",
+    varianten: function () { return [[4, 1, 0, 8], [6, 2, 0, 6], [3, 1, 1, 5], [5, 1, 2, 8], [4, 1, 2, 6], [6, 2, 1, 5], [4, 2, 0, 4], [5, 1, 0, 10]]; },
+    bau: function (p) {
+      var v0 = p[0], a = p[1], t1 = p[2], t2 = p[3], T = 2 * v0 / a, m = { v0: v0, s0: 0, p: [[T, -a]] };
+      var s1 = K.sBei(m, t1), s2 = K.sBei(m, t2), vd = (s2 - s1) / (t2 - t1), smax = K.sBei(m, v0 / a);
+      var st = smax > 20 ? 4 : (smax > 10 ? 2 : 1);
+      return {
+        text: "Ein Ball wird senkrecht nach oben geworfen und fällt zurück (ohne Luftwiderstand, vereinfachte Werte). Das t-s-Diagramm zeigt seine Höhe über dem Abwurfpunkt.",
+        bild: { art: "s", tmax: T, ymin: 0, ymax: Math.ceil((smax + 1) / st) * st, ystep: st, kurven: [{ m: m }], werkzeug: "sekante" },
+        teile: [zahl("Bestimme die Durchschnittsgeschwindigkeit zwischen " + q(t1, "s") + " und " + q(t2, "s") + ".", vd, "m/s", [[Math.abs(vd), "Achte auf das Vorzeichen: Liegt der Endpunkt tiefer als der Anfangspunkt, ist die Sekante fallend."], [s2 - s1, "Teile noch durch die Zeitspanne."]], tolGenau(vd)),
+          wahl("Beurteile die Aussage: „Wenn die Durchschnittsgeschwindigkeit null ist, hat sich der Ball nicht bewegt.“", ["Stimmt, denn ohne Bewegung ist die Geschwindigkeit null.", "Stimmt nicht: Der Ball kann sich bewegt haben und wieder am selben Ort sein. Dann ist Δs = 0.", "Stimmt nicht: Die Durchschnittsgeschwindigkeit ist nie null."], 1, "Die Durchschnittsgeschwindigkeit ist Δs durch Δt. Ist der Ball am Ende wieder in derselben Höhe, ist Δs = 0, obwohl er sich bewegt hat.")],
+        tipps: ["Lies die Höhen bei " + q(t1, "s") + " und " + q(t2, "s") + " ab.", F(i("v") + "<sub>D</sub>" + GL + fr(i("s") + "(" + i("t") + "<sub>2</sub>) − " + i("s") + "(" + i("t") + "<sub>1</sub>)", i("t") + "<sub>2</sub> − " + i("t") + "<sub>1</sub>")) + ". Das Ergebnis kann null oder negativ sein."],
+        loesung: F(i("v") + "<sub>D</sub>" + GL + fr(q(s2, "m") + " − " + q(s1, "m"), q(t2, "s") + " − " + q(t1, "s")) + GL + q(vd, "m/s")) + (vd === 0 ? "<br>Der Ball ist am Ende wieder in derselben Höhe." : "")
+      };
+    }
+  });
+
+  familie({
+    id: "S4", b: "S", titel: "Gleich schnell, wo sich die Graphen schneiden?",
+    varianten: function () { return [[4, 2], [6, 2], [3, 1], [8, 2], [6, 3], [4, 1], [5, 2.5], [2, 1]]; },
+    bau: function (p) {
+      var vR = p[0], a = p[1], ts = 2 * vR / a, tg = vR / a, T = ts + 1;
+      var mR = { v0: vR, s0: 0, p: [[T, 0]] }, mM = { v0: 0, s0: 0, p: [[T, a]] }, smax = Math.max(K.sBei(mR, T), K.sBei(mM, T));
+      var st = smax > 40 ? 10 : (smax > 20 ? 4 : 2);
+      return {
+        text: "Ein Motorroller steht an einer Ampel. Als sie grün wird, fährt eine Radfahrerin mit konstanter Geschwindigkeit an ihm vorbei. Gleichzeitig fährt der Motorroller gleichmäßig beschleunigt los. Das t-s-Diagramm zeigt beide Bewegungen. Tom behauptet: „Nach " + q(ts, "s") + " sind beide gleich schnell, denn dort schneiden sich die Graphen.“",
+        bild: { art: "s", tmax: T, ymin: 0, ymax: Math.ceil((smax + 1) / st) * st, ystep: st, kurven: [{ m: mR, name: "Rad" }, { m: mM, name: "Roller" }], werkzeug: "tangente", tangentT: tg, tangentWaehlbar: true, tangentKurve: 1 },
+        teile: [wahl("Beurteile Toms Aussage.", ["Stimmt, im Schnittpunkt sind beide Graphen gleich hoch.", "Stimmt nicht: Im Schnittpunkt sind beide am selben Ort. Gleich schnell sind sie, wenn die Tangente an den Rollergraphen parallel zur Geraden der Radfahrerin ist.", "Stimmt nicht: Gleich schnell sind sie nie, weil der Roller beschleunigt."], 1, "Gleiche Höhe im t-s-Diagramm heißt gleicher Ort. Die Geschwindigkeit ist die Steigung. Im Schnittpunkt ist der Rollergraph steiler, der Roller ist dort schon schneller."),
+          zahl("Bestimme den Zeitpunkt, zu dem beide gleich schnell sind.", tg, "s", [[ts, "Das ist der Schnittpunkt, also der Zeitpunkt gleichen Ortes."]], 0.26)],
+        tipps: ["Die Geschwindigkeit ist die Steigung im t-s-Diagramm. Suche die Stelle, an der der Rollergraph genauso steil ist wie die Gerade der Radfahrerin.", "Verschiebe die Tangente am Rollergraphen, bis sie parallel zur Geraden der Radfahrerin ist. Bei gleichmäßiger Beschleunigung aus dem Stand ist das genau nach der halben Zeit bis zum Schnittpunkt."],
+        loesung: "Radfahrerin: " + F(i("v") + GL + q(vR, "m/s")) + ". Roller: " + F(i("v") + GL + i("a") + MAL + i("t")) + " mit " + F(i("a") + GL + q(a, "m/s²")) + ".<br>" + F(q(a, "m/s²") + MAL + i("t") + GL + q(vR, "m/s") + " ⇒ " + i("t") + GL + q(tg, "s")) + ". Das ist die halbe Zeit bis zum Schnittpunkt bei " + q(ts, "s") + "."
+      };
+    }
+  });
+
+  // ===================================================================================
+  // D · Diagramme deuten
+  // ===================================================================================
+  familie({
+    id: "D1", b: "D", titel: "Eingeholt, wo sich die Graphen schneiden?",
+    varianten: function () { return [[4, 1], [6, 2], [3, 1], [8, 2], [4, 2], [6, 1.5], [5, 1], [2, 0.5]]; },
+    bau: function (p) {
+      var vS = p[0], a = p[1], tsch = vS / a, te = 2 * vS / a, se = vS * te, T = te + 1;
+      var mS = { v0: vS, s0: 0, p: [[T, 0]] }, mM = { v0: 0, s0: 0, p: [[T, a]] }, vmax = a * T;
+      return {
+        text: "Ein Segelboot fährt mit konstanter Geschwindigkeit an einer Boje vorbei. Genau in diesem Moment startet dort ein Motorboot aus dem Stand und fährt gleichmäßig beschleunigt in dieselbe Richtung. Das t-v-Diagramm zeigt beide Bewegungen. Lena behauptet: „Nach " + q(tsch, "s") + " hat das Motorboot das Segelboot eingeholt, denn dort schneiden sich die Graphen.“",
+        bild: { art: "v", tmax: T, ymin: 0, ymax: Math.ceil(vmax + 1), ystep: vmax > 12 ? 2 : 1, kurven: [{ m: mS, name: "Segel" }, { m: mM, name: "Motor" }] },
+        teile: [wahl("Beurteile Lenas Aussage.", ["Stimmt, im Schnittpunkt sind beide am selben Ort.", "Stimmt nicht: Im Schnittpunkt sind beide gleich schnell. Eingeholt ist das Segelboot, wenn die Flächen unter beiden Graphen gleich groß sind.", "Stimmt nicht: Das Motorboot holt das Segelboot nie ein."], 1, "Im t-v-Diagramm bedeutet gleiche Höhe gleiche Geschwindigkeit. Der zurückgelegte Weg ist die Fläche unter dem Graphen. Bis zum Schnittpunkt hat das Segelboot doppelt so viel Fläche."),
+          zahl("Bestimme den Zeitpunkt, zu dem das Motorboot das Segelboot einholt.", te, "s", [[tsch, "Das ist der Zeitpunkt gleicher Geschwindigkeit."]], 0.051),
+          zahl("Bestimme, wie weit von der Boje entfernt das passiert.", se, "m", [[vS * tsch, "Das ist der Weg des Segelboots bis zum Schnittpunkt, nicht bis zum Einholen."]])],
+        tipps: ["Eingeholt heißt: gleicher Ort, also gleicher Weg seit der Boje. Der Weg ist die Fläche unter dem t-v-Graphen.", "Dreieck des Motorboots: " + F(HALB + MAL + i("t") + MAL + q(a, "m/s²") + MAL + i("t")) + ". Rechteck des Segelboots: " + F(q(vS, "m/s") + MAL + i("t")) + ". Setze beide gleich."],
+        loesung: F(HALB + MAL + q(a, "m/s²") + MAL + i("t") + "<sup>2</sup>" + GL + q(vS, "m/s") + MAL + i("t") + " ⇒ " + i("t") + GL + q(te, "s")) + "<br>" + F(i("s") + GL + q(vS, "m/s") + MAL + q(te, "s") + GL + q(se, "m")) + "<br>Das ist doppelt so lange wie bis zum Schnittpunkt der Graphen."
+      };
+    }
+  });
+
+  // Behauptungen zu typischen Fehlvorstellungen
+  var BEHAUPTUNG = [
+    { art: "s", m: { v0: 3, s0: 0, p: [[3, 0], [1, 0, 0], [3, 0, -2]] }, frage: "Mia behauptet: „Ab 4 s fährt die Rangierlok einen Berg hinunter, denn der Graph fällt.“",
+      opt: ["Stimmt, ein fallender Graph zeigt eine Abfahrt.", "Stimmt nicht: Der Graph zeigt den Ort, nicht die Form der Strecke. Die Lok fährt zurück in Richtung Startpunkt.", "Stimmt nicht: Die Lok steht ab 4 s still."], r: 1 },
+    { art: "v", m: { v0: 4, s0: 0, p: [[6, 0]] }, frage: "Jonas behauptet: „Das Fahrzeug steht still, denn der Graph ist waagerecht.“",
+      opt: ["Stimmt, ein waagerechter Graph bedeutet Stillstand.", "Stimmt nicht: Im t-v-Diagramm bedeutet waagerecht eine konstante Geschwindigkeit, hier 4 m/s.", "Stimmt nicht: Das Fahrzeug wird gleichmäßig schneller."], r: 1 },
+    { art: "v", m: { v0: 6, s0: 0, p: [[2, 0], [4, -1]] }, frage: "Ali behauptet: „Ab 2 s fährt das Auto rückwärts, denn der Graph fällt.“",
+      opt: ["Stimmt, ein fallender t-v-Graph bedeutet Rückwärtsfahrt.", "Stimmt nicht: Die Geschwindigkeit ist weiterhin positiv. Das Auto fährt vorwärts und wird langsamer.", "Stimmt nicht: Das Auto steht ab 2 s."], r: 1 },
+    { art: "s", m: { v0: 1, s0: 0, p: [[6, 0]] }, zweite: { v0: 4, s0: 0, p: [[6, 0]] }, startB: 20, frage: "Emma behauptet: „A ist schneller als B, denn der Graph von A liegt die ganze Zeit höher.“",
+      opt: ["Stimmt, wer höher liegt, ist schneller.", "Stimmt nicht: Höher heißt nur weiter vom Startpunkt entfernt. Schneller ist, wessen Graph steiler ist. Das ist B.", "Stimmt nicht: Beide sind gleich schnell."], r: 1 },
+    { art: "a", m: { v0: 3, s0: 0, p: [[6, 0]] }, frage: "Paul behauptet: „Der Körper bewegt sich nicht, denn die Beschleunigung ist null.“",
+      opt: ["Stimmt, ohne Beschleunigung keine Bewegung.", "Stimmt nicht: a = 0 heißt nur, dass sich die Geschwindigkeit nicht ändert. Der Körper kann sich mit konstanter Geschwindigkeit bewegen.", "Stimmt nicht: Der Körper wird langsamer."], r: 1 },
+    { art: "v", m: { v0: 4, s0: 0, p: [[8, -1]] }, frage: "Sara behauptet: „Bei 4 s kehrt der Wagen um.“",
+      opt: ["Stimmt: Bei 4 s ist v = 0 und danach negativ. Der Wagen ändert seine Bewegungsrichtung.", "Stimmt nicht: Er wird nur langsamer.", "Stimmt nicht: Er kehrt bei 8 s um, wo der Graph endet."], r: 0 },
+    { art: "s", m: { v0: 4, s0: 0, p: [[2, 0], [2, 0, 0], [2, 0, 4]] }, frage: "Tim behauptet: „Zwischen 2 s und 4 s steht das Fahrrad.“",
+      opt: ["Stimmt: Der Ort ändert sich in dieser Zeit nicht, die Geschwindigkeit ist null.", "Stimmt nicht: Es fährt mit konstanter Geschwindigkeit.", "Stimmt nicht: Es fährt zurück."], r: 0 },
+    { art: "v", m: { v0: 0, s0: 0, p: [[4, 1.5], [3, 0]] }, frage: "Lisa behauptet: „Nach 4 s bleibt das Fahrzeug stehen, denn dort hört der Anstieg auf.“",
+      opt: ["Stimmt, wenn der Graph nicht mehr steigt, steht es.", "Stimmt nicht: Ab 4 s ist die Geschwindigkeit konstant 6 m/s. Es fährt gleichförmig weiter.", "Stimmt nicht: Ab 4 s wird es langsamer."], r: 1 },
+    { art: "s", m: { v0: 0, s0: 0, p: [[6, 1]] }, frage: "Ben behauptet: „Das Auto fährt eine Kurve, denn der Graph ist gekrümmt.“",
+      opt: ["Stimmt, die Krümmung zeigt die Kurve.", "Stimmt nicht: Die Bewegung verläuft auf einer Geraden. Der gekrümmte t-s-Graph zeigt, dass das Auto immer schneller wird.", "Stimmt nicht: Das Auto fährt konstant."], r: 1 },
+    { art: "a", m: { v0: 6, s0: 0, p: [[6, -1]] }, frage: "Nora behauptet: „Der Körper fährt rückwärts, denn a ist negativ.“",
+      opt: ["Stimmt, negatives a bedeutet rückwärts.", "Stimmt nicht: Negatives a heißt, dass die Geschwindigkeit abnimmt. Bei positiver Geschwindigkeit wird der Körper langsamer und fährt weiter vorwärts.", "Stimmt nicht: Er steht."], r: 1 }
+  ];
+  familie({
+    id: "D2", b: "D", titel: "Behauptungen prüfen",
+    varianten: function () { return BEHAUPTUNG.map(function (x, k) { return [k]; }); },
+    bau: function (p) {
+      var B = BEHAUPTUNG[p[0]], T = K.dauer(B.m), kurven = [{ m: B.m, name: B.zweite ? "A" : null }];
+      var ys = [], k;
+      if (B.zweite) { B.zweite.s0 = 0; }
+      for (k = 0; k <= 60; k++) { var t = T * k / 60; ys.push(B.art === "s" ? K.sBei(B.m, t) : (B.art === "v" ? K.vBei(B.m, t) : K.aBei(B.m, t))); }
+      var bild;
+      if (B.zweite) {
+        var mA = { v0: 1, s0: 20, p: [[6, 0]] }, mB = { v0: 4, s0: 0, p: [[6, 0]] };
+        bild = { art: "s", tmax: 6, ymin: 0, ymax: 28, ystep: 4, kurven: [{ m: mA, name: "A" }, { m: mB, name: "B" }] };
+      } else {
+        var lo = Math.min(0, Math.min.apply(null, ys)), hi = Math.max(0, Math.max.apply(null, ys));
+        var st = (hi - lo) > 12 ? 2 : 1;
+        if (B.art === "a") { lo = Math.min(lo, -2); hi = Math.max(hi, 2); }
+        bild = { art: B.art, tmax: T, ymin: Math.floor(lo / st) * st - (lo < 0 ? st : 0), ymax: Math.ceil(hi / st) * st + st, ystep: st, kurven: kurven };
+      }
+      return {
+        text: "Das Diagramm zeigt eine Bewegung auf einer geraden Strecke. " + B.frage,
+        bild: bild,
+        teile: [wahl("Beurteile die Aussage.", B.opt, B.r, "")],
+        tipps: ["Prüfe zuerst, welche Größe auf der senkrechten Achse steht: Ort, Geschwindigkeit oder Beschleunigung.", "Im t-s-Diagramm ist die Steigung die Geschwindigkeit, im t-v-Diagramm die Beschleunigung."],
+        loesung: B.opt[B.r]
+      };
+    }
+  });
+
+  // Werte im t-v-Diagramm ablesen und berechnen
+  var TV_MODELLE = [
+    { v0: 0, p: [[2, 2], [4, 0], [2, -2]] }, { v0: 2, p: [[2, 1], [3, 0], [3, -1]] }, { v0: 6, p: [[2, 0], [3, -2], [3, 0]] },
+    { v0: 0, p: [[3, 1], [2, 0], [3, -1]] }, { v0: 4, p: [[4, 0], [2, 2], [2, 0]] }, { v0: 1, p: [[3, 1], [3, -1], [2, 0]] },
+    { v0: 0, p: [[4, 1.5], [4, 0]] }, { v0: 5, p: [[2, 0], [5, -1]] }, { v0: 3, p: [[2, 0], [2, 1.5], [4, 0]] }, { v0: 0, p: [[2, 3], [2, 0], [3, -2]] }
+  ];
+  familie({
+    id: "D3", b: "D", titel: "Werte im t-v-Diagramm",
+    varianten: function () { return TV_MODELLE.map(function (x, k) { return [k]; }); },
+    bau: function (p, n) {
+      var m = { v0: TV_MODELLE[p[0]].v0, s0: 0, p: TV_MODELLE[p[0]].p }, P = K.phasen(m), T = K.dauer(m);
+      var beschl = P.filter(function (ph) { return ph.a !== 0; }), ph = beschl[n % beschl.length];
+      var tm = Math.round((P[0].t0 + P[0].t1) / 2 + 0.01), vm = K.vBei(m, tm), ss = K.sBei(m, T);
+      var vmax = Math.max.apply(null, P.map(function (x) { return Math.max(x.v0, x.v1); }));
+      var ziel = ["Ein Aufzug", "Eine Seilbahnkabine", "Ein Kart", "Eine Straßenbahn"][n % 4];
+      return {
+        text: ziel + " fährt auf einer geraden Strecke. Das t-v-Diagramm zeigt die Bewegung.",
+        bild: { art: "v", tmax: T, ymin: 0, ymax: Math.ceil(vmax) + 1, ystep: 1, kurven: [{ m: m }] },
+        teile: [zahl("Lies die Geschwindigkeit bei " + q(tm, "s") + " ab.", vm, "m/s", [], 0.051),
+          zahl("Bestimme die Beschleunigung zwischen " + q(ph.t0, "s") + " und " + q(ph.t1, "s") + ".", ph.a, "m/s²", [[-ph.a, "Achte auf das Vorzeichen: Wird die Geschwindigkeit kleiner, ist a negativ."], [ph.v1 - ph.v0, "Teile die Geschwindigkeitsänderung noch durch die Zeitspanne."]], 0.051),
+          zahl("Bestimme den gesamten Weg in den " + q(T, "s") + ".", ss, "m", [[vmax * T, "Der Weg ist die Fläche unter dem Graphen, nicht ein Rechteck aus Höchstgeschwindigkeit mal Zeit."]], Math.max(0.02 * ss, 0.051))],
+        tipps: ["Die Beschleunigung ist die Steigung im t-v-Diagramm, der Weg ist die Fläche unter dem Graphen.", "Zerlege die Fläche in Dreiecke und Rechtecke. Beschleunigung: " + F(i("a") + GL + fr("Δ" + i("v"), "Δ" + i("t"))) + "."],
+        loesung: "Abgelesen: " + F(i("v") + "(" + q(tm, "s") + ")" + GL + q(vm, "m/s")) + "<br>" + F(i("a") + GL + fr(q(ph.v1, "m/s") + " − " + q(ph.v0, "m/s"), q(ph.d, "s")) + GL + q(ph.a, "m/s²")) + "<br>Flächen: " +
+          P.map(function (x) { return F(z((x.v0 + x.v1) / 2 * x.d) + " m"); }).join(" + ") + " = " + F(q(ss, "m"))
+      };
+    }
+  });
+
+  // Werte im t-s-Diagramm
+  var TS_MODELLE = [
+    { v0: 0, p: [[4, 1], [4, 0]] }, { v0: 4, p: [[2, 0], [2, 0, 0], [4, 0, -2]] }, { v0: 0, p: [[2, 2], [2, 0], [2, -2]] },
+    { v0: 3, p: [[4, 0], [4, -0.5]] }, { v0: 2, p: [[3, 0], [2, 0, 0], [3, 0, 4]] }, { v0: 0, p: [[6, 1]] }, { v0: 6, p: [[6, -1]] }, { v0: 5, p: [[2, 0], [4, 0, 1]] }
+  ];
+  familie({
+    id: "D4", b: "D", titel: "Werte im t-s-Diagramm",
+    varianten: function () { return TS_MODELLE.map(function (x, k) { return [k]; }); },
+    bau: function (p) {
+      var m = { v0: TS_MODELLE[p[0]].v0, s0: 0, p: TS_MODELLE[p[0]].p }, T = K.dauer(m), werte = [], k;
+      for (k = 0; k <= T; k++) werte.push(K.sBei(m, k));
+      var smax = Math.max.apply(null, werte), tmax = werte.indexOf(smax), t1 = Math.max(1, Math.round(T / 4)), sEnd = werte[T];
+      var gesamt = 0; for (k = 0; k < T; k++) gesamt += Math.abs(werte[k + 1] - werte[k]);
+      // Strecke: bei Umkehr Hinweg plus Rückweg; Umkehr liegt bei diesen Modellen auf ganzen Sekunden oder es gibt keine
+      var st = smax > 20 ? 4 : 2;
+      return {
+        text: "Ein Wagen bewegt sich auf einer geraden Strecke. Das t-s-Diagramm zeigt seinen Ort.",
+        bild: { art: "s", tmax: T, ymin: 0, ymax: Math.ceil((smax + 1) / st) * st, ystep: st, kurven: [{ m: m }] },
+        teile: [zahl("Lies den Ort bei " + q(t1, "s") + " ab.", werte[t1], "m", [], 0.26),
+          zahl("Gib an, wie weit der Wagen höchstens vom Startpunkt entfernt ist.", smax, "m", [], 0.26),
+          zahl("Bestimme die gesamte Strecke, die der Wagen in den " + q(T, "s") + " zurücklegt.", gesamt, "m", sEnd !== gesamt ? [[sEnd, "Das ist nur die Ortsänderung vom Start bis zum Ende. Auf dem Rückweg legt der Wagen auch Strecke zurück: Addiere Hinweg und Rückweg."]] : [], 0.26)],
+        tipps: ["Die Höhe des Graphen ist der Ort. Die gefahrene Strecke ist die Summe aller Ortsänderungen, rückwärts gefahrene Stücke zählen dabei positiv.", "Lies die Orte an den Knick- oder Umkehrpunkten ab und addiere die Beträge der Änderungen."],
+        loesung: "Ort bei " + q(t1, "s") + ": " + q(werte[t1], "m") + "<br>Größte Entfernung: " + q(smax, "m") + " bei " + q(tmax, "s") + "<br>Strecke: " + q(gesamt, "m") + (sEnd !== gesamt ? " (Ortsänderung insgesamt nur " + q(sEnd, "m") + ")" : "")
+      };
+    }
+  });
+
+  // Weiteste Entfernung bei Umkehr im t-v-Diagramm
+  familie({
+    id: "D5", b: "D", titel: "Wann am weitesten weg?",
+    varianten: function () { return [[4, 1, 8], [6, 2, 5], [3, 1, 6], [6, 1, 8], [4, 2, 4], [8, 2, 6], [5, 1, 8], [2, 0.5, 8]]; },
+    bau: function (p) {
+      var v0 = p[0], a = p[1], T = p[2], m = { v0: v0, s0: 0, p: [[T, -a]] }, tu = v0 / a, smax = 0.5 * v0 * tu, vEnd = v0 - a * T;
+      return {
+        text: "Ein Skateboard rollt eine Rampe hinauf. Das t-v-Diagramm zeigt seine Bewegung, die Richtung die Rampe hinauf zählt positiv.",
+        bild: { art: "v", tmax: T, ymin: Math.floor(Math.min(vEnd, 0)) - 1, ymax: Math.ceil(v0) + 1, ystep: (v0 - vEnd) > 10 ? 2 : 1, kurven: [{ m: m }] },
+        teile: [zahl("Bestimme den Zeitpunkt, zu dem das Skateboard am weitesten oben ist.", tu, "s", [[T, "Am Ende des Diagramms rollt es schon wieder hinunter. Am höchsten ist es, wenn v = 0 ist."]], 0.051),
+          zahl("Bestimme, wie weit es bis dahin die Rampe hinaufgerollt ist.", smax, "m", [[v0 * tu, "Die Fläche bis zum Umkehrpunkt ist ein Dreieck. Teile durch 2."]], Math.max(0.02 * smax, 0.051))],
+        tipps: ["Solange v positiv ist, rollt das Skateboard hinauf. Es kehrt um, wenn der Graph die t-Achse schneidet.", "Der Weg hinauf ist die Dreiecksfläche zwischen Graph und t-Achse bis zum Umkehrpunkt."],
+        loesung: "Umkehr bei " + F(i("v") + GL + "0") + ": " + F(i("t") + GL + q(tu, "s")) + "<br>" + F(i("s") + GL + HALB + MAL + q(tu, "s") + MAL + q(v0, "m/s") + GL + q(smax, "m"))
+      };
+    }
+  });
+
+  // ---------- Pools aufbauen ----------
+  R.FAMILIEN = FAM;
+  R.pool = function (b) {
+    var out = [];
+    FAM.forEach(function (f) {
+      if (b && f.b !== b) return;
+      var erg = {};
+      f.varianten().forEach(function (p, n) {
+        // gleiche Ergebnisse in einer Rechenfamilie nur einmal (Diagrammaufgaben unterscheiden sich im Bild)
+        if (f.b !== "S" && f.b !== "D") {
+          var a = f.bau(p, n), key = JSON.stringify(a.teile.map(function (t) { return t.typ === "zahl" ? K.runde(t.wert, 3) : t.richtig; }));
+          if (erg[key]) return; erg[key] = 1;
+        }
+        out.push({ id: f.id + "-" + (n + 1), fam: f, p: p, n: n });
+      });
+    });
+    return out;
+  };
+  R.baue = function (eintrag) {
+    var a = eintrag.fam.bau(eintrag.p, eintrag.n);
+    a.id = eintrag.id; a.titel = eintrag.fam.titel; a.b = eintrag.fam.b;
+    return a;
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = R; else root.R = R;
+})(this);
+
+// ===================== Klausurtrainer Bewegungen · Oberfläche: Grundbausteine und Diagramme =====================
+(function () {
+  "use strict";
+  var K = window.K;
+  var U = window.U = {};
+
+  // ---------- DOM ----------
+  function h(tag, attrs, parent, html) {
+    var e = document.createElement(tag), k;
+    if (attrs) for (k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (html !== undefined) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function tipp(e, fn) {
+    e.addEventListener("pointerdown", function (ev) { if (ev.button > 0) return; ev.preventDefault(); fn(ev); });
+    e.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(ev); } });
+    if (!e.hasAttribute("tabindex") && e.tagName !== "BUTTON" && e.tagName !== "INPUT") e.setAttribute("tabindex", "0");
+    e.style.cursor = "pointer";
+    return e;
+  }
+  function knopf(parent, text, fn, klasse) { var b = h("button", { class: "k " + (klasse || ""), type: "button" }, parent, text); tipp(b, fn); return b; }
+  U.h = h; U.tipp = tipp; U.knopf = knopf;
+  U.leeren = function (e) { while (e.firstChild) e.removeChild(e.firstChild); return e; };
+  U.oben = function () { try { window.scrollTo(0, 0); } catch (e) {} };
+
+  // ---------- Speicher (lokal, darf fehlen) ----------
+  var SCHLUESSEL = "klausurtrainer-bewegungen-v1";
+  U.Z = (function () {
+    try { var t = window.localStorage.getItem(SCHLUESSEL); if (t) { var z = JSON.parse(t); if (z && z.geloest) return z; } } catch (e) {}
+    return { geloest: {}, runden: {}, seed: Math.floor(Math.random() * 1e6), pos: {} };
+  })();
+  U.speichern = function () { try { window.localStorage.setItem(SCHLUESSEL, JSON.stringify(U.Z)); } catch (e) {} };
+  U.markiere = function (id) { if (!U.Z.geloest[id]) { U.Z.geloest[id] = 1; U.speichern(); } };
+
+  // ---------- Diagramme ----------
+  var EINHEIT = { s: "s in m", v: "v in m/s", a: "a in m/s²" };
+  U.FARBEN = ["#1f4fbf", "#c0272d", "#1d7a3a"];
+
+  // Leinwand vorbereiten (scharf auf Retina), gibt Kontext und Größe in CSS-Pixeln zurück
+  U.leinwand = function (cv, hoehe) {
+    var w = cv.clientWidth || cv.parentNode.clientWidth || 600, dpr = window.devicePixelRatio || 1;
+    cv.style.height = hoehe + "px";
+    cv.width = Math.round(w * dpr); cv.height = Math.round(hoehe * dpr);
+    var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c: c, w: w, h: hoehe };
+  };
+
+  // spec: { art, tmax, ymin, ymax, ystep, tstep?, minor?, ohneSkala? }
+  U.achsen = function (L, spec) {
+    var c = L.c, ohne = !!spec.ohneSkala;
+    var links = ohne ? 34 : 46, rechts = ohne ? 24 : 58, oben = ohne ? 30 : 22, unten = ohne ? 14 : 26;
+    var tmax = spec.tmax, ymin = spec.ymin, ymax = spec.ymax;
+    var tr = {
+      x: function (t) { return links + (L.w - links - rechts) * t / tmax; },
+      y: function (v) { return oben + (L.h - oben - unten) * (ymax - v) / (ymax - ymin); },
+      t: function (x) { return (x - links) * tmax / (L.w - links - rechts); },
+      v: function (y) { return ymax - (y - oben) * (ymax - ymin) / (L.h - oben - unten); },
+      links: links, rechts: L.w - rechts, oben: oben, unten: L.h - unten, spec: spec
+    };
+    c.clearRect(0, 0, L.w, L.h);
+    c.fillStyle = "#fff"; c.fillRect(0, 0, L.w, L.h);
+    var x0 = tr.x(0), y0 = tr.y(0), k;
+    if (!ohne) {
+      var tstep = spec.tstep || 1, ystep = spec.ystep, minor = spec.minor;
+      if (minor) {
+        c.strokeStyle = "#eef1f6"; c.lineWidth = 1;
+        for (k = Math.ceil(ymin / minor); k * minor <= ymax + 1e-9; k++) { var ym = Math.round(tr.y(k * minor)) + 0.5; c.beginPath(); c.moveTo(tr.x(0), ym); c.lineTo(tr.x(tmax), ym); c.stroke(); }
+        var tmin = spec.tminor || tstep / 2;
+        for (k = 0; k * tmin <= tmax + 1e-9; k++) { var xm = Math.round(tr.x(k * tmin)) + 0.5; c.beginPath(); c.moveTo(xm, tr.y(ymax)); c.lineTo(xm, tr.y(ymin)); c.stroke(); }
+      }
+      c.strokeStyle = "#c3cad6"; c.lineWidth = 1; c.setLineDash([4, 3]);
+      for (k = Math.ceil(ymin / ystep); k * ystep <= ymax + 1e-9; k++) { var yy = Math.round(tr.y(k * ystep)) + 0.5; c.beginPath(); c.moveTo(tr.x(0), yy); c.lineTo(tr.x(tmax), yy); c.stroke(); }
+      for (k = 1; k * tstep <= tmax + 1e-9; k++) { var xx = Math.round(tr.x(k * tstep)) + 0.5; c.beginPath(); c.moveTo(xx, tr.y(ymax)); c.lineTo(xx, tr.y(ymin)); c.stroke(); }
+      c.setLineDash([]);
+      c.fillStyle = "#1c2230"; c.font = "13px -apple-system, Segoe UI, Arial, sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
+      for (k = Math.ceil(ymin / ystep); k * ystep <= ymax + 1e-9; k++) { if (k === 0) continue; c.fillText(K.zahl(k * ystep), tr.x(0) - 7, tr.y(k * ystep)); }
+      c.textAlign = "center"; c.textBaseline = "top";
+      var tlabel = tmax > 16 ? 2 * tstep : tstep;
+      for (k = 1; k * tlabel <= tmax + 1e-9; k++) c.fillText(K.zahl(k * tlabel), tr.x(k * tlabel), y0 + 5);
+      c.textAlign = "right"; c.fillText("0", x0 - 6, y0 + 4);
+    }
+    // Achsen mit Pfeilspitzen
+    c.strokeStyle = "#1c2230"; c.fillStyle = "#1c2230"; c.lineWidth = 1.5;
+    var tEnde = L.w - (ohne ? 8 : 14), yOben = 6;
+    c.beginPath(); c.moveTo(tr.links - (ohne ? 18 : 6), y0); c.lineTo(tEnde, y0); c.stroke();
+    c.beginPath(); c.moveTo(tEnde + 4, y0); c.lineTo(tEnde - 9, y0 - 5); c.lineTo(tEnde - 9, y0 + 5); c.closePath(); c.fill();
+    var yUnten = ohne ? L.h - 4 : tr.y(ymin) + (ymin < 0 ? 4 : 6);
+    c.beginPath(); c.moveTo(x0, yUnten); c.lineTo(x0, yOben + 4); c.stroke();
+    c.beginPath(); c.moveTo(x0, yOben); c.lineTo(x0 - 5, yOben + 13); c.lineTo(x0 + 5, yOben + 13); c.closePath(); c.fill();
+    c.font = "italic 16px " + "Cambria Math, STIX Two Math, Times New Roman, serif";
+    c.textAlign = "left"; c.textBaseline = "top";
+    if (ohne) {
+      c.fillText(spec.art, x0 + 9, yOben - 2);
+      c.textBaseline = "bottom"; c.textAlign = "right"; c.fillText("t", tEnde - 2, y0 - 6);
+      c.font = "15px Arial"; c.textBaseline = "top"; c.fillText("0", x0 - 5, y0 + 4);
+    } else {
+      c.font = "italic 14px Arial";
+      c.fillText(EINHEIT[spec.art], x0 + 9, yOben - 3);
+      c.textBaseline = "bottom"; c.textAlign = "right"; c.fillText("t in s", L.w - 4, y0 - 7);
+    }
+    return tr;
+  };
+
+  // Graph eines Bewegungsmodells
+  U.graph = function (L, tr, m, art, farbe, breite, gestrichelt) {
+    var c = L.c, P = K.phasen(m);
+    c.save();
+    c.beginPath(); c.rect(tr.links - 2, 0, tr.rechts - tr.links + 6, L.h); c.clip();
+    c.strokeStyle = farbe; c.lineWidth = breite || 2.2; c.lineJoin = "round"; c.lineCap = "round";
+    if (gestrichelt) c.setLineDash([7, 5]);
+    if (art === "s") {
+      c.beginPath();
+      P.forEach(function (ph, k) {
+        var n = 40, j;
+        for (j = 0; j <= n; j++) {
+          var u = ph.d * j / n, s = ph.s0 + ph.v0 * u + 0.5 * ph.a * u * u, x = tr.x(ph.t0 + u), y = tr.y(s);
+          if (k === 0 && j === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+      });
+      c.stroke();
+    } else {
+      P.forEach(function (ph, k) {
+        var y0 = art === "v" ? ph.v0 : ph.a, y1 = art === "v" ? ph.v1 : ph.a;
+        var null0 = Math.abs(y0) < 1e-9 && Math.abs(y1) < 1e-9;
+        c.lineWidth = (breite || 2.2) + (null0 ? 1.6 : 0);
+        c.beginPath();
+        var zusammen = art === "v" && k > 0 && !ph.sprung;
+        c.moveTo(tr.x(ph.t0), tr.y(y0)); c.lineTo(tr.x(ph.t1), tr.y(y1)); c.stroke();
+        if (zusammen) return;
+      });
+    }
+    c.restore();
+  };
+  U.strecke = function (L, tr, pkte, farbe, breite) {
+    var c = L.c; c.save(); c.strokeStyle = farbe; c.lineWidth = breite || 2.2; c.lineCap = "round";
+    c.beginPath(); pkte.forEach(function (p, k) { var x = tr.x(p[0]), y = tr.y(p[1]); if (k) c.lineTo(x, y); else c.moveTo(x, y); }); c.stroke(); c.restore();
+  };
+  U.beschrifte = function (L, tr, text, t, y, farbe) {
+    var c = L.c; c.save(); c.font = "bold 14px Arial"; c.fillStyle = farbe; c.textAlign = "left"; c.textBaseline = "bottom";
+    var x = Math.min(tr.x(t) + 4, L.w - 50); c.fillText(text, x, tr.y(y) - 4); c.restore();
+  };
+  U.punkt = function (L, x, y, farbe, r, hohl) {
+    var c = L.c; c.beginPath(); c.arc(x, y, r || 5, 0, 2 * Math.PI);
+    if (hohl) { c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2; c.strokeStyle = farbe; c.stroke(); } else { c.fillStyle = farbe; c.fill(); }
+  };
+
+  // Achsbereich passend zu Werten wählen
+  U.bereich = function (werte, art) {
+    var lo = Math.min.apply(null, werte.concat([0])), hi = Math.max.apply(null, werte.concat([0]));
+    if (art === "a") { lo = Math.min(lo - 1, -3); hi = Math.max(hi + 1, 3); return { ymin: Math.floor(lo), ymax: Math.ceil(hi), ystep: 1, minor: 0.5 }; }
+    if (art === "v") { lo = Math.min(lo - 1, -2); hi = Math.max(hi + 1, 5); var st = (hi - lo) > 14 ? 2 : 1; return { ymin: Math.floor(lo / st) * st, ymax: Math.ceil(hi / st) * st, ystep: st, minor: 0.5 }; }
+    var span = hi - lo, stp = span > 40 ? 5 : (span > 20 ? 4 : (span > 10 ? 2 : 1));
+    return { ymin: lo < 0 ? Math.floor(lo / stp) * stp - stp : 0, ymax: Math.ceil(hi / stp) * stp + stp, ystep: stp, minor: stp >= 2 ? 1 : 0.5 };
+  };
+
+  // Formsignatur-Diagramm ohne Skala (Bereich 1)
+  U.formdiagramm = function (cv, m, art, nummer) {
+    var L = U.leinwand(cv, 150), T = K.dauer(m), werte = [], k;
+    for (k = 0; k <= 80; k++) { var t = T * k / 80; werte.push(art === "s" ? K.sBei(m, t) : (art === "v" ? K.vBei(m, t) : K.aBei(m, t))); }
+    if (art === "v") K.phasen(m).forEach(function (ph) { werte.push(ph.v0, ph.v1); });
+    var lo = Math.min(0, Math.min.apply(null, werte)), hi = Math.max(0, Math.max.apply(null, werte));
+    if (hi - lo < 1e-9) { hi = 1; lo = -1; }
+    if (lo === 0) lo = -0.25 * (hi - lo); if (hi === 0) hi = 0.25 * (hi - lo);
+    var tr = U.achsen(L, { art: art, tmax: T * 1.08, ymin: lo - 0.08 * (hi - lo), ymax: hi + 0.12 * (hi - lo), ohneSkala: true });
+    U.graph(L, tr, m, art, "#1f4fbf", 2.2);
+    var c = L.c; c.fillStyle = "#fff"; c.strokeStyle = "#1c2230"; c.lineWidth = 2;
+    c.fillRect(L.w - 38, 5, 32, 30); c.strokeRect(L.w - 38, 5, 32, 30);
+    c.fillStyle = "#1c2230"; c.font = "bold 20px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(nummer), L.w - 22, 21);
+  };
+})();
+
+// ===================== Klausurtrainer Bewegungen · Oberfläche: Bereiche =====================
+(function () {
+  "use strict";
+  var K = window.K, G = window.G, V = window.V, R = window.R, U = window.U;
+  var h = U.h, knopf = U.knopf, tipp = U.tipp;
+  var haupt = document.getElementById("haupt");
+  var neuZeichnen = null;
+  var BST = "ABCDEFGH";
+  var NAME = { s: "t-s-Diagramm", v: "t-v-Diagramm", a: "t-a-Diagramm" };
+  var GROESSE = { s: "s", v: "v", a: "a" };
+  var EINH = { s: "m", v: "m/s", a: "m/s²" };
+
+  window.addEventListener("resize", function () { if (neuZeichnen) { clearTimeout(U._rt); U._rt = setTimeout(neuZeichnen, 120); } });
+
+  function anzahlGeloest(prefix) { var n = 0, k; for (k in U.Z.geloest) if (k.indexOf(prefix) === 0) n++; return n; }
+
+  // ===================================================================================
+  // Übersicht
+  // ===================================================================================
+  var POOL = {};
+  ["S", "D", "G", "W", "F"].forEach(function (b) { POOL[b] = R.pool(b); });
+  POOL.mix = R.pool();
+
+  // Kleine Symbolgrafik je Bereich (Canvas, in der Farbe der Kachel)
+  function symbol(cv, art, farbe) {
+    var L = U.leinwand(cv, 56), c = L.c, w = L.w, hh = 56, k;
+    c.clearRect(0, 0, w, hh);
+    c.strokeStyle = farbe; c.fillStyle = farbe; c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round";
+    function achse(x0, y0, bw, bh) {
+      c.save(); c.strokeStyle = "rgba(28,34,48,.55)"; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + bw, y0); c.moveTo(x0, y0); c.lineTo(x0, y0 - bh); c.stroke(); c.restore();
+    }
+    function kurve(f, x0, y0, bw, bh) { c.beginPath(); for (k = 0; k <= 30; k++) { var u = k / 30, x = x0 + u * bw, y = y0 - f(u) * bh; if (k) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); }
+    if (art === "zuordnen") {
+      achse(6, 48, 30, 40); kurve(function (u) { return u * u; }, 6, 48, 28, 36);
+      achse(w - 36, 48, 30, 40); kurve(function () { return 0.5; }, w - 36, 48, 28, 36);
+      c.setLineDash([3, 4]); c.beginPath(); c.moveTo(40, 22); c.lineTo(w - 42, 22); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.moveTo(w - 42, 22); c.lineTo(w - 49, 17); c.lineTo(w - 49, 27); c.closePath(); c.fill();
+    } else if (art === "zeichnen") {
+      achse(6, 48, w - 14, 42);
+      c.beginPath(); c.moveTo(6, 44); c.lineTo(26, 14); c.lineTo(w - 40, 14); c.lineTo(w - 20, 44); c.stroke();
+      [[6, 44], [26, 14], [w - 40, 14], [w - 20, 44]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 3.6, 0, 7); c.fill(); });
+    } else if (art === "S") {
+      achse(6, 48, w - 14, 42); kurve(function (u) { return u * u; }, 6, 48, w - 18, 40);
+      var u0 = 0.6, x0 = 6 + u0 * (w - 18), y0 = 48 - u0 * u0 * 40, m = 2 * u0 * 40 / (w - 18);
+      c.strokeStyle = "rgba(192,39,45,.9)"; c.beginPath(); c.moveTo(x0 - 30, y0 + 30 * m); c.lineTo(x0 + 26, y0 - 26 * m); c.stroke();
+      c.fillStyle = "#c0272d"; c.beginPath(); c.arc(x0, y0, 3.6, 0, 7); c.fill();
+    } else if (art === "D") {
+      achse(6, 48, w - 14, 42); c.beginPath(); c.moveTo(6, 28); c.lineTo(w - 12, 28); c.stroke();
+      c.strokeStyle = "rgba(192,39,45,.9)"; c.beginPath(); c.moveTo(6, 48); c.lineTo(w - 12, 8); c.stroke();
+      c.fillStyle = "#1c2230"; c.font = "bold 17px Arial"; c.textAlign = "center"; c.fillText("?", (w - 6) / 2 + 3, 22);
+    } else if (art === "G") {
+      achse(6, 48, w - 14, 42); c.beginPath(); c.moveTo(6, 46); c.lineTo(w - 12, 10); c.stroke();
+      c.setLineDash([3, 3]); c.lineWidth = 1.6; c.beginPath(); c.moveTo(26, 34); c.lineTo(w - 30, 34); c.lineTo(w - 30, 16); c.stroke(); c.setLineDash([]);
+    } else if (art === "W") {
+      achse(6, 48, w - 14, 42); kurve(function (u) { return u * u; }, 6, 48, w - 18, 40);
+      c.globalAlpha = 0.25; c.beginPath(); c.moveTo(6, 48); for (k = 0; k <= 30; k++) { var u2 = k / 30; c.lineTo(6 + u2 * (w - 18), 48 - u2 * u2 * 40); } c.lineTo(w - 12, 48); c.closePath(); c.fill(); c.globalAlpha = 1;
+    } else if (art === "F") {
+      var xs = w / 2; c.lineWidth = 1.2; c.strokeStyle = "rgba(28,34,48,.35)"; c.beginPath(); c.moveTo(xs - 22, 52); c.lineTo(xs + 22, 52); c.stroke();
+      [0, 1, 2, 3, 4].forEach(function (n) { var y = 5 + n * n * 2.3; c.globalAlpha = 0.3 + 0.17 * n; c.beginPath(); c.arc(xs, y, 4.5, 0, 7); c.fill(); });
+      c.globalAlpha = 1; c.fillStyle = "#1c2230"; c.font = "italic 15px Cambria Math, Times New Roman, serif"; c.textAlign = "left"; c.fillText("g", xs + 14, 30);
+    } else {
+      c.lineWidth = 2.6;
+      [[10, 14, w - 14, 42], [10, 42, w - 14, 14]].forEach(function (z) {
+        c.beginPath(); c.moveTo(z[0], z[1]); c.bezierCurveTo(w / 2, z[1], w / 2, z[3], z[2], z[3]); c.stroke();
+        var r = z[3] < z[1] ? -1 : 1; c.beginPath(); c.moveTo(z[2] + 3, z[3]); c.lineTo(z[2] - 6, z[3] - 6); c.lineTo(z[2] - 6, z[3] + 6); c.closePath(); c.fill();
+      });
+    }
+  }
+
+  // Animation im Kopfbereich: ein Wagen fährt an, rollt gleichförmig, bremst. Daneben entsteht sein t-s-Diagramm.
+  function heldAnimation(cv) {
+    var start0 = null, T = 6;
+    function s(t) { // anfahren 0–2 s (a = 1), konstant 2–4 s (v = 2), bremsen 4–6 s (a = −1); s(6) = 8
+      if (t < 2) return 0.5 * t * t; if (t < 4) return 2 + 2 * (t - 2); var u = t - 4; return 6 + 2 * u - 0.5 * u * u;
+    }
+    function bild(ts) {
+      if (!cv.isConnected) return;
+      if (start0 === null) start0 = ts;
+      var zyklus = ((ts - start0) / 1000) % (T + 2.5), t = Math.min(zyklus, T);
+      var L = U.leinwand(cv, 150), c = L.c, w = L.w;
+      c.clearRect(0, 0, w, 150);
+      var gx = 18, gy = 112, gw = w - 36, gh = 92;
+      // Diagramm
+      c.strokeStyle = "rgba(255,255,255,.18)"; c.lineWidth = 1;
+      for (var k = 1; k <= 6; k++) { c.beginPath(); c.moveTo(gx + gw * k / 6, gy); c.lineTo(gx + gw * k / 6, gy - gh); c.stroke(); }
+      for (k = 1; k <= 4; k++) { c.beginPath(); c.moveTo(gx, gy - gh * k / 4); c.lineTo(gx + gw, gy - gh * k / 4); c.stroke(); }
+      c.strokeStyle = "rgba(255,255,255,.85)"; c.fillStyle = "rgba(255,255,255,.85)"; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + gw + 6, gy); c.moveTo(gx, gy); c.lineTo(gx, gy - gh - 8); c.stroke();
+      c.beginPath(); c.moveTo(gx + gw + 10, gy); c.lineTo(gx + gw + 1, gy - 4); c.lineTo(gx + gw + 1, gy + 4); c.fill();
+      c.beginPath(); c.moveTo(gx, gy - gh - 12); c.lineTo(gx - 4, gy - gh - 3); c.lineTo(gx + 4, gy - gh - 3); c.fill();
+      c.font = "italic 14px Cambria Math, Times New Roman, serif"; c.fillText("s", gx + 7, gy - gh - 2); c.fillText("t", gx + gw - 4, gy - 6);
+      c.strokeStyle = "#ffd54a"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath();
+      for (k = 0; k <= 120 * t / T; k++) { var tt = T * k / 120, x = gx + gw * tt / T, y = gy - gh * s(tt) / 8.6; if (k) c.lineTo(x, y); else c.moveTo(x, y); }
+      c.stroke();
+      var px = gx + gw * t / T, py = gy - gh * s(t) / 8.6;
+      c.fillStyle = "#ffd54a"; c.beginPath(); c.arc(px, py, 5, 0, 7); c.fill();
+      c.setLineDash([3, 4]); c.strokeStyle = "rgba(255,213,74,.6)"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(px, py); c.lineTo(px, 128); c.stroke(); c.setLineDash([]);
+      // Straße und Wagen
+      c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(gx, 130, gw, 12);
+      c.strokeStyle = "rgba(255,255,255,.5)"; c.setLineDash([10, 10]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx, 136); c.lineTo(gx + gw, 136); c.stroke(); c.setLineDash([]);
+      var wx = gx + gw * s(t) / 8.6 - 2;
+      c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(wx - 16, 132); c.lineTo(wx + 14, 132); c.lineTo(wx + 14, 124); c.lineTo(wx + 6, 118); c.lineTo(wx - 10, 118); c.lineTo(wx - 16, 124); c.closePath(); c.fill();
+      c.fillStyle = "#1c2230"; [wx - 9, wx + 8].forEach(function (x) { c.beginPath(); c.arc(x, 133, 3.6, 0, 7); c.fill(); });
+      window.requestAnimationFrame(bild);
+    }
+    window.requestAnimationFrame(bild);
+  }
+
+  function tageBis(j, m, d) {
+    var heute = new Date(); heute.setHours(0, 0, 0, 0);
+    return Math.round((new Date(j, m - 1, d) - heute) / 86400000);
+  }
+
+  // ---------- Kopplung an Kurz und Kreide (öffentliche Folgen der Reihe Bewegung) ----------
+  var VIDEO = {
+    1: ["c18AZh2rHRc", "Das t-s-Diagramm"],
+    2: ["YH-1lRdd32w", "Das t-v-Diagramm"],
+    3: ["Imn3qhmukuI", "t-s-, t-v- und t-a-Diagramm"],
+    4: ["RCZ-ESLVOkk", "Gleichmäßig beschleunigte Bewegung"],
+    5: ["Q00CV9IF1WY", "Freier Fall"],
+    6: ["WJnlF6KfnQg", "Weg-Zeit-Gesetz herleiten"],
+    7: ["43fS9bZXqhU", "Durchschnitts\u00ADgeschwindigkeit"],
+    8: ["zp0jjhPvWWc", "Momentan\u00ADgeschwindigkeit"],
+    9: ["GskdOeeWDtg", "Bezugssysteme"],
+    U: ["qbNaJ1NAcY0", "Physikformeln umstellen"]
+  };
+  var VIDEO_FAM = {
+    G1: [1, "U"], G2: [1, "U"], G3: [1, "U"], G4: [1, 2], G5: [1, "U"], G6: [1], G7: [7],
+    W1: [4, "U"], W2: [4, "U"], W3: [4, "U"], W4: [4, "U"], W5: [4, "U"], W6: [4, 6], W7: [6, 2], W8: [4, 6],
+    F1: [5, "U"], F2: [5, "U"], F3: [5, "U"], F4: [5, "U"], F5: [5, "U"], F6: [5, "U"], F7: [5], F8: [5, "U"], F9: [5],
+    S1: [7], S2: [8], S3: [7, 1], S4: [8, 2],
+    D1: [2, 1], D2: [3, 2], D3: [2], D4: [1], D5: [1, 2],
+    zuordnen: [1, 2, 3], A: [3, 2], B: [3, 1], C: [3, 4], D: [3, 2]
+  };
+  function videoName(n) { return (n === "U" ? "Extra" : "Folge " + n) + " · " + VIDEO[n][1]; }
+  function videoLink(eltern, n, klasse) {
+    var a = h("a", { class: klasse || "vid", href: "https://youtu.be/" + VIDEO[n][0], target: "_blank", rel: "noopener" }, eltern);
+    h("span", { class: "vid-play" }, a, "▶"); h("span", null, a, videoName(n));
+    return a;
+  }
+  function videoZeile(eltern, liste) {
+    if (!liste || !liste.length) return;
+    var z = h("div", { class: "videozeile" }, eltern);
+    h("span", { class: "videozeile-titel" }, z, "Nochmal erklärt bekommen:");
+    liste.forEach(function (n) { videoLink(z, n); });
+  }
+
+  // Bei „Alle Typen“ wechseln sich t-v, t-s und t-a gegeben ab, statt 70 t-v-Aufgaben am Stück
+  function vListe(f) {
+    var l = V.aufgaben.filter(function (a) { return vPasst(a, f); });
+    if (f !== "alle" && f !== "extra") return l;
+    var gr = { A: [], B: [], C: [], D: [] }, aus = [], folge = f === "alle" ? ["A", "B"] : ["C", "D"];
+    l.forEach(function (a) { gr[a.typ].push(a); });
+    while (aus.length < l.length) folge.forEach(function (t) { if (gr[t].length) aus.push(gr[t].shift()); });
+    return aus;
+  }
+  function vAnz(f) { return V.aufgaben.filter(function (a) { return vPasst(a, f); }).length; }
+  function vGel(f) { return V.aufgaben.filter(function (a) { return vPasst(a, f) && U.Z.geloest["V-" + a.nr]; }).length; }
+
+  function start() {
+    neuZeichnen = null; U.leeren(haupt); U.oben();
+    document.getElementById("knopfStart").classList.add("versteckt");
+
+    var liste = [
+      { gruppe: 0, farbe: "#1f4fbf", sym: "zuordnen", nr: "1", titel: "Geschichten und Diagramme zuordnen", text: "Acht Geschichten, acht Diagramme ohne Skala. Welche Form gehört zu welcher Bewegung?", ziel: 300, gel: anzahlGeloest("R-"), einheit: "Runden fehlerfrei", fn: function () { zuordnen(); } },
+      { gruppe: 0, farbe: "#6a3fb0", sym: "zeichnen", nr: "2", titel: "Diagramme vervollständigen", text: "Aus dem gegebenen t-v- oder t-s-Diagramm die beiden anderen zeichnen. Dazu " + vAnz("extra") + " extra schwere Aufgaben.", ziel: vAnz("alle"), gel: vGel("alle"), einheit: "gelöst", fn: function () { zeichnen(); } }
+    ];
+    var FARBE = { S: "#c0272d", D: "#d0681a", G: "#127a6b", W: "#1d7a3a", F: "#0b6aa3" };
+    var GRUPPE = { S: 1, D: 1, G: 2, W: 2, F: 2 };
+    ["S", "D", "G", "W", "F"].forEach(function (b, n) {
+      liste.push({ gruppe: GRUPPE[b], farbe: FARBE[b], sym: b, nr: String(n + 3), titel: R.BEREICHE[b].name, text: R.BEREICHE[b].kurz + ".", ziel: POOL[b].length, gel: anzahlGeloest(b), einheit: "gelöst", fn: function () { rechnen(b); } });
+    });
+    var gesamtZiel = 0, gesamtGel = 0;
+    liste.forEach(function (e) { gesamtZiel += e.ziel; gesamtGel += Math.min(e.gel, e.ziel); });
+
+    // ---------- Kopfbereich ----------
+    var held = h("section", { class: "held" }, haupt);
+    var links = h("div", { class: "held-text" }, held);
+    h("div", { class: "held-zeile" }, links, "Physik 11 · Klausurvorbereitung");
+    h("h1", null, links, "Fit für die Klausur:<br>Bewegungen");
+    h("p", null, links, "Zuordnen, zeichnen, ablesen, rechnen. Zu jeder Aufgabe gibt es Tipps, eine Rückmeldung zu deinem Fehler und eine Musterlösung.");
+    var termine = h("div", { class: "termine" }, links);
+    [["11F", 2026, 12, 16, "Mi 16.12."], ["11GF", 2026, 12, 18, "Fr 18.12."]].forEach(function (x) {
+      var tg = tageBis(x[1], x[2], x[3]);
+      var txt = tg > 1 ? "noch " + tg + " Tage" : (tg === 1 ? "morgen" : (tg === 0 ? "heute" : "geschafft"));
+      h("span", { class: "termin" }, termine, "<b>" + x[0] + "</b> " + x[4] + " · " + txt);
+    });
+    var gs = h("div", { class: "gesamt" }, links);
+    var proz = gesamtZiel ? Math.round(100 * gesamtGel / gesamtZiel) : 0;
+    h("div", { class: "gesamt-zahl" }, gs, proz + "&#8239;%");
+    var gr = h("div", { class: "gesamt-rechts" }, gs);
+    h("div", null, gr, "Dein Fortschritt auf diesem Gerät");
+    var gb = h("div", { class: "gesamt-balken" }, gr); h("i", { style: "width:" + Math.max(proz, 1) + "%" }, gb);
+    var bildfeld = h("div", { class: "held-bild" }, held);
+    var hcv = h("canvas", { class: "held-cv" }, bildfeld);
+    h("div", { class: "held-bu" }, bildfeld, "Anfahren, gleichförmig fahren, bremsen: Wie sieht das im t-s-Diagramm aus?");
+
+    // ---------- Kacheln in Gruppen ----------
+    var GRUPPEN = [["Diagramme verstehen", "Wie im Test: Formen erkennen und fehlende Diagramme zeichnen."],
+      ["Diagramme auswerten", "Steigung, Fläche, Sekante und Tangente. Und: Welche Behauptung stimmt?"],
+      ["Rechnen mit Bewegungen", "Gleichförmig, gleichmäßig beschleunigt und im freien Fall."]];
+    var symbole = [];
+    GRUPPEN.forEach(function (g, gi) {
+      var kopf = h("div", { class: "gruppe" }, haupt);
+      h("h2", null, kopf, g[0]); h("p", null, kopf, g[1]);
+      var gitter = h("div", { class: "kacheln" }, haupt);
+      liste.filter(function (e) { return e.gruppe === gi; }).forEach(function (e) {
+        var b = h("button", { class: "kachel", type: "button", style: "--f:" + e.farbe }, gitter);
+        var oben = h("span", { class: "kachel-oben" }, b);
+        h("span", { class: "kachel-nr" }, oben, e.nr);
+        var cv = h("canvas", { class: "kachel-sym" }, oben); symbole.push([cv, e.sym, e.farbe]);
+        h("span", { class: "titel" }, b, e.titel); h("span", { class: "text" }, b, e.text);
+        var fuss = h("span", { class: "kachel-fuss" }, b);
+        var bal = h("span", { class: "balken" }, fuss); h("i", { style: "width:" + Math.min(100, Math.round(100 * e.gel / e.ziel)) + "%" }, bal);
+        h("span", { class: "stand" }, fuss, "<b>" + e.gel + "</b> von " + e.ziel + " " + e.einheit);
+        h("span", { class: "los" }, b, "Los geht’s →");
+        tipp(b, e.fn);
+      });
+    });
+    // gemischtes Training als Band
+    var mixGel = anzahlGeloest("G") + anzahlGeloest("W") + anzahlGeloest("F") + anzahlGeloest("S") + anzahlGeloest("D");
+    var band = h("button", { class: "mixband", type: "button" }, haupt);
+    var mcv = h("canvas", { class: "kachel-sym" }, band); symbole.push([mcv, "mix", "#ffffff"]);
+    var mt = h("span", { class: "mix-text" }, band);
+    h("b", null, mt, "Gemischtes Training"); h("span", null, mt, "Alle Rechen- und Auswerteaufgaben bunt gemischt, wie in der Klausur. " + mixGel + " von " + POOL.mix.length + " gelöst.");
+    h("span", { class: "los" }, band, "Starten →");
+    tipp(band, function () { rechnen("mix"); });
+
+    var vk = h("section", { class: "videos" }, haupt);
+    var vkopf = h("div", { class: "videos-kopf" }, vk);
+    h("span", { class: "videos-logo" }, vkopf, "K<small>und</small>K");
+    var vt = h("div", null, vkopf);
+    h("h2", null, vt, "Nochmal erklärt bekommen");
+    h("p", null, vt, "Die Reihe „Bewegung“ von Kurz und Kreide. Zu jeder Aufgabe findest du unten auch das passende Video.");
+    var vg = h("div", { class: "videos-gitter" }, vk);
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, "U"].forEach(function (n) {
+      var a = videoLink(vg, n, "vkarte");
+      a.firstChild.textContent = n === "U" ? "+" : String(n);
+      a.lastChild.innerHTML = "<b>" + VIDEO[n][1] + "</b><small>" + (n === "U" ? "Extra zum Umstellen" : "Folge " + n) + "</small>";
+    });
+    h("p", { class: "videos-hinweis" }, vk, "Die Videos öffnen sich auf YouTube und brauchen Internet. Die Aufgaben hier laufen auch ohne.");
+
+    var hin = h("div", { class: "spielregeln" }, haupt);
+    h("b", null, hin, "Spielregeln für alle Aufgaben");
+    h("ul", null, hin, "<li>Alle Bewegungen verlaufen auf einer geraden Linie.</li><li>Die Richtung, in die sich der Körper zuerst bewegt, zählt positiv.</li><li>Freier Fall ohne Luftwiderstand mit <i>g</i>&#8239;=&#8239;9,81&#8239;m/s².</li><li>Kommazahlen kannst du mit Komma oder Punkt eingeben.</li>");
+
+    var f = h("div", { class: "fuss" }, haupt);
+    knopf(f, "Fortschritt auf diesem Gerät löschen", function () {
+      if (window.confirm("Fortschritt wirklich löschen?")) { U.Z.geloest = {}; U.Z.runden = {}; U.Z.pos = {}; U.speichern(); start(); }
+    }, "klein leise");
+
+    function symboleMalen() { symbole.forEach(function (x) { symbol(x[0], x[1], x[2]); }); }
+    symboleMalen(); heldAnimation(hcv);
+    neuZeichnen = symboleMalen;
+  }
+
+  function kopfZurueck() { var b = document.getElementById("knopfStart"); b.classList.remove("versteckt"); }
+
+  // ===================================================================================
+  // Bereich 1: Geschichten und Diagramme zuordnen
+  // ===================================================================================
+  function zuordnen(nr) {
+    kopfZurueck(); U.leeren(haupt); U.oben();
+    if (!nr) nr = (U.Z.pos.runde || 0) + 1;
+    if (nr > 300) nr = 1;
+    U.Z.pos.runde = nr; U.speichern();
+    var runde = G.runde(nr), W = runde.geschichten;
+    var st = { zu: {}, wahl: 0, geprueft: false };
+
+    var l = h("div", { class: "leiste" }, haupt, "Runde " + nr + " von 300");
+    h("span", { class: "neben" }, l, "Geschichten und Diagramme zuordnen");
+    var k = h("div", { class: "karte" }, haupt);
+    h("p", null, k, "Jede der acht Geschichten A bis H gehört zu genau einem der acht Diagramme 1 bis 8. Jedes Diagramm wird genau einmal verwendet. Alle Bewegungen verlaufen auf einer geraden Linie. Die Richtung, in die sich der Körper zuerst bewegt, zählt positiv.");
+    h("p", { class: "hinweis" }, k, "So geht es: Tippe eine Geschichte an und danach das passende Diagramm. Tippst du ein schon belegtes Diagramm an, wird es neu zugeordnet.");
+    var gl = h("div", { class: "geschichten" }, k);
+    var gKarten = W.map(function (w, j) {
+      var b = h("button", { class: "gesch", type: "button" }, gl);
+      h("span", { class: "bst" }, b, BST[j]); h("span", null, b, w.text); var z = h("span", { class: "zuord" }, b, "");
+      tipp(b, function () { if (st.geprueft) return; st.wahl = j; male(); });
+      return { b: b, z: z };
+    });
+    h("p", { class: "hinweis", style: "margin-top:12px" }, k, "Diagramme 1 bis 8 (ohne Skalen, nur die Form zählt)");
+    var dg = h("div", { class: "diagramme" }, k);
+    var reihenfolge = W.slice().sort(function (a, b) { return a.diagramm - b.diagramm; });
+    var dKarten = reihenfolge.map(function (w) {
+      var d = h("div", { class: "dkarte" }, dg), cv = h("canvas", { class: "diag" }, d), bel = h("span", { class: "belegt versteckt" }, d, "");
+      tipp(d, function () {
+        if (st.geprueft || st.wahl === null) return;
+        var j; for (j in st.zu) if (st.zu[j] === w.diagramm) delete st.zu[j];
+        st.zu[st.wahl] = w.diagramm;
+        var naechste = null; for (j = 0; j < 8; j++) if (st.zu[j] === undefined) { naechste = j; break; }
+        st.wahl = naechste; male();
+      });
+      return { d: d, cv: cv, bel: bel, w: w };
+    });
+    var tab = h("table", { class: "zuordtab" }, k), tr1 = h("tr", null, tab), tr2 = h("tr", null, tab);
+    h("th", null, tr1, "Geschichte"); h("th", null, tr2, "Diagramm");
+    var zellen = W.map(function (w, j) { h("th", null, tr1, BST[j]); return h("td", null, tr2, ""); });
+    var kz = h("div", { class: "knopfzeile" }, k);
+    var bPruef = knopf(kz, "Prüfen", pruefen, "voll");
+    var bLoes = knopf(kz, "Lösung zeigen", function () { loesung(); }, "leise");
+    knopf(kz, "Zurücksetzen", function () { st = { zu: {}, wahl: 0, geprueft: false }; rm.innerHTML = ""; male(); }, "leise");
+    knopf(kz, "Nächste Runde", function () { zuordnen(nr + 1); });
+    var rm = h("div", null, k);
+    videoZeile(haupt, VIDEO_FAM.zuordnen);
+
+    function zeichneDiagramme() { dKarten.forEach(function (d) { U.formdiagramm(d.cv, d.w.modell, d.w.art, d.w.diagramm); }); }
+    function male() {
+      gKarten.forEach(function (g, j) {
+        g.b.classList.toggle("gewaehlt", st.wahl === j && !st.geprueft);
+        g.z.textContent = st.zu[j] !== undefined ? "→ Diagramm " + st.zu[j] : "";
+        zellen[j].textContent = st.zu[j] !== undefined ? st.zu[j] : "";
+      });
+      dKarten.forEach(function (d) {
+        var j, wer = null; for (j in st.zu) if (st.zu[j] === d.w.diagramm) wer = BST[j];
+        d.bel.textContent = wer || ""; d.bel.classList.toggle("versteckt", !wer);
+        d.d.classList.toggle("gewaehlt", st.wahl !== null && !st.geprueft && st.zu[st.wahl] === d.w.diagramm);
+      });
+    }
+    function liste(name, art) {
+      return "<ul>" + G.beschreibe(name, art).map(function (x, n) { return "<li>" + (G.beschreibe(name, art).length > 1 ? "Abschnitt " + (n + 1) + ": " : "") + "Der Graph " + x + ".</li>"; }).join("") + "</ul>";
+    }
+    function pruefen() {
+      var fehlen = 0, j; for (j = 0; j < 8; j++) if (st.zu[j] === undefined) fehlen++;
+      if (fehlen) { rm.innerHTML = '<div class="box-tipp">Ordne erst alle acht Geschichten zu. Es fehlen noch ' + fehlen + ".</div>"; return; }
+      st.geprueft = true;
+      var richtig = 0, texte = [];
+      W.forEach(function (w, j) {
+        var ok = st.zu[j] === w.diagramm; if (ok) richtig++;
+        gKarten[j].b.classList.add(ok ? "richtig" : "falsch"); zellen[j].className = ok ? "richtig" : "falsch";
+        if (!ok) {
+          var gew = W.filter(function (x) { return x.diagramm === st.zu[j]; })[0];
+          texte.push("<p><b>Geschichte " + BST[j] + ":</b> Du hast Diagramm " + st.zu[j] + " gewählt. Das ist ein " + NAME[gew.art] + "." + liste(gew.muster, gew.art) +
+            "Das passt nicht zu Geschichte " + BST[j] + ". Prüfe die Geschichte Abschnitt für Abschnitt und suche das Diagramm, das genau diese Abschnitte zeigt.</p>");
+        }
+      });
+      var alt = U.Z.runden[nr] || 0; if (richtig > alt) U.Z.runden[nr] = richtig;
+      if (richtig === 8) U.markiere("R-" + nr); else U.speichern();
+      rm.innerHTML = (richtig === 8 ? '<div class="box-ok"><b>8 von 8 richtig.</b> Stark! Weiter mit der nächsten Runde.</div>' :
+        '<div class="box-fehler"><b>' + richtig + " von 8 richtig.</b>" + texte.join("") + "</div>");
+      male();
+    }
+    function loesung() {
+      st.geprueft = true;
+      rm.innerHTML = '<div class="box-loesung"><b>Lösung</b>' + W.map(function (w, j) {
+        return "<p><b>" + BST[j] + " → " + w.diagramm + "</b> (" + NAME[w.art] + ")" + liste(w.muster, w.art) + "</p>";
+      }).join("") + "</div>";
+      W.forEach(function (w, j) { zellen[j].textContent = w.diagramm; zellen[j].className = st.zu[j] === w.diagramm ? "richtig" : "falsch"; });
+    }
+    neuZeichnen = zeichneDiagramme;
+    zeichneDiagramme(); male();
+  }
+
+  // ===================================================================================
+  // Bereich 2: Diagramme vervollständigen
+  // ===================================================================================
+  function monotonKubisch(xs, ys) {
+    // Fritsch-Carlson: Steigungen an den Stützstellen
+    var n = xs.length, d = [], m = [], k;
+    for (k = 0; k < n - 1; k++) d.push((ys[k + 1] - ys[k]) / (xs[k + 1] - xs[k]));
+    for (k = 0; k < n; k++) {
+      if (k === 0) m.push(d[0]); else if (k === n - 1) m.push(d[n - 2]);
+      else m.push(d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2);
+    }
+    for (k = 0; k < n - 1; k++) {
+      if (d[k] === 0) { m[k] = 0; m[k + 1] = 0; continue; }
+      var a = m[k] / d[k], b = m[k + 1] / d[k], s = a * a + b * b;
+      if (s > 9) { var t = 3 / Math.sqrt(s); m[k] = t * a * d[k]; m[k + 1] = t * b * d[k]; }
+    }
+    return m;
+  }
+
+  function vPasst(a, f) {
+    var schwer = a.typ === "C" || a.typ === "D";
+    if (f === "extra" || f === "C") return schwer;
+    if (f === "alle") return !schwer;
+    return a.typ === f;
+  }
+
+  function zeichnen(nr) {
+    kopfZurueck(); U.leeren(haupt); U.oben();
+    // Standard: gekrümmte t-s-Diagramme (Typ C) gehören nicht dazu, sie gibt es nur unter „Extra schwer“.
+    var filter = U.Z.pos.vfilter || "alle";
+    if (filter === "C" || filter === "D") filter = "extra";
+    var liste = vListe(filter);
+    if (!nr) nr = U.Z.pos.vnr || liste[0].nr;
+    var A = V.aufgaben[nr - 1];
+    if (!vPasst(A, filter)) A = liste[0];
+    U.Z.pos.vnr = A.nr; U.speichern();
+    var posInListe = liste.indexOf(A);
+    var extra = filter === "extra";
+
+    var l = h("div", { class: "leiste" + (extra ? " leiste-extra" : "") }, haupt, (extra ? "Extra schwer · " : "") + "Aufgabe " + (posInListe + 1) + " von " + liste.length);
+    h("span", { class: "neben" }, l, V.TYPNAME[A.typ] + (U.Z.geloest["V-" + A.nr] ? " · gelöst" : ""));
+    var chips = h("div", { class: "chips" }, haupt);
+    [["alle", "Alle Typen"], ["A", "t-v gegeben"], ["B", "t-s gegeben"]].forEach(function (c) {
+      var b = h("button", { class: "chip" + (filter === c[0] ? " aktiv" : ""), type: "button" }, chips, c[1]);
+      tipp(b, function () { U.Z.pos.vfilter = c[0]; zeichnen(vListe(c[0])[0].nr); });
+    });
+    var bx = h("button", { class: "chip chip-extra" + (extra ? " aktiv" : ""), type: "button" }, chips, "Extra schwer: t-s mit Bögen, t-a gegeben");
+    tipp(bx, function () { U.Z.pos.vfilter = "extra"; zeichnen(vListe("extra")[0].nr); });
+    if (extra) h("p", { class: "hinweis-extra" }, haupt, "<b>Extra schwer:</b> Entweder ist das t-s-Diagramm gekrümmt (die Geschwindigkeit liest du dann als Steigung der Tangente ab) oder nur das t-a-Diagramm ist gegeben und du baust daraus erst das t-v- und dann das t-s-Diagramm auf.");
+    var k = h("div", { class: "karte" }, haupt);
+    h("p", null, k, A.text);
+    h("p", { class: "hinweis" }, k, "So geht es: Tippe oder wische in ein Zeichenfeld. Bei Punkten setzt du den Wert zu jeder ganzen Sekunde, bei Stufen den Wert in jedem Sekundenabschnitt. Mit ▲ und ▼ stellst du den gewählten Wert fein ein.");
+
+    var E = {};       // Eingaben je Art
+    var felder = {};  // Zeichenflächen je Art
+    var geprueft = false, zeigeLoes = false;
+    A.gesucht.forEach(function (gs) {
+      var n = gs.modus === "punkte" ? V.T + 1 : V.T, arr = [], j;
+      for (j = 0; j < n; j++) arr.push(null);
+      gs.fest = {};
+      if (gs.modus === "punkte" && gs.art === "s") { arr[0] = 0; gs.fest[0] = 1; }
+      if (gs.modus === "punkte" && gs.art === "v" && (A.typ === "C" || A.typ === "D")) { arr[0] = A.modell.v0; gs.fest[0] = 1; }
+      E[gs.art] = { werte: arr, wahl: null, gs: gs };
+    });
+    // Achsbereiche
+    function bereichFuer(art) {
+      var werte = [], j;
+      for (j = 0; j <= 80; j++) { var t = V.T * j / 80; werte.push(art === "s" ? K.sBei(A.modell, t) : (art === "v" ? K.vBei(A.modell, t) : K.aBei(A.modell, t))); }
+      K.phasen(A.modell).forEach(function (ph) { werte.push(art === "v" ? ph.v0 : 0, art === "v" ? ph.v1 : 0); });
+      var b = U.bereich(werte, art); b.art = art; b.tmax = V.T; b.tstep = 1; return b;
+    }
+    ["s", "v", "a"].forEach(function (art) {
+      var gegeben = A.gegeben.indexOf(art) >= 0, e = E[art];
+      var kopf = h("div", { class: "diagkopf" }, k, NAME[art]);
+      h("span", { class: "marke2" + (gegeben ? "" : " zu") }, kopf, gegeben ? "gegeben" : (e.gs.modus === "punkte" ? "zeichnen: Punkte" : "zeichnen: Stufen"));
+      var cv = h("canvas", { class: "diag" + (gegeben ? "" : " zeichnen") }, k);
+      var f = { cv: cv, art: art, spec: bereichFuer(art), gegeben: gegeben };
+      felder[art] = f;
+      if (!gegeben) {
+        var w = h("div", { class: "werte" }, k);
+        f.anzeige = h("span", { class: "wert" }, w, "Noch kein Wert gewählt.");
+        knopf(w, "▲", function () { schritt(art, 1); }, "klein");
+        knopf(w, "▼", function () { schritt(art, -1); }, "klein");
+        knopf(w, "Löschen", function () { var j; for (j = 0; j < e.werte.length; j++) if (!e.gs.fest[j]) e.werte[j] = null; e.wahl = null; geprueft = false; malen(); }, "klein leise");
+        zeichenEreignisse(cv, art);
+      }
+    });
+    var kz = h("div", { class: "knopfzeile" }, k);
+    knopf(kz, "Prüfen", pruefen, "voll");
+    var bT = knopf(kz, "Tipp", function () { tippZeigen(); }, "leise");
+    knopf(kz, "Lösung zeigen", function () { zeigeLoes = true; malen(); loesungText(); }, "leise");
+    var nav = h("div", { class: "knopfzeile" }, k);
+    knopf(nav, "◀ Vorherige", function () { zeichnen(liste[(posInListe - 1 + liste.length) % liste.length].nr); }, "leise");
+    knopf(nav, "Nächste ▶", function () { zeichnen(liste[(posInListe + 1) % liste.length].nr); });
+    videoZeile(k, VIDEO_FAM[A.typ]);
+    knopf(nav, "Zufällige ungelöste", function () {
+      var offen = liste.filter(function (a) { return !U.Z.geloest["V-" + a.nr] && a !== A; });
+      var z = offen.length ? offen[Math.floor(Math.random() * offen.length)] : liste[Math.floor(Math.random() * liste.length)];
+      zeichnen(z.nr);
+    }, "leise");
+    var rm = h("div", null, k), tippStufe = 0;
+
+    var SCHRITT = 0.5;
+    function schritt(art, r) {
+      var e = E[art]; if (e.wahl === null || e.gs.fest[e.wahl]) return;
+      var sp = felder[art].spec, x = e.werte[e.wahl] === null ? 0 : e.werte[e.wahl] + r * SCHRITT;
+      e.werte[e.wahl] = Math.max(sp.ymin, Math.min(sp.ymax, x)); geprueft = false; malen();
+    }
+    function zeichenEreignisse(cv, art) {
+      var aktiv = false;
+      function setze(ev) {
+        var f = felder[art], tr = f.tr, e = E[art]; if (!tr) return;
+        var r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+        var t = tr.t(x), idx = e.gs.modus === "punkte" ? Math.round(t) : Math.floor(t);
+        idx = Math.max(0, Math.min(e.werte.length - 1, idx));
+        e.wahl = idx;
+        if (!e.gs.fest[idx]) {
+          var v = Math.round(tr.v(y) / SCHRITT) * SCHRITT;
+          e.werte[idx] = Math.max(f.spec.ymin, Math.min(f.spec.ymax, v));
+        }
+        geprueft = false; malen();
+      }
+      cv.addEventListener("pointerdown", function (ev) { ev.preventDefault(); aktiv = true; try { cv.setPointerCapture(ev.pointerId); } catch (x) {} setze(ev); });
+      cv.addEventListener("pointermove", function (ev) { if (aktiv) { ev.preventDefault(); setze(ev); } });
+      cv.addEventListener("pointerup", function () { aktiv = false; });
+      cv.addEventListener("pointercancel", function () { aktiv = false; });
+    }
+    function bewertung(art) {
+      var e = E[art], ok = [];
+      e.werte.forEach(function (x, j) { ok.push(x !== null && Math.abs(x - e.gs.loes[j]) < 1e-6); });
+      return ok;
+    }
+    function malen() {
+      ["s", "v", "a"].forEach(function (art) {
+        var f = felder[art], L = U.leinwand(f.cv, art === "s" ? 270 : 230), tr = U.achsen(L, f.spec); f.tr = tr;
+        if (f.gegeben) { U.graph(L, tr, A.modell, art, "#1f4fbf", 2.4); return; }
+        var e = E[art], gs = e.gs, c = L.c, ok = geprueft ? bewertung(art) : null, j;
+        if (zeigeLoes) U.graph(L, tr, A.modell, art, "#1d7a3a", 2.4, true);
+        c.strokeStyle = "#1f4fbf"; c.lineWidth = 2.6; c.lineCap = "round";
+        if (gs.modus === "stufen") {
+          for (j = 0; j < e.werte.length; j++) {
+            if (e.werte[j] === null) continue;
+            var farbe = ok ? (ok[j] ? "#1d7a3a" : "#c0272d") : "#1f4fbf";
+            c.strokeStyle = farbe; c.lineWidth = Math.abs(e.werte[j]) < 1e-9 ? 4 : 2.8;
+            c.beginPath(); c.moveTo(tr.x(j) + 2, tr.y(e.werte[j])); c.lineTo(tr.x(j + 1) - 2, tr.y(e.werte[j])); c.stroke();
+            if (e.wahl === j) { c.fillStyle = "rgba(31,79,191,.08)"; c.fillRect(tr.x(j), tr.oben, tr.x(j + 1) - tr.x(j), tr.unten - tr.oben); }
+          }
+        } else {
+          // Verbindungen
+          var xs = [], ys = [];
+          for (j = 0; j < e.werte.length; j++) if (e.werte[j] !== null) { xs.push(j); ys.push(e.werte[j]); }
+          c.strokeStyle = "#1f4fbf"; c.lineWidth = 2.4;
+          if (xs.length > 1) {
+            if (art === "s") {
+              var m = monotonKubisch(xs, ys);
+              c.beginPath(); c.moveTo(tr.x(xs[0]), tr.y(ys[0]));
+              for (j = 0; j < xs.length - 1; j++) {
+                var dx = xs[j + 1] - xs[j];
+                c.bezierCurveTo(tr.x(xs[j] + dx / 3), tr.y(ys[j] + m[j] * dx / 3), tr.x(xs[j + 1] - dx / 3), tr.y(ys[j + 1] - m[j + 1] * dx / 3), tr.x(xs[j + 1]), tr.y(ys[j + 1]));
+              }
+              c.stroke();
+            } else {
+              c.beginPath(); xs.forEach(function (x, n) { if (n) c.lineTo(tr.x(x), tr.y(ys[n])); else c.moveTo(tr.x(x), tr.y(ys[n])); }); c.stroke();
+            }
+          }
+          for (j = 0; j < e.werte.length; j++) {
+            if (e.werte[j] === null) continue;
+            var fb = ok ? (ok[j] ? "#1d7a3a" : "#c0272d") : (gs.fest[j] ? "#5b6270" : "#1f4fbf");
+            U.punkt(L, tr.x(j), tr.y(e.werte[j]), fb, e.wahl === j ? 7 : 5, false);
+            if (e.wahl === j) U.punkt(L, tr.x(j), tr.y(e.werte[j]), fb, 11, true);
+          }
+        }
+        // Anzeige
+        if (e.wahl !== null) {
+          var tt = gs.modus === "punkte" ? "<i>t</i>&#8239;=&#8239;" + e.wahl + "&#8239;s" : "<i>t</i> von " + e.wahl + " bis " + (e.wahl + 1) + "&#8239;s";
+          f.anzeige.innerHTML = "Gewählt: " + tt + ", <i>" + GROESSE[art] + "</i>&#8239;=&#8239;" + (e.werte[e.wahl] === null ? "?" : K.zahl(e.werte[e.wahl]) + "&#8239;" + EINH[art]) + (gs.fest[e.wahl] ? " (vorgegeben)" : "");
+        } else f.anzeige.innerHTML = "Noch kein Wert gewählt.";
+      });
+    }
+    function diagnose() {
+      var mel = [], P = K.phasen(A.modell);
+      A.gesucht.forEach(function (gs) {
+        var e = E[gs.art], ok = bewertung(gs.art), j;
+        var falsch = []; for (j = 0; j < ok.length; j++) if (!ok[j]) falsch.push(j);
+        if (!falsch.length) return;
+        var x = e.werte, L = gs.loes;
+        if (gs.art === "a") {
+          if (falsch.some(function (j) { return x[j] !== null && L[j] !== 0 && Math.abs(x[j] + L[j]) < 1e-6; })) mel.push("t-a: Prüfe das Vorzeichen. Wird der Betrag der Geschwindigkeit kleiner, während sie positiv ist, ist <i>a</i> negativ.");
+          if (falsch.some(function (j) { return x[j] !== null && Math.abs(L[j]) < 1e-9 && Math.abs(x[j]) > 1e-9; })) mel.push("t-a: Wo die Geschwindigkeit konstant ist, ist <i>a</i>&#8239;=&#8239;0. Der Graph liegt dort auf der t-Achse.");
+          if (falsch.some(function (j) { var ph = K.phaseBei(P, j + 0.5); return x[j] !== null && ph.d > 1 && Math.abs(x[j] - ph.a * ph.d) < 1e-6; })) mel.push("t-a: Du hast die ganze Geschwindigkeitsänderung eingetragen. Teile sie durch die Dauer des Abschnitts: <i>a</i>&#8239;=&#8239;Δ<i>v</i>&#8239;:&#8239;Δ<i>t</i>.");
+          if (!mel.length || mel[mel.length - 1].indexOf("t-a") !== 0) mel.push("t-a: Die Beschleunigung ist die Steigung im t-v-Diagramm. Prüfe die rot markierten Abschnitte.");
+        }
+        if (gs.art === "v" && gs.modus === "stufen") {
+          if (falsch.some(function (j) { return x[j] !== null && L[j] !== 0 && Math.abs(x[j] + L[j]) < 1e-6; })) mel.push("t-v: Prüfe das Vorzeichen. Fällt der t-s-Graph, fährt der Körper zurück, die Geschwindigkeit ist negativ.");
+          if (falsch.some(function (j) { return x[j] !== null && (Math.abs(x[j] - K.sBei(A.modell, j + 1)) < 1e-6 || Math.abs(x[j] - K.sBei(A.modell, j)) < 1e-6) && Math.abs(x[j]) > 1e-9; })) mel.push("t-v: Du hast die Höhe des t-s-Graphen übertragen. Die Geschwindigkeit ist aber seine Steigung Δ<i>s</i>&#8239;:&#8239;Δ<i>t</i>.");
+          mel.push("t-v: Bestimme in jedem Abschnitt die Steigung des t-s-Graphen. Waagerechte Stücke bedeuten <i>v</i>&#8239;=&#8239;0.");
+        }
+        if (gs.art === "v" && gs.modus === "punkte") {
+          var erst = falsch[0];
+          mel.push("t-v: Bis " + (erst - 1 >= 0 ? "<i>t</i>&#8239;=&#8239;" + (erst - 1) + "&#8239;s" : "zum Start") + " stimmt die Geschwindigkeit, ab <i>t</i>&#8239;=&#8239;" + erst + "&#8239;s nicht mehr." +
+            (A.typ === "D" ? " In jeder Sekunde ändert sich <i>v</i> um den Wert von <i>a</i>." : " Nutze: Die Ortsänderung in einer Sekunde ist der Mittelwert aus Anfangs- und Endgeschwindigkeit."));
+        }
+        if (gs.art === "s") {
+          var rechteck = [0], t = 0, sR = 0;
+          P.forEach(function (ph) { var u; for (u = 1; u <= ph.d; u++) { var v1 = ph.v0 + ph.a * u; sR += v1; rechteck.push(sR); } });
+          if (falsch.some(function (j) { return x[j] !== null && Math.abs(x[j] - rechteck[j]) < 1e-6 && Math.abs(L[j] - rechteck[j]) > 1e-6; }))
+            mel.push("t-s: Du hast bei beschleunigten Abschnitten mit einem Rechteck gerechnet. Die Fläche unter dem schrägen t-v-Graphen ist ein Trapez oder Dreieck.");
+          if (falsch.some(function (j) { return j > 0 && x[j] !== null && x[j - 1] !== null && (x[j] - x[j - 1]) * (L[j] - L[j - 1]) < 0; }))
+            mel.push("t-s: Bei negativer Geschwindigkeit nimmt der Ort ab. Der t-s-Graph fällt dort.");
+          var e1 = falsch[0];
+          mel.push("t-s: Bis <i>t</i>&#8239;=&#8239;" + (e1 - 1) + "&#8239;s stimmt der Ort. Addiere für den nächsten Punkt die Fläche unter dem t-v-Graphen zwischen " + (e1 - 1) + "&#8239;s und " + e1 + "&#8239;s.");
+        }
+      });
+      var gesehen = {};
+      return mel.filter(function (m) { if (gesehen[m]) return false; gesehen[m] = 1; return true; }).slice(0, 4);
+    }
+    function pruefen() {
+      var leer = 0;
+      A.gesucht.forEach(function (gs) { E[gs.art].werte.forEach(function (x) { if (x === null) leer++; }); });
+      if (leer) { rm.innerHTML = '<div class="box-tipp">Es fehlen noch ' + leer + " Werte. Setze in beiden Zeichenfeldern alle Punkte beziehungsweise Stufen.</div>"; return; }
+      geprueft = true; malen();
+      var alles = A.gesucht.every(function (gs) { return bewertung(gs.art).every(function (o) { return o; }); });
+      if (alles) { U.markiere("V-" + A.nr); rm.innerHTML = '<div class="box-ok"><b>Alles richtig.</b> Beide Diagramme passen zum gegebenen Diagramm.</div>'; return; }
+      rm.innerHTML = '<div class="box-fehler"><b>Noch nicht ganz.</b> Rot markierte Werte stimmen nicht.<ul>' + diagnose().map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ul></div>";
+    }
+    function tippZeigen() {
+      tippStufe++;
+      var T = {
+        A: ["Der Weg ist die Fläche unter dem t-v-Graphen. Addiere Sekunde für Sekunde die Fläche (Rechteck, Dreieck oder Trapez) zum Ort dazu.", "Die Beschleunigung ist die Steigung des t-v-Graphen: In jedem Abschnitt Δ<i>v</i>&#8239;:&#8239;Δ<i>t</i>. Waagerechte Stücke haben <i>a</i>&#8239;=&#8239;0."],
+        B: ["Die Geschwindigkeit ist die Steigung des t-s-Graphen. Lies für jeden geraden Abschnitt Δ<i>s</i> und Δ<i>t</i> ab.", "Weil sich die Geschwindigkeit sprunghaft ändert und sonst konstant ist, ist die Beschleunigung in allen Abschnitten null."],
+        C: ["Die Geschwindigkeit zu Beginn ist vorgegeben. In jeder Sekunde gilt: Ortsänderung = Mittelwert aus Anfangs- und Endgeschwindigkeit, also <i>v</i><sub>Ende</sub>&#8239;=&#8239;2&#8239;·&#8239;Δ<i>s</i>&#8239;−&#8239;<i>v</i><sub>Anfang</sub>.", "Gerade Stücke im t-s-Diagramm bedeuten konstante Geschwindigkeit und <i>a</i>&#8239;=&#8239;0. Nach oben gekrümmt heißt <i>a</i> positiv, nach unten gekrümmt heißt <i>a</i> negativ."],
+        D: ["In jeder Sekunde ändert sich die Geschwindigkeit um den Wert von <i>a</i>. Beginne beim vorgegebenen Startwert.", "Den Ort erhältst du danach aus dem t-v-Diagramm: Addiere Sekunde für Sekunde die Fläche unter dem Graphen."]
+      }[A.typ];
+      rm.innerHTML = '<div class="box-tipp">' + T.slice(0, Math.min(tippStufe, 2)).map(function (x, n) { return "<b>Tipp " + (n + 1) + ":</b> " + x; }).join("<br>") + "</div>";
+    }
+    function loesungText() {
+      var P = K.phasen(A.modell), z = K.zahl;
+      var zeilen = P.map(function (ph) {
+        var form = ph.a === 0 ? (ph.v0 === 0 ? "keine Fläche" : "Rechteck") : ((ph.v0 === 0 || ph.v1 === 0) && ph.v0 * ph.v1 >= 0 ? "Dreieck" : "Trapez");
+        if (ph.v0 * ph.v1 < 0) form = "zwei Dreiecke (Umkehr)";
+        return "<tr><td>" + z(ph.t0) + " bis " + z(ph.t1) + "&#8239;s</td><td>" + (ph.sprung && ph.a === 0 ? z(ph.v0) : z(ph.v0) + " → " + z(ph.v1)) + "&#8239;m/s</td><td>" + z(ph.a) + "&#8239;m/s²</td><td>" + (ph.s1 - ph.s0 >= 0 ? "+" : "") + z(ph.s1 - ph.s0) + "&#8239;m (" + form + ")</td><td>" + z(ph.s1) + "&#8239;m</td></tr>";
+      });
+      rm.innerHTML = '<div class="box-loesung"><b>Musterlösung</b> (grün gestrichelt in den Zeichenfeldern)<div style="overflow-x:auto"><table class="tab"><tr><th>Zeitraum</th><th>Geschwindigkeit</th><th>Beschleunigung</th><th>Ortsänderung</th><th>Ort am Ende</th></tr>' + zeilen.join("") + "</table></div></div>";
+    }
+    U._zeichnen = { A: A, E: E, felder: felder, pruefen: pruefen, malen: malen, rm: rm };
+    neuZeichnen = malen; malen();
+  }
+
+  // ===================================================================================
+  // Bereiche 3 bis 7 und gemischtes Training
+  // ===================================================================================
+  function reihenfolge(b) {
+    var pool = POOL[b];
+    return K.mischen(K.rng(U.Z.seed + b.charCodeAt(0) * 7), pool.map(function (e, n) { return n; }));
+  }
+  function rechnen(b, start) {
+    kopfZurueck(); U.leeren(haupt); U.oben();
+    var pool = POOL[b], ord = reihenfolge(b);
+    var pos = start !== undefined ? start : (U.Z.pos[b] || 0), versuch = 0;
+    // nächste ungelöste ab pos
+    if (start === undefined) while (versuch < pool.length && U.Z.geloest[pool[ord[pos % pool.length]].id]) { pos++; versuch++; }
+    pos = pos % pool.length; U.Z.pos[b] = pos; U.speichern();
+    var eintrag = pool[ord[pos]], A = R.baue(eintrag), gel = 0;
+    pool.forEach(function (e) { if (U.Z.geloest[e.id]) gel++; });
+
+    var l = h("div", { class: "leiste" }, haupt, (b === "mix" ? R.BEREICHE[A.b].name + ": " : "") + A.titel);
+    h("span", { class: "neben" }, l, gel + " von " + pool.length + " gelöst" + (U.Z.geloest[A.id] ? " · diese schon gelöst" : ""));
+    var k = h("div", { class: "karte" }, haupt);
+    var links = k;
+    h("div", null, links, "<p>" + A.text + "</p>");
+    var werk = null;
+    if (A.bild) werk = bildAufbauen(h("div", { style: "max-width:760px" }, k), A.bild);
+    var teile = A.teile.map(function (t, n) {
+      var d = h("div", { class: "teil" }, links);
+      h("div", { class: "frage" }, d, (A.teile.length > 1 ? "<b>" + "abcde"[n] + ")</b> " : "") + t.frage);
+      var o = { t: t, rm: null, ok: false };
+      if (t.typ === "zahl") {
+        var e = h("div", { class: "eingabe" }, d);
+        o.inp = h("input", { type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": "Ergebnis" }, e);
+        h("span", null, e, t.einheit ? R.u(t.einheit) : "");
+        o.inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") pruefen(); });
+      } else {
+        var mc = h("div", { class: "mc" }, d); o.wahl = null;
+        // Reihenfolge der Antworten je Aufgabe mischen, damit die richtige nicht immer an derselben Stelle steht
+        var hs = 0, z; for (z = 0; z < A.id.length; z++) hs = (hs * 31 + A.id.charCodeAt(z)) >>> 0;
+        var perm = K.mischen(K.rng(hs + 97 * n), t.opt.map(function (x, j) { return j; }));
+        o.btns = [];
+        perm.forEach(function (j) {
+          var bt = h("button", { type: "button" }, mc, t.opt[j]);
+          o.btns[j] = bt;
+          tipp(bt, function () { o.wahl = j; o.btns.forEach(function (x, i) { x.className = i === j ? "gewaehlt" : ""; }); });
+        });
+      }
+      o.rm = h("div", { class: "rm" }, d);
+      return o;
+    });
+    var kz = h("div", { class: "knopfzeile" }, links);
+    knopf(kz, "Prüfen", pruefen, "voll");
+    var tippN = 0, tippKasten = h("div", null, links), kasten = h("div", null, links);
+    knopf(kz, "Tipp", function () { tippN = Math.min(tippN + 1, A.tipps.length); zeigeTipps(); }, "leise");
+    knopf(kz, "Lösung zeigen", function () { kasten.innerHTML = '<div class="box-loesung"><b>Musterlösung</b><br>' + A.loesung + "</div>"; }, "leise");
+    var nav = h("div", { class: "knopfzeile" }, links);
+    knopf(nav, "◀ Vorherige", function () { rechnen(b, (pos - 1 + pool.length) % pool.length); }, "leise");
+    knopf(nav, "Nächste Aufgabe ▶", function () { rechnen(b, (pos + 1) % pool.length); });
+    videoZeile(links, VIDEO_FAM[A.id.split("-")[0]]);
+    function zeigeTipps() { tippKasten.innerHTML = '<div class="box-tipp">' + A.tipps.slice(0, tippN).map(function (x, n) { return "<b>Tipp " + (n + 1) + ":</b> " + x; }).join("<br>") + "</div>"; }
+    function pruefen() {
+      var alle = true;
+      teile.forEach(function (o) {
+        var t = o.t;
+        if (t.typ === "zahl") {
+          var x = K.leseZahl(o.inp.value);
+          o.inp.classList.remove("richtig", "falsch");
+          if (isNaN(x)) { o.rm.className = "rm nein"; o.rm.innerHTML = "Gib eine Zahl ein (Komma ist erlaubt)."; alle = false; return; }
+          if (K.gleich(x, t.wert, t.tol)) { o.inp.classList.add("richtig"); o.rm.className = "rm ok"; o.rm.innerHTML = "Richtig."; return; }
+          alle = false; o.inp.classList.add("falsch"); o.rm.className = "rm nein";
+          var treffer = null;
+          t.fehler.forEach(function (f) { if (!treffer && !K.gleich(f[0], t.wert, t.tol) && K.gleich(x, f[0], t.tol)) treffer = f[1]; });
+          if (!treffer && Math.abs(t.wert) > 1e-9 && K.gleich(-x, t.wert, t.tol)) treffer = "Prüfe das Vorzeichen.";
+          if (!treffer && Math.abs(t.wert) > 1e-9 && (K.gleich(x * 1000, t.wert, t.tol) || K.gleich(x / 1000, t.wert, t.tol) || K.gleich(x * 100, t.wert, t.tol) || K.gleich(x / 100, t.wert, t.tol))) treffer = "Die Ziffern stimmen, aber die Größenordnung nicht. Prüfe die Einheiten.";
+          o.rm.innerHTML = treffer || "Noch nicht richtig. Hol dir einen Tipp oder prüfe deine Rechnung.";
+        } else {
+          if (o.wahl === null) { o.rm.className = "rm nein"; o.rm.innerHTML = "Wähle eine Antwort."; alle = false; return; }
+          var ok = o.wahl === t.richtig;
+          o.btns.forEach(function (x, i) { x.className = i === o.wahl ? (ok ? "richtig" : "falsch") : ""; });
+          o.rm.className = ok ? "rm ok" : "rm nein";
+          o.rm.innerHTML = ok ? "Richtig." + (t.erkl ? " " + t.erkl : "") : "Das stimmt nicht. Lies die Antworten noch einmal genau und prüfe sie am Diagramm.";
+          if (!ok) alle = false;
+        }
+      });
+      if (alle) { U.markiere(A.id); kasten.innerHTML = '<div class="box-ok"><b>Alles richtig.</b></div><div class="box-loesung"><b>Zum Vergleich</b><br>' + A.loesung + "</div>"; }
+    }
+    U._rechnen = { A: A, teile: teile, pruefen: pruefen, kasten: kasten };
+    if (werk) { neuZeichnen = werk; werk(); } else neuZeichnen = null;
+  }
+
+  // ---------- Diagramm mit Werkzeugen (Sekante, Tangente) ----------
+  function bildAufbauen(ziel, B) {
+    var kopf = h("div", { class: "diagkopf" }, ziel, NAME[B.art]);
+    var cv = h("canvas", { class: "diag" + (B.werkzeug ? " zeichnen" : "") }, ziel);
+    var hinweis = h("div", { class: "werkzeug" }, ziel, "");
+    var st = { pkte: [], t0: B.tangentT, th: null };
+    var spec = { art: B.art, tmax: B.tmax, ymin: B.ymin, ymax: B.ymax, ystep: B.ystep, tstep: 1, minor: B.ystep >= 2 ? 1 : (B.art === "s" ? 0.5 : 0.5) };
+    var tr = null, L = null;
+    if (B.werkzeug === "sekante") {
+      hinweis.innerHTML = "Werkzeug Sekante: Tippe nacheinander auf zwei Punkte des Graphen (zu ganzen Sekunden). ";
+      knopf(hinweis, "Sekante löschen", function () { st.pkte = []; male(); }, "klein leise");
+    }
+    if (B.werkzeug === "tangente") {
+      hinweis.innerHTML = "Werkzeug Tangente: Ziehe den Griff ● (oder tippe irgendwo ins Diagramm), um die Tangente zu drehen." + (B.tangentWaehlbar ? " Den Berührpunkt ◆ kannst du auf dem Graphen verschieben." : "") + " ";
+      knopf(hinweis, "Zurücksetzen", function () { st.th = null; st.t0 = B.tangentT; male(); }, "klein leise");
+      if (B.tangentWaehlbar) st.t0 = Math.max(1, Math.round(B.tmax / 2));
+    }
+    var kurve0 = B.kurven[B.tangentKurve || 0].m;
+    function sk(t) { return K.sBei(kurve0, t); }
+    function male() {
+      L = U.leinwand(cv, 300); tr = U.achsen(L, spec);
+      B.kurven.forEach(function (kv, n) {
+        var f = U.FARBEN[n % 3];
+        if (kv.m) U.graph(L, tr, kv.m, B.art, f, 2.4); else U.strecke(L, tr, kv.pkte, f, 2.4);
+        if (kv.name) {
+          var tE = B.tmax * 0.92, yE = kv.m ? (B.art === "s" ? K.sBei(kv.m, tE) : K.vBei(kv.m, tE)) : kv.pkte[0][1] + (kv.pkte[1][1] - kv.pkte[0][1]) * 0.92;
+          U.beschrifte(L, tr, kv.name, tE - 0.4, yE + (n ? -0.06 : 0.04) * (B.ymax - B.ymin), f);
+        }
+      });
+      var c = L.c;
+      if (B.werkzeug === "sekante") {
+        st.pkte.forEach(function (t) { U.punkt(L, tr.x(t), tr.y(sk(t)), "#c0272d", 6); });
+        if (st.pkte.length === 2) {
+          var t1 = Math.min(st.pkte[0], st.pkte[1]), t2 = Math.max(st.pkte[0], st.pkte[1]), y1 = sk(t1), y2 = sk(t2);
+          if (t2 > t1) {
+            var mm = (y2 - y1) / (t2 - t1);
+            linie(c, 0, y1 - mm * t1, B.tmax, y1 + mm * (B.tmax - t1), "#c0272d", 2);
+            c.setLineDash([5, 4]); linie(c, t1, y1, t2, y1, "#c0272d", 1.5); linie(c, t2, y1, t2, y2, "#c0272d", 1.5); c.setLineDash([]);
+          }
+        }
+      }
+      if (B.werkzeug === "tangente") {
+        var t0 = st.t0, s0 = sk(t0);
+        if (st.th === null) st.th = { t: Math.min(B.tmax, t0 + 2), s: s0 };
+        var dt = st.th.t - t0, m = Math.abs(dt) < 1e-6 ? 0 : (st.th.s - s0) / dt;
+        linie(c, t0 - 50, s0 - 50 * m, t0 + 50, s0 + 50 * m, "#c0272d", 2);
+        c.setLineDash([5, 4]); linie(c, t0, s0, st.th.t, s0, "#c0272d", 1.5); linie(c, st.th.t, s0, st.th.t, st.th.s, "#c0272d", 1.5); c.setLineDash([]);
+        // Berührpunkt
+        var px = tr.x(t0), py = tr.y(s0);
+        c.save(); c.fillStyle = "#c0272d"; c.beginPath(); c.moveTo(px, py - 7); c.lineTo(px + 7, py); c.lineTo(px, py + 7); c.lineTo(px - 7, py); c.closePath(); c.fill(); c.restore();
+        U.punkt(L, tr.x(st.th.t), tr.y(st.th.s), "#c0272d", 9, true);
+        U.punkt(L, tr.x(st.th.t), tr.y(st.th.s), "#c0272d", 4);
+      }
+    }
+    function linie(c, ta, ya, tb, yb, farbe, br) {
+      c.save(); c.beginPath(); c.rect(tr.links, tr.oben - 4, tr.rechts - tr.links + 4, tr.unten - tr.oben + 8); c.clip();
+      c.strokeStyle = farbe; c.lineWidth = br; c.beginPath(); c.moveTo(tr.x(ta), tr.y(ya)); c.lineTo(tr.x(tb), tr.y(yb)); c.stroke(); c.restore();
+    }
+    if (B.werkzeug) {
+      var zieht = null;
+      cv.addEventListener("pointerdown", function (ev) {
+        ev.preventDefault(); try { cv.setPointerCapture(ev.pointerId); } catch (x) {}
+        var r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, t = tr.t(x);
+        if (B.werkzeug === "sekante") {
+          t = Math.max(0, Math.min(B.tmax, Math.round(t)));
+          if (st.pkte.length >= 2) st.pkte = [];
+          if (st.pkte.indexOf(t) < 0) st.pkte.push(t);
+          male(); return;
+        }
+        var px = tr.x(st.t0), py = tr.y(sk(st.t0));
+        if (B.tangentWaehlbar && Math.abs(x - px) < 22 && Math.abs(y - py) < 22) zieht = "punkt"; else zieht = "griff";
+        bewege(x, y);
+      });
+      cv.addEventListener("pointermove", function (ev) {
+        if (!zieht) return; ev.preventDefault();
+        var r = cv.getBoundingClientRect(); bewege(ev.clientX - r.left, ev.clientY - r.top);
+      });
+      cv.addEventListener("pointerup", function () { zieht = null; });
+      cv.addEventListener("pointercancel", function () { zieht = null; });
+      var bewege = function (x, y) {
+        var t = Math.max(0, Math.min(B.tmax, tr.t(x)));
+        if (zieht === "punkt") {
+          var alt = st.t0; st.t0 = Math.max(0.5, Math.min(B.tmax - 0.5, Math.round(t * 2) / 2));
+          if (st.th) st.th.t += st.t0 - alt;
+        } else if (Math.abs(t - st.t0) > 0.25) {
+          st.th = { t: t, s: tr.v(y) };
+        }
+        male();
+      };
+    }
+    return male;
+  }
+
+  // ---------- Start ----------
+  tipp(document.getElementById("knopfStart"), start);
+  U.start = start; U.zuordnen = zuordnen; U.zeichnen = zeichnen; U.rechnen = rechnen;
+  start();
+})();
+
+</script>
